@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://flooiln4wb54"]
 
-[ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/transfer_button.tscn" id="1_0ad5b"]
+[ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="1_0ad5b"]
+[ext_resource type="PackedScene" uid="uid://dvlkcj8figec4" path="res://scenes/screen/round_screen.tscn" id="2_mvnpn"]
 
 [node name="MainMenuScreen" type="Control" unique_id=2067947682]
 layout_mode = 3
@@ -27,7 +28,7 @@ grow_vertical = 2
 [node name="PlayButton" parent="VBoxContainer" unique_id=236914884 instance=ExtResource("1_0ad5b")]
 layout_mode = 2
 text = "Play"
-transfer = "res://scenes/round_screen.tscn"
+transfer = ExtResource("2_mvnpn")
 
 [node name="SettingsButton" parent="VBoxContainer" unique_id=703770845 instance=ExtResource("1_0ad5b")]
 layout_mode = 2
@@ -36,7 +37,6 @@ text = "Settings"
 [node name="QuitButton3" parent="VBoxContainer" unique_id=1586902624 instance=ExtResource("1_0ad5b")]
 layout_mode = 2
 text = "Quit"
-transfer = "quit"
 
 [node name="Label" type="Label" parent="." unique_id=637814389]
 layout_mode = 1
@@ -52,5 +52,5 @@ offset_bottom = 25.847992
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 36
-text = "Momento Mori Homo Stultus"
+text = "Memento Mori Homo Stultus"
 horizontal_alignment = 1

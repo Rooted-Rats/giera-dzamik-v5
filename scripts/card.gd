@@ -31,7 +31,7 @@ func value() -> int:
 			return 0
 
 static func create(card_type: CardType, card_color: CardColor) -> Card:
-	var card = load("res://scenes/card.tscn").instantiate()
+	var card = load("res://scenes/component/card.tscn").instantiate()
 	card.type = card_type
 	card.color = card_color
 

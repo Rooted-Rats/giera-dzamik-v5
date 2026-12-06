@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dvlkcj8figec4"]
 
 [ext_resource type="Script" uid="uid://bhb0wtja85qkj" path="res://scripts/round.gd" id="1_84nwy"]
-[ext_resource type="Texture2D" uid="uid://bpbjlqaecxwnb" path="res://assets/round_marker/unknown.png" id="2_j6p2m"]
+[ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="2_ps72f"]
 
-[node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("round_score_markers", "cards_display", "score_display", "cards_preview", "darken_overlay", "view_all_cards_button_darkened", "view_cards_button")]
+[node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("info_bar", "cards_display", "score_display", "cards_preview", "darken_overlay", "view_all_cards_button_darkened", "view_cards_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_84nwy")
-round_score_markers = NodePath("InfoBar/RoundScoreMarkers")
+info_bar = NodePath("InfoBar")
 cards_display = NodePath("CardsDisp")
 score_display = NodePath("ScoreDisp")
 cards_preview = NodePath("CardsPreview")
@@ -30,45 +30,14 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.44965288, 0.15208475, 0.5402171, 1)
 
-[node name="InfoBar" type="ColorRect" parent="." unique_id=734324552]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -576.0
-offset_right = 576.0
-offset_bottom = 69.0
-grow_horizontal = 2
-
-[node name="ViewAllCardsBtn" type="Button" parent="InfoBar" unique_id=2071425022]
+[node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("2_ps72f")]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 20.0
-offset_right = 130.0
-offset_bottom = 51.0
-text = "View all cards"
-
-[node name="RoundScoreMarkers" type="HBoxContainer" parent="InfoBar" unique_id=219397356]
-layout_mode = 0
-offset_left = 524.0
-offset_top = 19.0
-offset_right = 628.0
-offset_bottom = 51.0
-
-[node name="R1" type="TextureRect" parent="InfoBar/RoundScoreMarkers" unique_id=933154929]
-layout_mode = 2
-texture = ExtResource("2_j6p2m")
-stretch_mode = 5
-
-[node name="R2" type="TextureRect" parent="InfoBar/RoundScoreMarkers" unique_id=264442889]
-layout_mode = 2
-texture = ExtResource("2_j6p2m")
-stretch_mode = 5
-
-[node name="R3" type="TextureRect" parent="InfoBar/RoundScoreMarkers" unique_id=1371644221]
-layout_mode = 2
-texture = ExtResource("2_j6p2m")
-stretch_mode = 5
+anchors_preset = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 0.0
+offset_right = 1152.0
+grow_horizontal = 1
 
 [node name="HitButton" type="Button" parent="." unique_id=53505636]
 layout_mode = 1
@@ -210,7 +179,6 @@ theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 20
 columns = 5
 
-[connection signal="pressed" from="InfoBar/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HitButton" to="." method="hit"]
 [connection signal="pressed" from="StandBtn" to="." method="stand"]
 [connection signal="gui_input" from="DarkenOverlay" to="." method="_darken_overlay_click"]

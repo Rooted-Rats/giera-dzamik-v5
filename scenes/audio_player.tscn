@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b4066bcvt8hfb"]
+
+[ext_resource type="Script" uid="uid://c8hhv7fi7gm0o" path="res://scripts/audio.gd" id="1_bwtr5"]
+[ext_resource type="AudioStream" uid="uid://cwrrr8fr2il1w" path="res://assets/sound/click.mp3" id="2_f5a2e"]
+
+[node name="AudioPlayer" type="Node" unique_id=884134414]
+script = ExtResource("1_bwtr5")
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=789893137]
+stream = ExtResource("2_f5a2e")
+volume_db = -13.0

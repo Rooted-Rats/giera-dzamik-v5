@@ -19,6 +19,7 @@ config/icon="uid://dr6vtnlty0wmf"
 [autoload]
 
 GameGlobal="*uid://blhs62ruawda"
+AudioPlayer="*uid://b4066bcvt8hfb"
 
 [display]
 

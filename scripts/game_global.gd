@@ -1,5 +1,4 @@
 extends Node
-class_name Game
 
 var all_cards: Array[Card] = []
 var rounds_state := [RoundState.NOT_PLAYED, RoundState.NOT_PLAYED, RoundState.NOT_PLAYED]
@@ -17,8 +16,8 @@ func round_end(state: RoundState):
 	GameGlobal.rounds_state[GameGlobal.current_round_idx] = state
 	current_round_idx += 1
 	if rounds_state.count(RoundState.WON) >= 2:
-		get_tree().change_scene_to_file("res://scenes/shop_screen.tscn")
+		get_tree().change_scene_to_file("res://scenes/screen/shop_screen.tscn")
 	elif rounds_state.count(RoundState.LOST) >= 2:
-		get_tree().quit()
+		get_tree().change_scene_to_file("res://scenes/screen/loose_screen.tscn")
 	else:
-		get_tree().change_scene_to_file("res://scenes/round_screen.tscn")
+		get_tree().change_scene_to_file("res://scenes/screen/round_screen.tscn")

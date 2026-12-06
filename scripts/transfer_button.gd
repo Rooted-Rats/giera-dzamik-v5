@@ -1,18 +1,11 @@
-class_name TransferButton extends Button
+class_name TransferButton extends BaseButton
 
-@export var transfer: String
+@export var transfer: PackedScene
+@export var exit_on_click: bool
 
-func _ready() -> void:
-	self.pressed.connect(_play_sound)
-	
-func _play_sound():
-	#Sound.play_ui_click()
-	_button_action()
-
-func _button_action():
-	if transfer == "":
-		return
-	if transfer == "quit":
-		get_tree().quit()
-		return
-	get_tree().change_scene_to_file(transfer)
+func _pressed():
+	AudioPlayer.play_ui_click()
+	if transfer != null:
+		AudioPlayer.get_tree().change_scene_to_packed(transfer)
+	if exit_on_click:
+		AudioPlayer.get_tree().quit(67)

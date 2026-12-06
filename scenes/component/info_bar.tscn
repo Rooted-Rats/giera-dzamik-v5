@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://lynwuds8xbcp"]
+
+[ext_resource type="Texture2D" uid="uid://bpbjlqaecxwnb" path="res://assets/round_marker/unknown.png" id="1_mph6p"]
+[ext_resource type="Script" uid="uid://h66vrywtwccw" path="res://scripts/info_bar.gd" id="1_yb4rc"]
+
+[node name="InfoBar" type="ColorRect" unique_id=212230576 node_paths=PackedStringArray("round_score_markers")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -576.0
+offset_right = 576.0
+offset_bottom = 69.0
+grow_horizontal = 2
+script = ExtResource("1_yb4rc")
+round_score_markers = NodePath("RoundScoreMarkers")
+
+[node name="ViewAllCardsBtn" type="Button" parent="." unique_id=1322457681]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 20.0
+offset_right = 130.0
+offset_bottom = 51.0
+text = "View all cards"
+
+[node name="RoundScoreMarkers" type="HBoxContainer" parent="." unique_id=1930488945]
+layout_mode = 0
+offset_left = 524.0
+offset_top = 19.0
+offset_right = 628.0
+offset_bottom = 51.0
+
+[node name="R1" type="TextureRect" parent="RoundScoreMarkers" unique_id=1340857364]
+layout_mode = 2
+texture = ExtResource("1_mph6p")
+stretch_mode = 5
+
+[node name="R2" type="TextureRect" parent="RoundScoreMarkers" unique_id=982611167]
+layout_mode = 2
+texture = ExtResource("1_mph6p")
+stretch_mode = 5
+
+[node name="R3" type="TextureRect" parent="RoundScoreMarkers" unique_id=961732941]
+layout_mode = 2
+texture = ExtResource("1_mph6p")
+stretch_mode = 5

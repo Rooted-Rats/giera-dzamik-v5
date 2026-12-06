@@ -6,10 +6,7 @@ var available_cards: Array[Card] = []
 var placed_cards: Array[Card] = []
 var cap := 0
 
-var lost_marker := preload("res://assets/round_marker/lost.png")
-var won_marker := preload("res://assets/round_marker/won.png")
-
-@export var round_score_markers: Control
+@export var info_bar: Control
 @export var cards_display: Control
 @export var score_display: Label
 @export var cards_preview: Control
@@ -23,13 +20,7 @@ func _ready():
 	shuffled.shuffle()
 	available_cards = shuffled.slice(0, 11)
 	hit()
-	for i in 3:
-		var state = GameGlobal.rounds_state[i]
-		match state:
-			GameGlobal.RoundState.LOST:
-				round_score_markers.get_child(i).texture = lost_marker
-			GameGlobal.RoundState.WON:
-				round_score_markers.get_child(i).texture = won_marker
+	info_bar.update()
 
 func hit():
 	var card = available_cards.pick_random();
