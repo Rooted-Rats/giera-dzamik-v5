@@ -15,6 +15,9 @@ var won_marker := preload("res://assets/round_marker/won.png")
 @export var cards_preview: Control
 @export var darken_overlay: Control
 
+@export var view_all_cards_button_darkened: Button
+@export var view_cards_button: Button
+
 func _ready():
 	var shuffled = GameGlobal.all_cards.duplicate()
 	shuffled.shuffle()
@@ -53,21 +56,43 @@ func _round_end(state: GameGlobal.RoundState):
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
-		if !cards_preview.visible:
-			return
-		cards_preview.visible = false
-		darken_overlay.visible = false
-		for c in cards_preview.get_children():
-			cards_preview.remove_child(c)
+		close_card_preview()
+
+func close_card_preview():
+	cards_preview.visible = false
+	darken_overlay.visible = false
+	for c in cards_preview.get_children():
+		cards_preview.remove_child(c)
+	view_cards_button.visible = true
 
 func _view_cards_pressed():
+	if cards_preview.visible:
+		close_card_preview()
+		return
+	for c in cards_preview.get_children():
+		cards_preview.remove_child(c)
 	for c in available_cards:
 		cards_preview.add_child(c)
 	cards_preview.visible = true
 	darken_overlay.visible = true
+	view_all_cards_button_darkened.visible = false
+	view_cards_button.visible = true
 
 func _on_view_all_cards_pressed():
+	if cards_preview.visible:
+		close_card_preview()
+		return
+	for c in cards_preview.get_children():
+		cards_preview.remove_child(c)
 	for c in GameGlobal.all_cards:
 		cards_preview.add_child(c)
 	cards_preview.visible = true
 	darken_overlay.visible = true
+	view_all_cards_button_darkened.visible = true
+	view_cards_button.visible = false
+
+
+func _darken_overlay_click(event):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			close_card_preview()
