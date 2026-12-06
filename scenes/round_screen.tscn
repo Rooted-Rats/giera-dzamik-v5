@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bhb0wtja85qkj" path="res://scripts/round.gd" id="1_84nwy"]
 [ext_resource type="Texture2D" uid="uid://bpbjlqaecxwnb" path="res://assets/round_marker/unknown.png" id="2_j6p2m"]
 
-[node name="RoundScreen" type="Control" unique_id=1971175001]
+[node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("round_score_markers", "cards_display", "score_display", "cards_preview", "darken_overlay")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,6 +13,11 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_84nwy")
+round_score_markers = NodePath("InfoBar/RoundScoreMarkers")
+cards_display = NodePath("CardsDisp")
+score_display = NodePath("ScoreDisp")
+cards_preview = NodePath("CardsPreview")
+darken_overlay = NodePath("DarkenOverlay")
 
 [node name="BG" type="ColorRect" parent="." unique_id=959162540]
 layout_mode = 1
@@ -41,24 +46,24 @@ offset_right = 130.0
 offset_bottom = 51.0
 text = "View all cards"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="InfoBar" unique_id=219397356]
+[node name="RoundScoreMarkers" type="HBoxContainer" parent="InfoBar" unique_id=219397356]
 layout_mode = 0
 offset_left = 524.0
 offset_top = 19.0
 offset_right = 628.0
 offset_bottom = 51.0
 
-[node name="R1" type="TextureRect" parent="InfoBar/HBoxContainer" unique_id=933154929]
+[node name="R1" type="TextureRect" parent="InfoBar/RoundScoreMarkers" unique_id=933154929]
 layout_mode = 2
 texture = ExtResource("2_j6p2m")
 stretch_mode = 5
 
-[node name="R2" type="TextureRect" parent="InfoBar/HBoxContainer" unique_id=264442889]
+[node name="R2" type="TextureRect" parent="InfoBar/RoundScoreMarkers" unique_id=264442889]
 layout_mode = 2
 texture = ExtResource("2_j6p2m")
 stretch_mode = 5
 
-[node name="R3" type="TextureRect" parent="InfoBar/HBoxContainer" unique_id=1371644221]
+[node name="R3" type="TextureRect" parent="InfoBar/RoundScoreMarkers" unique_id=1371644221]
 layout_mode = 2
 texture = ExtResource("2_j6p2m")
 stretch_mode = 5

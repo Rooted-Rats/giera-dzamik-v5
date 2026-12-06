@@ -1,4 +1,4 @@
-extends TextureRect
+extends BoxContainer
 class_name Card
 
 enum CardType {

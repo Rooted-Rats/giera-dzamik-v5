@@ -9,6 +9,12 @@ var cap := 0
 var lost_marker := preload("res://assets/round_marker/lost.png")
 var won_marker := preload("res://assets/round_marker/won.png")
 
+@export var round_score_markers: Control
+@export var cards_display: Control
+@export var score_display: Label
+@export var cards_preview: Control
+@export var darken_overlay: Control
+
 func _ready():
 	var shuffled = GameGlobal.all_cards.duplicate()
 	shuffled.shuffle()
@@ -18,15 +24,16 @@ func _ready():
 		var state = GameGlobal.rounds_state[i]
 		match state:
 			GameGlobal.RoundState.LOST:
-				$InfoBar/HBoxContainer.get_child(i).texture = lost_marker
+				round_score_markers.get_child(i).texture = lost_marker
 			GameGlobal.RoundState.WON:
-				$InfoBar/HBoxContainer.get_child(i).texture = won_marker
+				round_score_markers.get_child(i).texture = won_marker
 
 func hit():
 	var card = available_cards.pick_random();
 	available_cards.erase(card)
 	placed_cards.append(card)
-	$CardsDisp.add_child(card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE))
+	var drawn_card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE);
+	cards_display.add_child(drawn_card)
 	_update_score()
 
 func stand():
@@ -37,7 +44,7 @@ func stand():
 
 func _update_score():
 	cap = placed_cards.reduce(func(accum, card: Card): return accum + card.value(), 0)
-	$ScoreDisp.text = "CAP: " + str(cap) + " / 11\n" + "SCORE: " + str(cap)
+	score_display.text = "CAP: " + str(cap) + " / 11\n" + "SCORE: " + str(cap)
 	if cap > 11:
 		_round_end(GameGlobal.RoundState.LOST)
 
@@ -46,21 +53,21 @@ func _round_end(state: GameGlobal.RoundState):
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
-		if !$CardsPreview.visible:
+		if !cards_preview.visible:
 			return
-		$CardsPreview.visible = false
-		$DarkenOverlay.visible = false
-		for c in $CardsPreview.get_children():
-			$CardsPreview.remove_child(c)
+		cards_preview.visible = false
+		darken_overlay.visible = false
+		for c in cards_preview.get_children():
+			cards_preview.remove_child(c)
 
 func _view_cards_pressed():
 	for c in available_cards:
-		$CardsPreview.add_child(c)
-	$CardsPreview.visible = true
-	$DarkenOverlay.visible = true
+		cards_preview.add_child(c)
+	cards_preview.visible = true
+	darken_overlay.visible = true
 
 func _on_view_all_cards_pressed():
 	for c in GameGlobal.all_cards:
-		$CardsPreview.add_child(c)
-	$CardsPreview.visible = true
-	$DarkenOverlay.visible = true
+		cards_preview.add_child(c)
+	cards_preview.visible = true
+	darken_overlay.visible = true
