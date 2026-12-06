@@ -2,7 +2,7 @@ extends TextureRect
 class_name Card
 
 enum CardType {
-	JOKER, ACE, KING, QUEEN, JACK
+	ACE, TWO, THREE, FOUR, FIVE
 }
 
 enum CardColor {
@@ -13,19 +13,19 @@ var type: CardType
 var color: CardColor
 
 func _ready():
-	$Label.text = CardType.find_key(type) + " " + CardColor.find_key(color)
+	$Label.text = (str(type+1) if type < 5 else CardType.find_key(type)) + " " + CardColor.find_key(color)
 
 func value() -> int:
 	match type:
 		CardType.ACE:
 			return 1
-		CardType.JOKER:
+		CardType.TWO:
 			return 2
-		CardType.JACK:
+		CardType.THREE:
 			return 3
-		CardType.QUEEN:
+		CardType.FOUR:
 			return 4
-		CardType.KING:
+		CardType.FIVE:
 			return 5
 		_:
 			return 0
