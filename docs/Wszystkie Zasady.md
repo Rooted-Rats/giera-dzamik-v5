@@ -42,13 +42,23 @@ STAND: zakończ rundę
 Jeżeli gracz wygrywa walkę dostaje kasę = 
 3 + ⎣ 𝑠𝑢𝑚𝑚𝑎 𝑆𝐶𝑂𝑅𝐸 𝑧𝑎 𝑤𝑠𝑧𝑦𝑡𝑘𝑖𝑒 𝑟𝑢𝑛𝑑𝑦 / 3𝑋 ⎦ 
 ALBO
-3 + ⎣2 \* 𝑠𝑢𝑚𝑚𝑎 𝑆𝐶𝑂𝑅𝐸 𝑧𝑎 𝑤𝑠𝑧𝑦𝑡𝑘𝑖𝑒 𝑟𝑢𝑛𝑑𝑦 / 3𝑋 ⎦ (jeżeli nie przegrałeś ani jednej rundy) 
+3 + ⎣2 \* 𝑠𝑢𝑚𝑚𝑎 𝑆𝐶𝑂𝑅𝐸 𝑧𝑎 𝑤𝑠𝑧𝑦𝑡𝑘𝑖𝑒 𝑟𝑢𝑛𝑑𝑦 / 3𝑋 ⎦ (jeżeli nie przegrałeś ani jednej rundy)
+
+
+$$
+\text{Kasa} =
+\begin{cases}
+3 + \left\lfloor \dfrac{2 \cdot \sum \text{SCORE}}{3X} \right\rfloor, & \text{jeżeli nie przegrał ani jednej rundy} \\[8pt]
+3 + \left\lfloor \dfrac{\sum \text{SCORE}}{3X} \right\rfloor, & \text{w przeciwnym przypadku}
+\end{cases}
+$$
+*z jakiegos powodu github czasem nie radzi sobie z renderowaniem tego*
 
 Jeżeli gracz przegrywa walkę, run się kończy 
 
 #### **UI WALKI** 
 
-![[UI.png]]
+![](UI.png)
 ## **Sklep** 
 
 W sklepie znajdują się 4 kategorie przedmiotów:
@@ -80,4 +90,4 @@ W sklepie znajdują się do wyboru dwa upgarde-y które fundamentalnie wpływaj�
 
 #### **UI SKLEPU** 
 
-![[ShopUI.png]]
+![](ShopUI.png)
