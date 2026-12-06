@@ -49,8 +49,8 @@ func _view_cards_pressed():
 		$CardsPreview.remove_child(c)
 	for c in available_cards:
 		$CardsPreview.add_child(c)
-	$CardsPreview.visible = true
-	$DarkenOverlay.visible = true
+	$CardsPreview.visible = not $CardsPreview.visible
+	$DarkenOverlay.visible = not $DarkenOverlay.visible
 
 func _on_view_all_cards_pressed():
 	for c in $CardsPreview.get_children():
