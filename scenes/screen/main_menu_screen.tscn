@@ -37,6 +37,7 @@ text = "Settings"
 [node name="QuitButton3" parent="VBoxContainer" unique_id=1586902624 instance=ExtResource("1_0ad5b")]
 layout_mode = 2
 text = "Quit"
+exit_on_click = true
 
 [node name="Label" type="Label" parent="." unique_id=637814389]
 layout_mode = 1

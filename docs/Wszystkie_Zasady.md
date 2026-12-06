@@ -1,0 +1,137 @@
+## RUN
+
+run się składa z 21 “pokoi” na zmianę sklep/walka zaczynając od walki
+
+## Słowniczek pojęć
+
+- CAP = suma wartości kart na ręce
+
+- SCORE = pasywki(CAP)
+
+- MAX CAP = maksymalny cap po przebiciu którego gracz przegrywa (bazowo 11)
+
+- SET = talia na 1 rundę (bazowo z 11 kart)
+
+## Walka
+
+## Walka z krupierem do 2 wygranych rund
+
+POCZĄTEK RUNDY:
+
+losuje ci się n z 20(twoich) kart (n zależne od pasywek, bazowo 11)
+
+- 2. wybierasz dowolną (m) liczbę kart z n wył. kart
+
+- 3. wybrane karty sie usuwają z tej rundy (zostają w puli 20)
+
+- 4. dobierasz (losowo) m kart (do SETA n-m) z całej swojej talii
+
+- 5. z SETEM kart grasz rundę
+
+- 6. dostajesz 1 kartę na rękę
+
+RUNDA: kasyno ma score const (temp) = X
+
+Akcje: HIT: dobierasz z setu kartę
+
+STAND: zakończ rundę
+
+- jak CAP gracza > MAX CAP PRZEGRYWASZ RUNDĘ
+
+- jak cap gracza <= MAX CAP i SCORE > X WYGRYWASZ RUNDE
+
+
+Jeżeli gracz wygrywa walkę dostaje kasę = 3 + ⎣ 𝑠𝑢𝑚𝑚𝑎 𝑆𝐶𝑂𝑅𝐸 𝑧𝑎 𝑤𝑠𝑧𝑦𝑡𝑘𝑖𝑒 𝑟𝑢𝑛𝑑𝑦 / 3𝑋 ⎦ 
+
+ALBO 
+
+3 + ⎣2 * 𝑠𝑢𝑚𝑚𝑎 𝑆𝐶𝑂𝑅𝐸 𝑧𝑎 𝑤𝑠𝑧𝑦𝑡𝑘𝑖𝑒 𝑟𝑢𝑛𝑑𝑦 / 3𝑋 ⎦ (jeżeli nie przegrałeś ani jednej rundy)
+
+Jeżeli gracz przegrywa walkę, run się kończy
+
+UI WALKI
+
+![[UI.png|442]]
+
+## Sklep
+
+W sklepie znajdują się 4 kategorie przedmiotów:
+
+- Karty (do wsadzenia w nasz deck bazowo 20 kart)
+
+- Gamblers Chipy (nasze pasywne bonusy)
+
+- Itemy jednorazowego użytku
+
+- General Upgrade-y
+
+Każdy przedmiot pod sobą ma napisane ile kosztuje. Jak się na jego najedzie to pisze co robi. Po jego zakupie w jego miejsce nic nowego się nie pojawia.
+
+Karty: Po zakupie karty ta wpada do naszego decku, który bazowo ma 20 kart.
+
+Gamblers Chipy: Po zakupie wpadają one do naszych chipów. Ich display poza walką znajduje się na środku górnego paska. Można ich mieć maksymalnie 5. Zanim gracz, który ma pełno chipów może kupić kolejnego musi jakiegoś sprzedać.
+
+Itemy jednorazowego użytku: Po zakupie wpadają do display-a. Display jest w sklepie niewidoczny albo można zrobić wysuwany UI.
+
+General Upgrade-y: W sklepie znajdują się do wyboru dwa upgarde-y które fundamentalnie wpływają na rozgrywkę.
+
+Gracz może kupić tylko jedno. Przykłady:
+
+- Usuń 2 karty z talii
+
+- Twoja talia jednej rundy zwiększa się o +1 lub -1 kartę
+
+- MAX CAP się zwiększa o 1
+
+
+UI SKLEPU
+
+![[ShopUI.png|440]]
+
+LUCKY CHIPY
+
+- 1. small lucky chip: +3 score do asów i 2
+
+- 2. big lucky chip: *2 score dla 4 i 5
+
+- 3. triforce lucky chip: gdy na rece >=2 trójki ich score *3 (ZELDA)
+
+- 4. red lucky chip: +3 score dla kier i karo
+
+- 5. black lucky chip: *2 score dla pik i trefl
+
+- 6. pride lucky chip: *4 score jeżeli na ręce są wszytkie 4 kolory
+
+- 7. bing bong lucky chip: raz na walkę możesz się zapytać czy następna karta wybije poza CAP (PEAK)
+
+- 8. companion lucky chip: *5 score ale po jednej walce się usuwa (PORTAL)
+
+- 9. gamblers lucky chip: na początku walki zamienia się w przypadkowy chip <- tu reference wkleić
+
+- 10. minä lucky chip: modifiery adytywne i multyplikatywne się zamieniają (NOITA)
+
+- 11. keke lucky chip: wszystkie modifiery wpływają na wszytkie karty <-tu balance wkleić (BABA IS YOU)
+
+- 12. unusual lucky chip: wszystkie karty z poza bazowego decka score +1
+
+- 13. robot lucky chip: jeżeli dokładnie dobijasz do CAP+ 5 do score (dicy dungeons)
+
+- 14. The one chip: score * ilość 1 w ręce (1 jeżeli nie ma w ręce) (LOTR)
+
+- 15. lucky cat chip: jeżeli w ręce conajmniej 2 pary score *2 (clover pit)
+
+- 16. placeholder lucky chip: asy liczą się jako 6
+
+- 17. cabbage lucky chip: elementalne karty +2 do score (ATLA)
+
+- 18. Absoulte lucky chip: score z kart to wartość bezwzględna
+
+- 19. Oceans lucky chip: Jeśli masz zagrane DOKŁADNIE 11 kart to score * 11
+
+- 20. broken lucky chip: liczby niecałkowite * 3
+
+KARTY uno +2 : liczy się kako 2 ale dobiera kartę koloru najczęstszego w SET water card : wymień 2 karty z ręki (wartość 1) earth card : nakłada dampen na 1 karte w ręce (+1 do wartośći) (wartość 1) fire card : odrzuć 2 karty z ręki (wartość 1) air card : nakłada elevate na 1 karte w ręce (-1 do wartośći) (wartość 1) karty : 6 7 8 karty : -as -2 -3 -4 -5 karty :½ ⅓ ¼ Jimbo: przypadkowy chip w tej rundzie triggeruje się 2 razy The Moon -> 18 : zmniejsza swoją wartość o 4 za każdą kartę karo w talii The Ocean -> -15 : zwiększa swoją o 4 wartość za każdą karte kier w talii Bird Card -> 2 : liczy się jako każdy symbol kart Scrape -> 2: dobierz 3 karty, odrzuc wszystkie powyzej 1 (#kreatywnosc)
+
+Pie: ma wartość π + e
+
+Pi: ma wartość π
