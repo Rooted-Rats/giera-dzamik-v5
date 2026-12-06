@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://p7455ijdih03"]
+
+[ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="1_ttljw"]
+
+[node name="TransferButton" type="Button" unique_id=236914884]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Litwo Ojczyzno Moja"
+script = ExtResource("1_ttljw")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
