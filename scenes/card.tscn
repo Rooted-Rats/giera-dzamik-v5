@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bdrtlc55u81ig"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://assets/godot.svg" id="1_d81rb"]
+[ext_resource type="Script" uid="uid://cew3moplw6nex" path="res://scripts/card.gd" id="2_6u4wf"]
+
+[node name="Card" type="TextureRect" unique_id=2140738927]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 128.0
+offset_bottom = 128.0
+texture = ExtResource("1_d81rb")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("2_6u4wf")
+metadata/_custom_type_script = "uid://cew3moplw6nex"
+
+[node name="Label" type="Label" parent="." unique_id=1262692973]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

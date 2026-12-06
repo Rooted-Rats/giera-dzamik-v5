@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dvlkcj8figec4"]
+
+[ext_resource type="Script" uid="uid://bhb0wtja85qkj" path="res://scripts/round.gd" id="1_84nwy"]
+
+[node name="RoundScreen" type="Control" unique_id=1971175001]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_84nwy")
+
+[node name="BG" type="ColorRect" parent="." unique_id=959162540]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.44965288, 0.15208475, 0.5402171, 1)
+
+[node name="InfoBar" type="ColorRect" parent="." unique_id=734324552]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 69.0
+
+[node name="HitButton" type="Button" parent="." unique_id=53505636]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 548.0
+offset_right = 301.0
+offset_bottom = 619.0
+text = "HIT"
+
+[node name="StandBtn" type="Button" parent="." unique_id=1087515086]
+layout_mode = 0
+offset_left = 834.0
+offset_top = 540.0
+offset_right = 981.0
+offset_bottom = 611.0
+text = "STAND"
+
+[node name="ViewCardsBtn" type="Button" parent="." unique_id=1398361981]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 534.0
+offset_right = 122.0
+offset_bottom = 631.0
+text = "preview cards"
+
+[node name="CardsDisp" type="HBoxContainer" parent="." unique_id=1128943185]
+custom_maximum_size = Vector2(1152, -1)
+layout_mode = 0
+offset_top = 372.0
+offset_right = 1152.0
+offset_bottom = 526.0
+alignment = 1
+
+[node name="ItemsDisp" type="VBoxContainer" parent="." unique_id=306719738]
+layout_mode = 0
+offset_top = 93.0
+offset_right = 117.0
+offset_bottom = 423.0
+
+[node name="CasinoSideDisp" type="Label" parent="." unique_id=999525614]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 78.0
+offset_right = 583.0
+offset_bottom = 101.0
+text = "TO HIT: 9"
+
+[node name="ScoreDisp" type="Label" parent="." unique_id=1451688499]
+layout_mode = 0
+offset_left = 1053.0
+offset_top = 541.0
+offset_right = 1093.0
+offset_bottom = 564.0
+text = "SCORE:
+X / 11"
+
+[node name="CardsPreview" type="GridContainer" parent="." unique_id=1177991161]
+visible = false
+layout_mode = 0
+offset_left = 300.0
+offset_top = 222.0
+offset_right = 810.0
+offset_bottom = 480.0
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 5
+
+[connection signal="pressed" from="HitButton" to="." method="hit"]
+[connection signal="pressed" from="StandBtn" to="." method="stand"]
+[connection signal="pressed" from="ViewCardsBtn" to="." method="_view_cards_pressed"]
