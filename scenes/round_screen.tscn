@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dvlkcj8figec4"]
 
 [ext_resource type="Script" uid="uid://bhb0wtja85qkj" path="res://scripts/round.gd" id="1_84nwy"]
+[ext_resource type="Texture2D" uid="uid://bpbjlqaecxwnb" path="res://assets/round_marker/unknown.png" id="2_j6p2m"]
 
 [node name="RoundScreen" type="Control" unique_id=1971175001]
 layout_mode = 3
@@ -40,6 +41,28 @@ offset_right = 130.0
 offset_bottom = 51.0
 text = "View all cards"
 
+[node name="HBoxContainer" type="HBoxContainer" parent="InfoBar" unique_id=219397356]
+layout_mode = 0
+offset_left = 524.0
+offset_top = 19.0
+offset_right = 628.0
+offset_bottom = 51.0
+
+[node name="R1" type="TextureRect" parent="InfoBar/HBoxContainer" unique_id=933154929]
+layout_mode = 2
+texture = ExtResource("2_j6p2m")
+stretch_mode = 5
+
+[node name="R2" type="TextureRect" parent="InfoBar/HBoxContainer" unique_id=264442889]
+layout_mode = 2
+texture = ExtResource("2_j6p2m")
+stretch_mode = 5
+
+[node name="R3" type="TextureRect" parent="InfoBar/HBoxContainer" unique_id=1371644221]
+layout_mode = 2
+texture = ExtResource("2_j6p2m")
+stretch_mode = 5
+
 [node name="HitButton" type="Button" parent="." unique_id=53505636]
 layout_mode = 1
 anchors_preset = 2
@@ -49,6 +72,7 @@ offset_left = 154.0
 offset_top = -100.0
 offset_right = 301.0
 offset_bottom = -29.0
+grow_vertical = 0
 text = "HIT"
 
 [node name="StandBtn" type="Button" parent="." unique_id=1087515086]
@@ -62,6 +86,8 @@ offset_left = -318.0
 offset_top = -108.0
 offset_right = -171.0
 offset_bottom = -37.0
+grow_horizontal = 0
+grow_vertical = 0
 text = "STAND"
 
 [node name="ViewCardsBtn" type="Button" parent="." unique_id=1398361981]
