@@ -6,7 +6,7 @@ enum CardType {
 }
 
 enum CardColor {
-	HEART, DIAMOND, LEAF, CLOVER
+	HEART, DIAMOND, SPADE, CLUB
 }
 
 var type: CardType
@@ -30,10 +30,7 @@ func value() -> int:
 		_:
 			return 0
 
-static func create_random() -> Card:
-	var card_type = CardType.values().get(randi_range(0, CardType.values().size()-1))
-	var card_color = CardColor.values().get(randi_range(0, CardColor.values().size()-1))
-	
+static func create(card_type: CardType, card_color: CardColor) -> Card:
 	var card = load("res://scenes/card.tscn").instantiate()
 	card.type = card_type
 	card.color = card_color
