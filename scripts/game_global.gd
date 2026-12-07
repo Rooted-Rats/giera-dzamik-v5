@@ -1,7 +1,6 @@
 extends Node
 
 var rounds_state := [RoundState.NOT_PLAYED, RoundState.NOT_PLAYED, RoundState.NOT_PLAYED]
-var active_lucky_chips: Array[LuckyChip] = []
 var current_round_idx := 0
 enum RoundState {
 	NOT_PLAYED, WON, LOST
