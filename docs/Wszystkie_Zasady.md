@@ -4,9 +4,7 @@ run się składa z 21 “pokoi” na zmianę sklep/walka zaczynając od walki
 
 ## Słowniczek pojęć
 
-- CAP = suma wartości kart na ręce
-
-- SCORE = pasywki(CAP)
+- SCORE = suma wartości wszystkich kart, po standzie JUŻ NIE JEST OGRANICZONA MAX CAP-EM
 
 - MAX CAP = maksymalny cap po przebiciu którego gracz przegrywa (bazowo 11)
 
@@ -36,10 +34,13 @@ Akcje: HIT: dobierasz z setu kartę
 
 STAND: zakończ rundę
 
-- jak CAP gracza > MAX CAP PRZEGRYWASZ RUNDĘ
+- jak SCORE gracza > MAX CAP PRZEGRYWASZ RUNDĘ
 
-- jak cap gracza <= MAX CAP i SCORE > X WYGRYWASZ RUNDE
+- jak SCORE gracza <= MAX CAP > X WYGRYWASZ RUNDE
 
+Jeśli wygrywasz rundę to naliczają się wszystkie chipy po koleji w wybranej kolejności przez gracza. Po tym
+
+- jak SCORE gracza > X WYGRYWASZ RUNDĘ jak nie to PRZEGRYWASZ RUNDĘ
 
 Jeżeli gracz wygrywa walkę dostaje kasę = 3 + ⎣ 𝑠𝑢𝑚𝑚𝑎 𝑆𝐶𝑂𝑅𝐸 𝑧𝑎 𝑤𝑠𝑧𝑦𝑡𝑘𝑖𝑒 𝑟𝑢𝑛𝑑𝑦 / 3𝑋 ⎦ 
 
@@ -94,7 +95,7 @@ UI SKLEPU
 
 - 2. big lucky chip: *2 score dla 4 i 5
 
-- 3. triforce lucky chip: gdy na rece >=2 trójki ich score *3 (ZELDA)
+- 3. triforce lucky chip: gdy na rece >= 2 trójki ich score *3 (ZELDA)
 
 - 4. red lucky chip: +3 score dla kier i karo
 
