@@ -36,8 +36,8 @@ ACTIONS:
 
 ROUND SUMMARY:
 
-1. If a player exceeds the MAX CAP, they lose. If it is equal or lower go to the next step.
-2. Then, calculate the player's SCORE.
+1. If the player STANDS while having exceded the MAX CAP they lose.
+2. If not then a SCORE is calculated based on HAND VALUE and chips.
 3. When a player has higher SCORE than the Croupier, they win. Otherwise, they lose the round.
 
 DUEL SUMMARY:
@@ -108,13 +108,13 @@ SHOP UI
 
 - 10. minä lucky chip: Swap additive and multiplicative modifiers of other chips (NOITA)
 
-- 11. keke lucky chip: Each modifier affecting suits counts towards each card (BABA IS YOU)
+- 11. keke lucky chip: Each chip affecting suits now affects all cards (BABA IS YOU) 
 
 - 12. unusual lucky chip: For each special card in the hand, gain 1 SCORE
 
 - 13. robot lucky chip: If you match the HAND VALUE with MAX CAP, gain +5 SCORE (dicy dungeons)
 
-- 14. The one chip: Multiply SCORE by the amount of cards with value 1 (1 jeżeli nie ma w ręce) (LOTR)
+- 14. The one chip: Multiply SCORE by the amount of cards with value 1 (does nothing if none are present) (LOTR)
 
 - 15. lucky cat chip: If the hand contains two pairs, multiply SCORE by 2. A pair consists of two cards with the same values (clover pit)
 
@@ -124,7 +124,7 @@ SHOP UI
 
 - 18. Absoulte lucky chip: All card values are converted to positive values (absolute)
 
-- 19. Oceans lucky chip: If there are 11 cards in hand, multiply SCORE by 11 (Ocean 11)
+- 19. Oceans lucky chip: If there exactly are 11 cards in hand, multiply SCORE by 11 (Ocean 11)
 
 - 20. broken lucky chip: All non-integer cards have their value multiplied by 3
 
@@ -138,11 +138,11 @@ SHOP UI
 
 - Water card : Swap 2 cards from hand (wartość 1) (avatar last airbender)
 
-- Earth card : Decrease a card's value in your hand by 1 (avatar last airbender)
+- Earth card : Decrease two chosen card values in your hand by 1 (avatar last airbender)
 
 - Fire card : THROW OUT two cards from hand (wartość 1) (avatar last airbender)
 
-- Air card : Increase a card's value in your hand by 1 (avatar last airbender)
+- Air card : Increase two chosen card values in your hand by 1 (avatar last airbender)
 
 - basic cards : 6 7 8 (normal)
 
@@ -150,15 +150,15 @@ SHOP UI
 
 - basic cards :½ ⅓ ¼ (normal)
 
-- Jimbo: A random chip is triggered twice this round (balatro)
+- Jimbo: A random chip is triggered twice this round (wartość 0) (balatro)
 
 - The Moon -> 18 : Decreases its value by 4 for each diamond in SET (tarrot)
 
 - The Devil-> -15 : Increases its value by 4 for each diamond in SET (tarrot)
 
-- Bird Card -> 2 : Counts as each suit (Root)
+- Bird Card -> 2 : Counts as every suit (Root)
 
-- Scrape -> 2: Draw three cards, THROW OUT any of them that has a value above 1 (slay the spire) 
+- Scrape -> 2: Draw three cards, THROW OUT any of them that have a value above 1 (slay the spire) 
 
 - Pie: has a value of π + e
 
@@ -166,21 +166,21 @@ SHOP UI
 
 ## ONE TIME USE ITEMS
 
-1. Golden YAP-ple - Increase MAX CAP  (minecraft)
+1. Golden YAP-ple - Increase MAX CAP by 2 this round  (minecraft)
 
-2. Queen of Spades - Decrease HAND VALUE by 2
+2. Queen of Spades - Decrease HAND VALUE by 2 this round **!!NIE RYSOWAĆ!!**
 
-3. King of Hearts - THROW OUT a card from hand (shrug)
+3. King of Hearts - THROW OUT a chosen card from hand (shrug) **!!NIE RYSOWAĆ!!**
 
-4. One in a bottle - Draw a card with a value 1 (Inscryption)
+4. One in a bottle - Draw a random card with a value 1 (Inscryption)
 
-5. Sokka's spreadsheet - Draw a chosen card directly from SET (ATLA)
+5. Sokka's spreadsheet - Draw a chosen card from SET (ATLA)
 
 6. Scrying Eye - View the next three cards from SET and THROW OUT any of them. (slay the spire)
 
 7. Gambler's brew - Choose up to three cards. THROW OUT them and draw the same amount (slay the spire)
 
-8. The Roots - Select any amount of cards from your hand. Root their value. (Peak)
+8. The Roots - Select any amount of cards from your hand. Take a square root of their values. (Peak)
 
 9. Taxes - Decrease each card's value by -0.2 (turnip boy commits tax evasion)
 
@@ -192,9 +192,9 @@ SHOP UI
 
 13. Moses - Split two cards into two identical cards with half the value (Pięcioksiąg Mojżesza [Tora])
 
-14. Transcendent Embryo - Merge any amount of cards into NiEOp&n0WaN/ ChA05. It has the value of the sum of all selected cards. (Hades II)
+14. Transcendent Embryo - Merge any amount of cards into pR1m0rdI&l cHa0s. It has the value of the sum of all selected cards. (Hades II)
 
-15. Nomai Statue - Remove one of your round losses. (Outer Wilds)
+15. Nomai Statue - Revert one of your loses this DUEL. (Outer Wilds)
 
 
 ## DUEL GIMMICKS
@@ -208,14 +208,26 @@ In each duel there is only one gimmick.
 
 - Every second card you draw has it's value inverted
 
-- Everytime you draw a {diamond} card you draw another card
+- Everytime you draw a diamond card you draw another card
 
-- Every card has dampen (-1 value)
+- Every card has -1 value
 
-- Every card has elevate (+1 value)
+- Every card has +1 value
 
 - SET size is lowered by 5
 
 - You can't lose ANY round this duel
 
 - You have to win 3 rounds to win this duel. It lasts 5 rounds
+
+- Everytime you draw a club card increase GOAL by 3
+
+- One of the poker chips will randomly not trigger each round
+
+- All special cards have their base value set to 0
+
+- You can't choose your set this DUEL
+
+- Immidietly after you STAND one of your cards in hand will be randomly THROWN OUT
+
+- Immidietly after you STAND your chips will be schuflled randomly.
