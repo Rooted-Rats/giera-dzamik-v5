@@ -43,3 +43,5 @@ stretch_mode = 5
 layout_mode = 2
 texture = ExtResource("1_mph6p")
 stretch_mode = 5
+
+[connection signal="pressed" from="ViewAllCardsBtn" to="." method="_on_view_all_cards_btn_pressed"]

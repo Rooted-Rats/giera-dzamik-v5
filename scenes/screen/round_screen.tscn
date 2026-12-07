@@ -179,6 +179,7 @@ theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 20
 columns = 5
 
+[connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HitButton" to="." method="hit"]
 [connection signal="pressed" from="StandBtn" to="." method="stand"]
 [connection signal="gui_input" from="DarkenOverlay" to="." method="_darken_overlay_click"]

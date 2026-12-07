@@ -1,6 +1,7 @@
 extends ColorRect
 
 @export var round_score_markers: HBoxContainer
+signal view_all_cards_pressed
 
 var lost_marker := preload("res://assets/round_marker/lost.png")
 var won_marker := preload("res://assets/round_marker/won.png")
@@ -13,3 +14,7 @@ func update():
 				round_score_markers.get_child(i).texture = lost_marker
 			GameGlobal.RoundState.WON:
 				round_score_markers.get_child(i).texture = won_marker
+
+
+func _on_view_all_cards_btn_pressed() -> void:
+	view_all_cards_pressed.emit()
