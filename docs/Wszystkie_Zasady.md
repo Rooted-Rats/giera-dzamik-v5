@@ -170,7 +170,7 @@ UI SKLEPU
 
 1. Złote YAPko - Zwiększa MAX CAP o 2 na tę rundę (minecraft)
 
-2. Zmniejsza score w tej rundzie o 2 
+2. Dama pik - Zmniejsza score w tej rundzie o 2 
 
 3. King of Hearts - Wyrzuć kartę z ręki (shrug)
 
@@ -184,15 +184,15 @@ UI SKLEPU
 
 8. The Roots - Wybierz dowolną ilość kart w ręce. Ich wartość zostaje zpierwiastkowana. (Peak)
 
-9. Do każdej kart score -0.2
+9. Taxes - Do każdej kart score -0.2 (turnip boy commits tax evasion)
 
 10. Alter the Future - Do SET dołóż 5 losowych kart z talii (Exploding Kittens)
 
-11. Z SET wyrzuć 5 losowych kart
+11. Neuralyzer - Z SET wyrzuć 5 losowych kart (Men In Black)
 
-12. Wybierz dowolną ilość kart z ręki. Zmienia się im suit na wybrany standardowy suit.
+12. Kaleidoscope - Wybierz dowolną ilość kart z ręki. Zmienia się im suit na wybrany standardowy suit. (Slay the spire)
 
-13. Rozdziel jedną kartę na dwie jej identyczne kopie z połową swojego score
+13. Mojrzesz - Rozdziel jedną kartę na dwie jej identyczne kopie z połową swojego score (Pięcioksiąg Mojrzesza - Tora)
 
 14. Transcendent Embryo - Złącz wybraną ilość kart w NiEOp&n0WaN/ ChA05. Ma on taką wartość co suma wszystkich wybranych kart. (Hades II)
 
