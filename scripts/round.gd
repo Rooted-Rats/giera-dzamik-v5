@@ -4,6 +4,7 @@ const MIN_SCORE := 9
 var player_set: Array[Card] = []
 var placed_cards: Array[Card] = []
 var cap := 0
+var score := 0
 
 @export var info_bar: InfoBar
 @export var cards_display: Control
@@ -46,14 +47,25 @@ func hit():
 	cards_display.add_child(drawn_card)
 	_update_score()
 
-func stand(): # TODO: SCORE = pasywki(CAP) (use score here)
-	GameGlobal.round_end(GameGlobal.RoundState.WON if cap >= MIN_SCORE else GameGlobal.RoundState.LOST)
+func stand():
+	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= MIN_SCORE else GameGlobal.RoundState.LOST)
 
 func _update_score():
 	cap = placed_cards.reduce(func(accum, card: Card): return accum + card.value(), 0)
-	score_display.text = "SCORE: " + str(cap) + " / " + str(PlayerData.max_cap)
+	score = _calculate_score()
+	score_display.text = "SCORE: " + str(score) + " / " + str(PlayerData.max_cap)
 	if cap > PlayerData.max_cap:
 		GameGlobal.round_end(GameGlobal.RoundState.LOST)
+		
+func _calculate_score() -> int:
+	var total: int = 0
+	for card in placed_cards:
+		var card_score: int = card.value()
+		for chip in GameGlobal.active_lucky_chips:
+			card_score = chip.modified_score(card_score, card, placed_cards)
+		total += card_score
+	return total
+		
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
