@@ -69,7 +69,7 @@ Każdy przedmiot pod sobą ma napisane ile kosztuje. Jak się na jego najedzie t
 
 Karty: Po zakupie karty ta wpada do naszego decku, który bazowo ma 20 kart.
 
-Gamblers Chipy: Po zakupie wpadają one do naszych chipów. Ich display poza walką znajduje się na środku górnego paska. Można ich mieć maksymalnie 5. Zanim gracz, który ma pełno chipów może kupić kolejnego musi jakiegoś sprzedać.
+Lucky Chipy: Po zakupie wpadają one do naszych chipów. Ich display poza walką znajduje się na środku górnego paska. Można ich mieć maksymalnie 5. Zanim gracz, który ma pełno chipów może kupić kolejnego musi jakiegoś sprzedać.
 
 Itemy jednorazowego użytku: Po zakupie wpadają do display-a. Display jest w sklepie niewidoczny albo można zrobić wysuwany UI.
 
@@ -132,7 +132,7 @@ UI SKLEPU
 
 - 21. Royal promise: W tej rundzie zdobądź *2 score jeżeli masz co najmniej 3 karty w jednym kolorze (root)
 
-- 22. Prismatic Shard: W tej rundzie zdobądź *2 score jeżeli masz 4 różne symbole (stardew valley)
+- 22. Prismatic Shard: Za każdą kartę kier dodaje się globalny mnożnik score +0.25 (stardew valley)
 
 ## Karty Specjalne
 
@@ -140,11 +140,11 @@ UI SKLEPU
 
 - water card : wymień 2 karty z ręki (wartość 1) (avatar last airbender)
 
-- earth card : nakłada dampen na 1 karte w ręce (+1 do wartośći) (wartość 1) (avatar last airbender)
+- earth card : nakłada dampen na 1 karte w ręce (-1 do wartośći) (wartość 1) (avatar last airbender)
 
 - fire card : odrzuć 2 karty z ręki (wartość 1) (avatar last airbender)
 
-- air card : nakłada elevate na 1 karte w ręce (-1 do wartośći) (wartość 1) (avatar last airbender)
+- air card : nakłada elevate na 1 karte w ręce (+1 do wartośći) (wartość 1) (avatar last airbender)
 
 - karty : 6 7 8 (zwykłe)
 
@@ -165,3 +165,58 @@ UI SKLEPU
 - Pie: ma wartość π + e
 
 - Pi: ma wartość π
+
+## One Time Use Itemy
+
+1. Złote YAPko - Zwiększa MAX CAP o 2 na tę rundę (minecraft)
+
+2. Zmniejsza score w tej rundzie o 2 
+
+3. King of Hearts - Wyrzuć kartę z ręki (shrug)
+
+4. Jedynka w butelce - Po użyciu dobierz kartę o losową nominale 1 (Inscryption)
+
+5. Sokka's spreadsheet - Dobierz wybraną kartę z SET (ATLA)
+
+6. Scrying Eye - Podejrzyj następne 3 karty które dobierzesz. Możesz wyrzucić dowolną ich ilość. (slay the spire)
+
+7. Gambler's brew - wybierz do 3 kart. odrzuć je i dobierz tyle samo w ich miejsce (slay the spire) 
+
+8. The Roots - Wybierz dowolną ilość kart w ręce. Ich wartość zostaje zpierwiastkowana. (Peak)
+
+9. Do każdej kart score -0.2
+
+10. Alter the Future - Do SET dołóż 5 losowych kart z talii (Exploding Kittens)
+
+11. Z SET wyrzuć 5 losowych kart
+
+12. Wybierz dowolną ilość kart z ręki. Zmienia się im suit na wybrany standardowy suit.
+
+13. Rozdziel jedną kartę na dwie jej identyczne kopie z połową swojego score
+
+14. Transcendent Embryo - Złącz wybraną ilość kart w NiEOp&n0WaN/ ChA05. Ma on taką wartość co suma wszystkich wybranych kart. (Hades II)
+
+15. Nomai Statue - Usuń jedną ze swoich porażek w tej walce. (Outer Wilds)
+
+## Gimicki na walki
+
+Leveli jest jedenaście. Na pewno pierwszy level jest najbardziej plain. Drugi pewnie też będzie bez gimicku, zaczynają się one więc od lvl3.
+W jednej walce występuje tylko jeden gimick.
+
+- You can use only one active item per round
+
+- You begin with two cards in hand
+
+- Every second card you draw has it's value inverted
+
+- Everytime you draw a {karo} card you draw another card
+
+- Every card has dampen (-1 do wartośći)
+
+- Every card has elevate (+1 do wartości)
+
+- SET size is lowered by 5
+
+- You can't lose ANY round this duel
+
+- You have to win 3 rounds to win this duel. It lasts 5 rounds
