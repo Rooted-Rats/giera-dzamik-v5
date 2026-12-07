@@ -51,7 +51,7 @@ func stand(): # TODO: SCORE = pasywki(CAP) (use score here)
 
 func _update_score():
 	cap = placed_cards.reduce(func(accum, card: Card): return accum + card.value(), 0)
-	score_display.text = "CAP: " + str(cap) + " / " + str(PlayerData.max_cap) + "\n" + "SCORE: " + str(cap)
+	score_display.text = "SCORE: " + str(cap) + " / " + str(PlayerData.max_cap)
 	if cap > PlayerData.max_cap:
 		GameGlobal.round_end(GameGlobal.RoundState.LOST)
 

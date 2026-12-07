@@ -162,8 +162,7 @@ offset_right = -40.0
 offset_bottom = -39.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "SCORE:
-0 / 11"
+text = "SCORE: 0 / 11"
 
 [node name="DarkenOverlay" type="ColorRect" parent="." unique_id=1483355938]
 layout_mode = 0
