@@ -1,6 +1,5 @@
 extends Node
 
-var all_cards: Array[Card] = []
 var rounds_state := [RoundState.NOT_PLAYED, RoundState.NOT_PLAYED, RoundState.NOT_PLAYED]
 var current_round_idx := 0
 enum RoundState {
@@ -8,11 +7,6 @@ enum RoundState {
 }
 
 func init_game_state():
-	all_cards = []
-	for type in Card.CardType.values():
-		for color in Card.CardColor.values():
-			all_cards.append(Card.create(type, color))
-	all_cards.shuffle()
 	rounds_state = [RoundState.NOT_PLAYED, RoundState.NOT_PLAYED, RoundState.NOT_PLAYED]
 	current_round_idx = 0
 

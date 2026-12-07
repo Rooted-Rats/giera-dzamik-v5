@@ -20,6 +20,7 @@ config/icon="uid://dr6vtnlty0wmf"
 
 GameGlobal="*uid://blhs62ruawda"
 AudioPlayer="*uid://b4066bcvt8hfb"
+PlayerData="*uid://d3wjcbgi33w0x"
 
 [display]
 

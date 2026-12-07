@@ -1,9 +1,7 @@
 extends Node
 
-const MAX_ALLOWED_CAP := 11
 const MIN_SCORE := 9
-const DECK_SIZE := 11
-var available_cards: Array[Card] = []
+var player_set: Array[Card] = []
 var placed_cards: Array[Card] = []
 var cap := 0
 
@@ -19,30 +17,30 @@ var cap := 0
 
 func _ready():
 	info_bar.update()
-	var shuffled = GameGlobal.all_cards.duplicate()
+	var shuffled = PlayerData.player_deck.duplicate()
 	shuffled.shuffle()
-	available_cards = shuffled.slice(0, DECK_SIZE)
-	cards_preview.show_cards(available_cards, CardsPreview.Mode.REROLL)
+	player_set = shuffled.slice(0, PlayerData.player_set_size)
+	cards_preview.show_cards(player_set, CardsPreview.Mode.REROLL)
 
 func _reroll_cards_pressed():
 	early_reroll_view.visible = false
 	var selected_cards = cards_preview.get_cards().filter(func(c: Card): return c.selected)
 	cards_preview.hide_cards()
-	var shuffled_to_add = GameGlobal.all_cards.filter(func(c: Card): return c not in available_cards).duplicate()
+	var shuffled_to_add = PlayerData.player_deck.filter(func(c: Card): return c not in player_set).duplicate()
 	shuffled_to_add.shuffle()
 	for c in selected_cards:
-		available_cards.erase(c)
-	available_cards.append_array(shuffled_to_add.slice(0, selected_cards.size()))
-	if available_cards.size() < DECK_SIZE:
-		var to_add_overflow = GameGlobal.all_cards.filter(func(c: Card): return c not in available_cards).duplicate()
+		player_set.erase(c)
+	player_set.append_array(shuffled_to_add.slice(0, selected_cards.size()))
+	if player_set.size() < PlayerData.player_set_size:
+		var to_add_overflow = PlayerData.player_deck.filter(func(c: Card): return c not in player_set).duplicate()
 		to_add_overflow.shuffle()
-		available_cards.append_array(to_add_overflow.slice(0, DECK_SIZE - available_cards.size()))
+		player_set.append_array(to_add_overflow.slice(0, PlayerData.player_set_size - player_set.size()))
 	hit()
 	info_bar.update()
 
 func hit():
-	var card = available_cards.pick_random();
-	available_cards.erase(card)
+	var card = player_set.pick_random();
+	player_set.erase(card)
 	placed_cards.append(card)
 	var drawn_card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE);
 	cards_display.add_child(drawn_card)
@@ -53,8 +51,8 @@ func stand(): # TODO: SCORE = pasywki(CAP) (use score here)
 
 func _update_score():
 	cap = placed_cards.reduce(func(accum, card: Card): return accum + card.value(), 0)
-	score_display.text = "CAP: " + str(cap) + " / 11\n" + "SCORE: " + str(cap)
-	if cap > 11:
+	score_display.text = "SCORE: " + str(cap) + " / " + str(PlayerData.max_cap)
+	if cap > PlayerData.max_cap:
 		GameGlobal.round_end(GameGlobal.RoundState.LOST)
 
 func _input(event):
@@ -65,7 +63,7 @@ func _view_cards_pressed():
 	if cards_preview.visible:
 		cards_preview.hide_cards()
 		return
-	cards_preview.show_cards(available_cards, CardsPreview.Mode.VIEW_AVAILABLE)
+	cards_preview.show_cards(player_set, CardsPreview.Mode.VIEW_AVAILABLE)
 	view_all_cards_button_darkened.visible = false
 	view_cards_button.visible = true
 
@@ -73,7 +71,7 @@ func _on_view_all_cards_pressed():
 	if cards_preview.visible:
 		cards_preview.hide_cards()
 		return
-	cards_preview.show_cards(GameGlobal.all_cards, CardsPreview.Mode.VIEW_AVAILABLE)
+	cards_preview.show_cards(PlayerData.player_deck, CardsPreview.Mode.VIEW_AVAILABLE)
 	view_all_cards_button_darkened.visible = true
 	view_cards_button.visible = false
 
