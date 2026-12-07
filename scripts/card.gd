@@ -9,8 +9,13 @@ enum CardColor {
 	HEART, DIAMOND, SPADE, CLUB
 }
 
-var type: CardType
-var color: CardColor
+@export var type: CardType
+@export var color: CardColor
+@export var selectable := false
+@export var selected := false:
+	set(val):
+		selected = val
+		modulate = Color.ORANGE_RED if selected else Color.WHITE
 
 func _ready():
 	$Label.text = (str(type+1) if type < 5 else CardType.find_key(type)) + " " + CardColor.find_key(color)
@@ -36,3 +41,7 @@ static func create(card_type: CardType, card_color: CardColor) -> Card:
 	card.color = card_color
 
 	return card
+
+func _on_gui_input(event: InputEvent):
+	if selectable and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+		selected = not selected

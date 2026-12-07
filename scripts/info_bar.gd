@@ -1,4 +1,4 @@
-extends ColorRect
+class_name InfoBar extends ColorRect
 
 @export var round_score_markers: HBoxContainer
 signal view_all_cards_pressed

@@ -8,4 +8,4 @@ offset_bottom = 8.0
 text = "Litwo Ojczyzno Moja"
 script = ExtResource("1_ttljw")
 
-[connection signal="pressed" from="." to="." method="_pressed"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

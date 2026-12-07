@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://djqcintoumwyg"]
+
+[resource]
+FlowContainer/constants/h_separation = 20
+FlowContainer/constants/v_separation = 20
+HeaderLarge/font_sizes/font_size = 32

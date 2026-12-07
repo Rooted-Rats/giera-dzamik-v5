@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bhb0wtja85qkj" path="res://scripts/round.gd" id="1_84nwy"]
 [ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://assets/shader/rotating_background.gdshader" id="2_kuf61"]
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="2_ps72f"]
+[ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="3_34yy6"]
+[ext_resource type="Theme" uid="uid://djqcintoumwyg" path="res://assets/main_theme.tres" id="4_m83j4"]
 
 [sub_resource type="Gradient" id="Gradient_34yy6"]
 offsets = PackedFloat32Array(0, 0.0882353, 0.34162897, 0.45022625, 0.61312217, 0.7760181, 0.84841627)
@@ -29,7 +31,7 @@ shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
 shader_parameter/noise_magnitude = 0.106000005035
 shader_parameter/rotation_speed = 0.0050000002375
 
-[node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("info_bar", "cards_display", "score_display", "cards_preview", "darken_overlay", "view_all_cards_button_darkened", "view_cards_button")]
+[node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("info_bar", "cards_display", "score_display", "cards_preview", "darken_overlay", "view_all_cards_button_darkened", "view_cards_button", "early_reroll_view")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,6 +40,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = ExtResource("4_m83j4")
 script = ExtResource("1_84nwy")
 info_bar = NodePath("InfoBar")
 cards_display = NodePath("CardsDisp")
@@ -46,6 +49,7 @@ cards_preview = NodePath("CardsPreview")
 darken_overlay = NodePath("DarkenOverlay")
 view_all_cards_button_darkened = NodePath("DarkenOverlay/ViewAllCardsBtn")
 view_cards_button = NodePath("ViewCardsBtn")
+early_reroll_view = NodePath("EarlyRerollView")
 
 [node name="BG" type="ColorRect" parent="." unique_id=959162540]
 material = SubResource("ShaderMaterial_ps72f")
@@ -55,7 +59,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.44965288, 0.15208475, 0.5402171, 1)
+color = Color(0.25490198, 0.06666667, 0.023529412, 1)
 
 [node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("2_ps72f")]
 layout_mode = 0
@@ -162,13 +166,13 @@ text = "SCORE:
 X / 11"
 
 [node name="DarkenOverlay" type="ColorRect" parent="." unique_id=1483355938]
-visible = false
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.15050223, 0.17617397, 0.20698006, 0.94509804)
 
 [node name="ViewAllCardsBtn" type="Button" parent="DarkenOverlay" unique_id=794486750]
+visible = false
 layout_mode = 0
 offset_left = 16.0
 offset_top = 20.0
@@ -177,6 +181,7 @@ offset_bottom = 51.0
 text = "View all cards"
 
 [node name="ViewCardsBtn" type="Button" parent="." unique_id=1398361981]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -188,23 +193,40 @@ offset_bottom = -11.0
 grow_vertical = 0
 text = "preview cards"
 
-[node name="CardsPreview" type="GridContainer" parent="." unique_id=1177991161]
-visible = false
+[node name="EarlyRerollView" type="Control" parent="." unique_id=1745617384]
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Title" type="Label" parent="EarlyRerollView" unique_id=835465493]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -576.0
+offset_right = 576.0
+offset_bottom = 82.0
+grow_horizontal = 2
+theme_type_variation = &"HeaderLarge"
+text = "Choose any number of cards to reroll"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ContinueToGameBtn" type="Button" parent="EarlyRerollView" unique_id=117789408]
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -255.0
-offset_top = -129.0
-offset_right = 255.0
-offset_bottom = 129.0
+offset_left = -60.0
+offset_top = 200.0
+offset_right = 60.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
-columns = 5
+text = "Continue"
+
+[node name="CardsPreview" parent="." unique_id=1504670242 instance=ExtResource("3_34yy6")]
+layout_mode = 1
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HitButton" to="." method="hit"]
@@ -212,3 +234,5 @@ columns = 5
 [connection signal="gui_input" from="DarkenOverlay" to="." method="_darken_overlay_click"]
 [connection signal="pressed" from="DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="ViewCardsBtn" to="." method="_view_cards_pressed"]
+[connection signal="pressed" from="EarlyRerollView/ContinueToGameBtn" to="." method="_reroll_cards_pressed"]
+[connection signal="visibility_changed" from="CardsPreview" to="." method="_on_cards_preview_visibility_changed"]
