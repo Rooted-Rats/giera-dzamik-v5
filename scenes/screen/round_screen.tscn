@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dvlkcj8figec4"]
 
 [ext_resource type="Script" uid="uid://bhb0wtja85qkj" path="res://scripts/round.gd" id="1_84nwy"]
-[ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://scenes/screen/background.gdshader" id="2_kuf61"]
+[ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://assets/shader/rotating_background.gdshader" id="2_kuf61"]
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="2_ps72f"]
 
 [sub_resource type="Gradient" id="Gradient_34yy6"]
-offsets = PackedFloat32Array(0.15768622, 0.3732171, 0.40491283, 0.66164815, 0.9231379, 0.9881141)
+offsets = PackedFloat32Array(0.15768622, 0.3732171, 0.3966942, 0.66164815, 0.9231379, 0.9881141)
 colors = PackedColorArray(0, 0.6059047, 0, 1, 0.093318515, 0.346235, 0.17947564, 1, 2.7675182e-07, 0.39587763, 0.15854138, 1, 0.073360614, 0.7778687, 0.21427357, 1, 0.043923445, 0.30700737, 0, 1, 0.043923445, 0.30700737, 0, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_34yy6"]
@@ -18,22 +18,16 @@ seed = 3
 frequency = 0.0303
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kuf61"]
+generate_mipmaps = false
 noise = SubResource("FastNoiseLite_jqshn")
 seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ps72f"]
 shader = ExtResource("2_kuf61")
 shader_parameter/image_color = SubResource("GradientTexture1D_34yy6")
-shader_parameter/ambient_light = Color(0, 0, 0, 1)
-shader_parameter/light_color = Color(0, 0, 0, 1)
-shader_parameter/light_direction = Vector3(0.57735, 0.57735, 0.57735)
 shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
 shader_parameter/noise_magnitude = 0.106000005035
 shader_parameter/rotation_speed = 0.0050000002375
-shader_parameter/convexity = 1.0
-shader_parameter/margin = 1.125
-shader_parameter/specular_power = 5.0
-shader_parameter/specular_intensity = 0.25
 
 [node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("info_bar", "cards_display", "score_display", "cards_preview", "darken_overlay", "view_all_cards_button_darkened", "view_cards_button")]
 layout_mode = 3
