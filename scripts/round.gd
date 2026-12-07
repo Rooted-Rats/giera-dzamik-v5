@@ -3,7 +3,6 @@ extends Node
 const MIN_SCORE := 9
 var player_set: Array[Card] = []
 var placed_cards: Array[Card] = []
-var cap := 0
 var score := 0
 
 @export var info_bar: InfoBar
@@ -48,24 +47,25 @@ func hit():
 	_update_score()
 
 func stand():
+	_update_score()
+	score = _apply_score_modifiers()
+	score_display.text = "SCORE: " + str(score)
 	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= MIN_SCORE else GameGlobal.RoundState.LOST)
 
 func _update_score():
-	cap = placed_cards.reduce(func(accum, card: Card): return accum + card.value(), 0)
-	score = _calculate_score()
+	score = placed_cards.reduce(func(accum, card: Card): return accum + card.value(), 0)
 	score_display.text = "SCORE: " + str(score) + " / " + str(PlayerData.max_cap)
-	if cap > PlayerData.max_cap:
+	if score > PlayerData.max_cap:
 		GameGlobal.round_end(GameGlobal.RoundState.LOST)
-		
-func _calculate_score() -> int:
+
+func _apply_score_modifiers() -> int:
 	var total: int = 0
 	for card in placed_cards:
 		var card_score: int = card.value()
-		for chip in GameGlobal.active_lucky_chips:
+		for chip in PlayerData.player_chips:
 			card_score = chip.modified_score(card_score, card, placed_cards)
 		total += card_score
 	return total
-		
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):

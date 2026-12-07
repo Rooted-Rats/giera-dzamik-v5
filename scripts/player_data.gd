@@ -4,7 +4,7 @@ var player_deck: Array[Card] = []
 var player_set_size: int = 11
 var max_cap: int = 11
 var player_money: int = 0
-var player_chips: Array = []
+var player_chips: Array[LuckyChip] = []
 var player_items: Array = []
 
 func _ready() -> void:
