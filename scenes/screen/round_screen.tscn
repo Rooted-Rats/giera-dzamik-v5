@@ -5,8 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="2_ps72f"]
 
 [sub_resource type="Gradient" id="Gradient_34yy6"]
-offsets = PackedFloat32Array(0.15768622, 0.3732171, 0.3966942, 0.66164815, 0.9231379, 0.9881141)
-colors = PackedColorArray(0, 0.6059047, 0, 1, 0.093318515, 0.346235, 0.17947564, 1, 2.7675182e-07, 0.39587763, 0.15854138, 1, 0.073360614, 0.7778687, 0.21427357, 1, 0.043923445, 0.30700737, 0, 1, 0.043923445, 0.30700737, 0, 1)
+offsets = PackedFloat32Array(0, 0.0882353, 0.34162897, 0.45022625, 0.61312217, 0.7760181, 0.84841627)
+colors = PackedColorArray(0.07591114, 0.35415116, 0.43106464, 1, 0.28588635, 0.38567868, 0.7280254, 1, 0.22653759, 0.6261766, 0.45787627, 1, 0.10045271, 0.6866881, 0.6296185, 1, 0.051371157, 0.524417, 0.6181007, 1, 0.043137256, 0.30980393, 0.5568628, 1, 0.28627452, 0.38431373, 0.7294118, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_34yy6"]
 gradient = SubResource("Gradient_34yy6")
