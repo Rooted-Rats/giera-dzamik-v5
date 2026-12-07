@@ -88,7 +88,7 @@ UI SKLEPU
 
 ![[ShopUI.png|440]]
 
-LUCKY CHIPY
+## LUCKY CHIPY
 
 - 1. small lucky chip: +3 score do asów i 2
 
@@ -130,8 +130,38 @@ LUCKY CHIPY
 
 - 20. broken lucky chip: liczby niecałkowite * 3
 
-KARTY uno +2 : liczy się kako 2 ale dobiera kartę koloru najczęstszego w SET water card : wymień 2 karty z ręki (wartość 1) earth card : nakłada dampen na 1 karte w ręce (+1 do wartośći) (wartość 1) fire card : odrzuć 2 karty z ręki (wartość 1) air card : nakłada elevate na 1 karte w ręce (-1 do wartośći) (wartość 1) karty : 6 7 8 karty : -as -2 -3 -4 -5 karty :½ ⅓ ¼ Jimbo: przypadkowy chip w tej rundzie triggeruje się 2 razy The Moon -> 18 : zmniejsza swoją wartość o 4 za każdą kartę karo w talii The Ocean -> -15 : zwiększa swoją o 4 wartość za każdą karte kier w talii Bird Card -> 2 : liczy się jako każdy symbol kart Scrape -> 2: dobierz 3 karty, odrzuc wszystkie powyzej 1 (#kreatywnosc)
+- 21. Royal promise: W tej rundzie zdobądź *2 score jeżeli masz co najmniej 3 karty w jednym kolorze (root)
 
-Pie: ma wartość π + e
+- 22. Prismatic Shard: W tej rundzie zdobądź *2 score jeżeli masz 4 różne symbole (stardew valley)
 
-Pi: ma wartość π
+## Karty Specjalne
+
+- KARTY uno +2 : liczy się karo 2 ale dobiera kartę koloru najczęstszego w SET (uno)
+
+- water card : wymień 2 karty z ręki (wartość 1) (avatar last airbender)
+
+- earth card : nakłada dampen na 1 karte w ręce (+1 do wartośći) (wartość 1) (avatar last airbender)
+
+- fire card : odrzuć 2 karty z ręki (wartość 1) (avatar last airbender)
+
+- air card : nakłada elevate na 1 karte w ręce (-1 do wartośći) (wartość 1) (avatar last airbender)
+
+- karty : 6 7 8 (zwykłe)
+
+- karty : -as -2 -3 -4 -5 (takie antimatter)
+
+- karty :½ ⅓ ¼ (zwykłe)
+
+- Jimbo: przypadkowy chip w tej rundzie triggeruje się 2 razy (balatro)
+
+- The Moon -> 18 : zmniejsza swoją wartość o 4 za każdą kartę karo w talii (tarrot)
+
+- The Devil-> -15 : zwiększa swoją o 4 wartość za każdą karte kier w talii (tarrot)
+
+- Bird Card -> 2 : liczy się jako każdy symbol kart (Root)
+
+- Scrape -> 2: dobierz 3 karty, odrzuc wszystkie powyzej 1 (#kreatywnosc) (slay the spire) 
+
+- Pie: ma wartość π + e
+
+- Pi: ma wartość π
