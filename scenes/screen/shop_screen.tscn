@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cop0wfgfwr1hn"]
 
-[ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://scenes/screen/background.gdshader" id="1_ueblv"]
+[ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://assets/shader/rotating_background.gdshader" id="1_ueblv"]
 
 [sub_resource type="Gradient" id="Gradient_uposk"]
 offsets = PackedFloat32Array(0.15768622, 0.3732171, 0.40491283, 0.66164815, 0.9231379, 0.9881141)
