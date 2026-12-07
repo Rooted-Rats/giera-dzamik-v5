@@ -8,9 +8,13 @@ enum RoundState {
 }
 
 func _ready():
+	init_game_state()
+
+func init_game_state():
 	for type in Card.CardType.values():
 		for color in Card.CardColor.values():
 			all_cards.append(Card.create(type, color))
+	all_cards.shuffle()
 
 func round_end(state: RoundState):
 	GameGlobal.rounds_state[GameGlobal.current_round_idx] = state
@@ -19,5 +23,6 @@ func round_end(state: RoundState):
 		get_tree().change_scene_to_file("res://scenes/screen/shop_screen.tscn")
 	elif rounds_state.count(RoundState.LOST) >= 2:
 		get_tree().change_scene_to_file("res://scenes/screen/loose_screen.tscn")
+		init_game_state()
 	else:
 		get_tree().change_scene_to_file("res://scenes/screen/round_screen.tscn")
