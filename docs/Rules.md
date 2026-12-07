@@ -1,0 +1,221 @@
+## RUN
+
+A run is based on 21 levels alternating between duels and shops
+
+## GLOSSARY
+
+- HAND VALUE = sum of values of cards in hand
+
+- MAX CAP = maximum limit of HAND VALUE - 11 by default. If a player exceeds it before STAND, they lose the round
+
+- SCORE = total value including gains from lucky chips etc. with the base being the HAND VALUE.
+
+- SET = a pool of cards from the deck chosen for one round (base of 11 cards)
+
+- DECK = each card a player has. At the beginning it consists of 20 basic cards.
+
+- THROW OUT = discard a card, it will not be used again this turn
+
+## DUEL
+
+## Duel with a Croupier - Best-of-three Rounds Match
+
+ROUND SETUP:
+
+- 1. Choose your SET. It is created by adding 11 random cards from the player's deck from which each can be rerolled once.
+
+- 2. Begin the round by drawing one card from your SET.
+
+GOAL: Casino has a score - X depending on the level. A player needs to beat that score in order to win the round.
+
+ACTIONS: 
+
+- HIT: Draw a card from SET
+
+- STAND: End the round
+
+ROUND SUMMARY:
+
+1. If a player exceeds the MAX CAP, they lose. If it is equal or lower go to the next step.
+2. Then, calculate the player's SCORE.
+3. When a player has higher SCORE than the Croupier, they win. Otherwise, they lose the round.
+
+DUEL SUMMARY:
+
+- For winning a DUEL a player receives -> 3 + ⎣ summed 𝑆𝐶𝑂𝑅𝐸 for all rounds / 3𝑋 ⎦  
+
+- For winning a DUEL without losing a ROUND -> 3 + ⎣2 * summed 𝑆𝐶𝑂𝑅𝐸 for all rounds / 3𝑋 ⎦ 
+
+- If a player loses a DUEL, the run is ended in a loss.
+
+DUEL UI
+
+![[UI.png|442]]
+
+## SHOP
+
+The shop presents four categories of purchasable items
+
+- Cards
+
+- Lucky Chips
+
+- One Time Use Items
+
+- General Upgrades
+
+Each item has a separate price with a description of their functionality. After purchasing an item the shop is not restocked
+
+Special Cards: After purchasing a card it is added to the DECK
+
+Lucky Chips: After purchasing they are added to the player's chip collection. They are displayed at the top of a screen outside of a DUEL. There is a maximum of 5 chips a player can have. If a player has 5 chips they need to sell one before purchasing another.
+
+One Time Use Items: After purchase they are added to player's items
+
+General Upgrades: There are two upgrades available in one shop. They provide a fundamental change to the gameplay. A player can only buy one of them.
+
+Examples of General Upgrades:
+- Remove two cards from the DECK
+
+- A player's SET size is increased/decreased by 1
+
+- MAX CAP is increased by 1
+
+
+SHOP UI
+
+![[ShopUI.png|440]]
+
+## LUCKY CHIPS
+
+- 1. small lucky chip: For each card with a value of 1 or 2, gain 3 SCORE 
+
+- 2. big lucky chip: For each card with a value of 4 or 5, gain 2 SCORE 
+
+- 3. triforce lucky chip: If a player has two or more cards with value 3, gain 3 SCORE for each  (ZELDA)
+
+- 4. red lucky chip: For each card with a suit of hearts or diamonds, gain 3 SCORE
+
+- 5. black lucky chip: For each card with a suit of spades or clubs, gain 2 SCORE
+
+- 6. pride lucky chip: If each suit is in the hand, multiply SCORE by 4
+
+- 7. bing bong lucky chip: A player can check if the next card drawn will exceed MAX CAP (PEAK)
+
+- 8. companion lucky chip: Multiply SCORE by 5. It is removed after one DUEL (PORTAL)
+
+- 9. gamblers lucky chip: Transform into a random chip (missing reference)
+
+- 10. minä lucky chip: Swap additive and multiplicative modifiers of other chips (NOITA)
+
+- 11. keke lucky chip: Each modifier affecting suits counts towards each card (BABA IS YOU)
+
+- 12. unusual lucky chip: For each special card in the hand, gain 1 SCORE
+
+- 13. robot lucky chip: If you match the HAND VALUE with MAX CAP, gain +5 SCORE (dicy dungeons)
+
+- 14. The one chip: Multiply SCORE by the amount of cards with value 1 (1 jeżeli nie ma w ręce) (LOTR)
+
+- 15. lucky cat chip: If the hand contains two pairs, multiply SCORE by 2. A pair consists of two cards with the same values (clover pit)
+
+- 16. placeholder lucky chip: Aces count as having value 6
+
+- 17. cabbage lucky chip: For each elemental card, gain +2 SCORE (ATLA)
+
+- 18. Absoulte lucky chip: All card values are converted to positive values (absolute)
+
+- 19. Oceans lucky chip: If there are 11 cards in hand, multiply SCORE by 11 (Ocean 11)
+
+- 20. broken lucky chip: All non-integer cards have their value multiplied by 3
+
+- 21. Royal promise: If you have at least three cards in one suit, multiply SCORE by 2 (Root)
+
+- 22. Prismatic Shard: For each card played, a global score multiplier of +0.25 is added (stardew valley)
+
+## SPECIAL CARDS
+
+- UNO +2 cards: This counts as 2 diamond. When drawn, draw one card from the most common suit in SET (uno)
+
+- Water card : Swap 2 cards from hand (wartość 1) (avatar last airbender)
+
+- Earth card : Decrease a card's value in your hand by 1 (avatar last airbender)
+
+- Fire card : THROW OUT two cards from hand (wartość 1) (avatar last airbender)
+
+- Air card : Increase a card's value in your hand by 1 (avatar last airbender)
+
+- basic cards : 6 7 8 (normal)
+
+- basic cards : -ace -2 -3 -4 -5 (antimatter)
+
+- basic cards :½ ⅓ ¼ (normal)
+
+- Jimbo: A random chip is triggered twice this round (balatro)
+
+- The Moon -> 18 : Decreases its value by 4 for each diamond in SET (tarrot)
+
+- The Devil-> -15 : Increases its value by 4 for each diamond in SET (tarrot)
+
+- Bird Card -> 2 : Counts as each suit (Root)
+
+- Scrape -> 2: Draw three cards, THROW OUT any of them that has a value above 1 (slay the spire) 
+
+- Pie: has a value of π + e
+
+- Pi: has a value of π
+
+## ONE TIME USE ITEMS
+
+1. Golden YAP-ple - Increase MAX CAP  (minecraft)
+
+2. Queen of Spades - Decrease HAND VALUE by 2
+
+3. King of Hearts - THROW OUT a card from hand (shrug)
+
+4. One in a bottle - Draw a card with a value 1 (Inscryption)
+
+5. Sokka's spreadsheet - Draw a chosen card directly from SET (ATLA)
+
+6. Scrying Eye - View the next three cards from SET and THROW OUT any of them. (slay the spire)
+
+7. Gambler's brew - Choose up to three cards. THROW OUT them and draw the same amount (slay the spire)
+
+8. The Roots - Select any amount of cards from your hand. Root their value. (Peak)
+
+9. Taxes - Decrease each card's value by -0.2 (turnip boy commits tax evasion)
+
+10. Alter the Future - Add 5 random cards from deck to SET (Exploding Kittens)
+
+11. Neuralyzer - THROW OUT 5 random cards from SET (Men In Black)
+
+12. Kaleidoscope - Select any amount of cards from your hand. Change their suit to a chosen suit. (Slay the spire)
+
+13. Moses - Split two cards into two identical cards with half the value (Pięcioksiąg Mojżesza [Tora])
+
+14. Transcendent Embryo - Merge any amount of cards into NiEOp&n0WaN/ ChA05. It has the value of the sum of all selected cards. (Hades II)
+
+15. Nomai Statue - Remove one of your round losses. (Outer Wilds)
+
+
+## DUEL GIMMICKS
+
+There are 11 levels. The gimmicks are introduced from level 3.
+In each duel there is only one gimmick.
+
+- You can use only one active item per round
+
+- You begin with two cards in hand
+
+- Every second card you draw has it's value inverted
+
+- Everytime you draw a {diamond} card you draw another card
+
+- Every card has dampen (-1 value)
+
+- Every card has elevate (+1 value)
+
+- SET size is lowered by 5
+
+- You can't lose ANY round this duel
+
+- You have to win 3 rounds to win this duel. It lasts 5 rounds
