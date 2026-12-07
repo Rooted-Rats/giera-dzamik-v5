@@ -1,6 +1,5 @@
 extends Node
 
-const MAX_ALLOWED_CAP := 11
 const MIN_SCORE := 9
 var available_cards: Array[Card] = []
 var placed_cards: Array[Card] = []
@@ -52,8 +51,8 @@ func stand(): # TODO: SCORE = pasywki(CAP) (use score here)
 
 func _update_score():
 	cap = placed_cards.reduce(func(accum, card: Card): return accum + card.value(), 0)
-	score_display.text = "CAP: " + str(cap) + " / 11\n" + "SCORE: " + str(cap)
-	if cap > 11:
+	score_display.text = "CAP: " + str(cap) + " / " + str(PlayerData.max_cap) + "\n" + "SCORE: " + str(cap)
+	if cap > PlayerData.max_cap:
 		GameGlobal.round_end(GameGlobal.RoundState.LOST)
 
 func _input(event):
