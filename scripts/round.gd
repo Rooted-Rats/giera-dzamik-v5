@@ -26,7 +26,7 @@ func _ready():
 
 func _reroll_cards_pressed():
 	early_reroll_view.visible = false
-	var selected_cards = cards_preview.get_children().filter(func(c: Card): return c.selected)
+	var selected_cards = cards_preview.get_cards().filter(func(c: Card): return c.selected)
 	cards_preview.hide_cards()
 	var shuffled_to_add = GameGlobal.all_cards.filter(func(c: Card): return c not in available_cards).duplicate()
 	shuffled_to_add.shuffle()
