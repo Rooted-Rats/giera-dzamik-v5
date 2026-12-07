@@ -1,5 +1,38 @@
 [gd_scene format=3 uid="uid://cop0wfgfwr1hn"]
 
+[ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://scenes/screen/background.gdshader" id="1_ueblv"]
+
+[sub_resource type="Gradient" id="Gradient_uposk"]
+offsets = PackedFloat32Array(0.15768622, 0.3732171, 0.40491283, 0.66164815, 0.9231379, 0.9881141)
+colors = PackedColorArray(0, 0.6059047, 0, 1, 0.093318515, 0.346235, 0.17947564, 1, 2.7675182e-07, 0.39587763, 0.15854138, 1, 0.073360614, 0.7778687, 0.21427357, 1, 0.043923445, 0.30700737, 0, 1, 0.043923445, 0.30700737, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0mjdg"]
+gradient = SubResource("Gradient_uposk")
+width = 100
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_uplk5"]
+noise_type = 0
+seed = 3
+frequency = 0.0303
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wmo0s"]
+noise = SubResource("FastNoiseLite_uplk5")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g34ai"]
+shader = ExtResource("1_ueblv")
+shader_parameter/image_color = SubResource("GradientTexture1D_0mjdg")
+shader_parameter/ambient_light = Color(0, 0, 0, 1)
+shader_parameter/light_color = Color(1, 1, 1, 1)
+shader_parameter/light_direction = Vector3(0.57735, 0.57735, 0.57735)
+shader_parameter/noise_color = SubResource("NoiseTexture2D_wmo0s")
+shader_parameter/noise_magnitude = 0.106000005035
+shader_parameter/rotation_speed = 0.0050000002375
+shader_parameter/convexity = 1.0
+shader_parameter/margin = 1.125
+shader_parameter/specular_power = 5.0
+shader_parameter/specular_intensity = 0.25
+
 [node name="ShopScreen" type="Control" unique_id=1014134351]
 layout_mode = 3
 anchors_preset = 15
@@ -8,14 +41,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1762493374]
+[node name="BG" type="ColorRect" parent="." unique_id=2100183961]
+material = SubResource("ShaderMaterial_g34ai")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.4509804, 0.15294118, 0.5411765, 1)
+color = Color(0.44965288, 0.15208475, 0.5402171, 1)
 
 [node name="InfoBar" type="ColorRect" parent="." unique_id=996258776]
 layout_mode = 1
