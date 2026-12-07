@@ -2,7 +2,6 @@ extends Node
 
 const MAX_ALLOWED_CAP := 11
 const MIN_SCORE := 9
-const DECK_SIZE := 11
 var available_cards: Array[Card] = []
 var placed_cards: Array[Card] = []
 var cap := 0
@@ -19,24 +18,24 @@ var cap := 0
 
 func _ready():
 	info_bar.update()
-	var shuffled = GameGlobal.all_cards.duplicate()
+	var shuffled = PlayerData.player_deck.duplicate()
 	shuffled.shuffle()
-	available_cards = shuffled.slice(0, DECK_SIZE)
+	available_cards = shuffled.slice(0, PlayerData.player_set_size)
 	cards_preview.show_cards(available_cards, CardsPreview.Mode.REROLL)
 
 func _reroll_cards_pressed():
 	early_reroll_view.visible = false
 	var selected_cards = cards_preview.get_cards().filter(func(c: Card): return c.selected)
 	cards_preview.hide_cards()
-	var shuffled_to_add = GameGlobal.all_cards.filter(func(c: Card): return c not in available_cards).duplicate()
+	var shuffled_to_add = PlayerData.player_deck.filter(func(c: Card): return c not in available_cards).duplicate()
 	shuffled_to_add.shuffle()
 	for c in selected_cards:
 		available_cards.erase(c)
 	available_cards.append_array(shuffled_to_add.slice(0, selected_cards.size()))
-	if available_cards.size() < DECK_SIZE:
-		var to_add_overflow = GameGlobal.all_cards.filter(func(c: Card): return c not in available_cards).duplicate()
+	if available_cards.size() < PlayerData.player_set_size:
+		var to_add_overflow = PlayerData.player_deck.filter(func(c: Card): return c not in available_cards).duplicate()
 		to_add_overflow.shuffle()
-		available_cards.append_array(to_add_overflow.slice(0, DECK_SIZE - available_cards.size()))
+		available_cards.append_array(to_add_overflow.slice(0, PlayerData.player_set_size - available_cards.size()))
 	hit()
 	info_bar.update()
 
@@ -73,7 +72,7 @@ func _on_view_all_cards_pressed():
 	if cards_preview.visible:
 		cards_preview.hide_cards()
 		return
-	cards_preview.show_cards(GameGlobal.all_cards, CardsPreview.Mode.VIEW_AVAILABLE)
+	cards_preview.show_cards(PlayerData.player_deck, CardsPreview.Mode.VIEW_AVAILABLE)
 	view_all_cards_button_darkened.visible = true
 	view_cards_button.visible = false
 
