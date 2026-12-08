@@ -9,7 +9,7 @@ enum Operation {
 @export var operation: Operation
 @export var value: float
 
-func apply(score: int) -> int:
+func apply(score: int) -> int: #to powinno być float -> float 
 	match operation:
 		Operation.Add:
 			return int(float(score) + value)
