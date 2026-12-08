@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ThrowOutCard" format=3 uid="uid://d3aqdequti8hd"]
+
+[ext_resource type="Script" uid="uid://cwo05gqk48qpt" path="res://scripts/one_time_items/throw_out_card.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+title = "King of Hearts"
+description = "THROW OUT a chosen card from hand"
+metadata/_custom_type_script = "uid://cwo05gqk48qpt"

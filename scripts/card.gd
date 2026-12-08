@@ -14,7 +14,7 @@ enum Suit {
 	Elemental, Special
 }
 
-signal on_card_pressed(card)
+signal clicked(card: Card)
 const val_to_name := {1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five"}
 
 @export var cross: TextureRect
@@ -34,7 +34,7 @@ func _ready():
 
 func _enter_tree() -> void:
 	if get_parent().get_parent() is CardsPreview:
-		connect("on_card_pressed", get_parent().get_parent().on_card_in_preview_selected)
+		connect("clicked", get_parent().get_parent().on_card_in_preview_selected)
 
 func _get_texture():
 	match special_type:
@@ -70,4 +70,4 @@ static func create(card_value: float, card_suit: Suit, card_type: Type = Type.No
 func _on_gui_input(event: InputEvent):
 	if selectable and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		selected = not selected
-		on_card_pressed.emit(self)
+		clicked.emit(self)
