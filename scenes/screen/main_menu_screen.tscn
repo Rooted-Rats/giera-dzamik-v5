@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="1_0ad5b"]
 [ext_resource type="PackedScene" uid="uid://dvlkcj8figec4" path="res://scenes/screen/round_screen.tscn" id="2_mvnpn"]
+[ext_resource type="PackedScene" uid="uid://cop0wfgfwr1hn" path="res://scenes/screen/shop_screen.tscn" id="3_3753v"]
 
 [node name="MainMenuScreen" type="Control" unique_id=2067947682]
 layout_mode = 3
@@ -34,6 +35,7 @@ special_action = 2
 [node name="SettingsButton" parent="VBoxContainer" unique_id=703770845 instance=ExtResource("1_0ad5b")]
 layout_mode = 2
 text = "Settings"
+transfer = ExtResource("3_3753v")
 
 [node name="QuitButton3" parent="VBoxContainer" unique_id=1586902624 instance=ExtResource("1_0ad5b")]
 layout_mode = 2

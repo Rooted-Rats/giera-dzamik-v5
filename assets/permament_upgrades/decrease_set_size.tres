@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PermamentUpgrade" format=3 uid="uid://bmtsxjo5m7b7d"]
+
+[ext_resource type="Script" uid="uid://dlo1xbwi5vrad" path="res://scripts/component/upgrade_action.gd" id="1_3ptiu"]
+[ext_resource type="Script" uid="uid://ceexjmr0gibdq" path="res://scripts/upgrade_actions/alter_variable.gd" id="2_tt8dd"]
+[ext_resource type="Script" uid="uid://cv2wfxb0q7kos" path="res://scripts/component/permament_upgrade.gd" id="3_tl5fg"]
+
+[sub_resource type="Resource" id="Resource_gakb3"]
+script = ExtResource("2_tt8dd")
+value = -2
+metadata/_custom_type_script = "uid://ceexjmr0gibdq"
+
+[resource]
+script = ExtResource("3_tl5fg")
+title = "Decrease SET SIZE "
+description = "Decreases your SET SIZE by 2"
+actions = Array[ExtResource("1_3ptiu")]([SubResource("Resource_gakb3")])
+metadata/_custom_type_script = "uid://cv2wfxb0q7kos"

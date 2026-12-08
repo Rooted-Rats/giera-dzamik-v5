@@ -9,6 +9,8 @@ enum CardColor {
 	HEART, DIAMOND, SPADE, CLUB
 }
 
+signal on_card_pressed(card)
+
 @export var type: CardType
 @export var color: CardColor
 @export var selectable := false
@@ -19,6 +21,10 @@ enum CardColor {
 
 func _ready():
 	$Label.text = (str(type+1) if type < 5 else CardType.find_key(type)) + " " + CardColor.find_key(color)
+
+func _enter_tree() -> void:
+	if get_parent() is CardsPreview:
+		connect("on_card_pressed", get_parent().on_card_in_preview_selected)
 
 func value() -> int:
 	match type:
@@ -45,3 +51,4 @@ static func create(card_type: CardType, card_color: CardColor) -> Card:
 func _on_gui_input(event: InputEvent):
 	if selectable and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		selected = not selected
+		on_card_pressed.emit(self)

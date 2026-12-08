@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://cop0wfgfwr1hn"]
 
+[ext_resource type="Script" uid="uid://c21nldfai33as" path="res://scripts/shop.gd" id="1_g34ai"]
 [ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://assets/shader/rotating_background.gdshader" id="1_ueblv"]
+[ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="3_3j83b"]
+[ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="4_ui8q5"]
+[ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="5_ui8q5"]
+[ext_resource type="PackedScene" uid="uid://dvlkcj8figec4" path="res://scenes/screen/round_screen.tscn" id="6_76ndf"]
 
 [sub_resource type="Gradient" id="Gradient_ueblv"]
 offsets = PackedFloat32Array(0, 0.0882353, 0.34162897, 0.45022625, 0.61312217, 0.7760181, 0.84841627)
@@ -27,13 +32,22 @@ shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
 shader_parameter/noise_magnitude = 0.106000005035
 shader_parameter/rotation_speed = 0.0050000002375
 
-[node name="ShopScreen" type="Control" unique_id=1014134351]
+[node name="ShopScreen" type="Control" unique_id=1014134351 node_paths=PackedStringArray("cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control", "upgrade_option_button_1", "upgrade_option_button_2", "continue_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_g34ai")
+cards_preview = NodePath("CardPreviewControl/CardsPreview")
+darken_overlay = NodePath("CardPreviewControl/DarkenOverlay")
+view_cards_button = NodePath("CardPreviewControl/DarkenOverlay/ViewAllCardsBtn")
+card_preview_control = NodePath("CardPreviewControl")
+card_select_control = NodePath("CardPreviewControl/CardSelectControl")
+upgrade_option_button_1 = NodePath("HBoxContainer/UpgradesContainer/OptionButton1")
+upgrade_option_button_2 = NodePath("HBoxContainer/UpgradesContainer/OptionButton2")
+continue_button = NodePath("CardPreviewControl/CardSelectControl/ContinueBtn")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1628361838]
 material = SubResource("ShaderMaterial_uplk5")
@@ -45,15 +59,32 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.44965288, 0.15208475, 0.5402171, 1)
 
-[node name="InfoBar" type="ColorRect" parent="." unique_id=996258776]
+[node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("3_3j83b")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 0.0
+offset_right = 1152.0
+grow_horizontal = 1
+hide_round_score_markers = true
+
+[node name="TransferButton" parent="." unique_id=236914884 instance=ExtResource("5_ui8q5")]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -576.0
-offset_right = 576.0
-offset_bottom = 69.0
-grow_horizontal = 2
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -186.0
+offset_top = -58.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "NEXT DUEL"
+transfer = ExtResource("6_76ndf")
+special_action = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1762311627]
 layout_mode = 1
@@ -113,3 +144,75 @@ horizontal_alignment = 1
 [node name="OptionButton2" type="Button" parent="HBoxContainer/UpgradesContainer" unique_id=2021283156]
 layout_mode = 2
 text = "OPTION 2"
+
+[node name="CardPreviewControl" type="Control" parent="." unique_id=704668549]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DarkenOverlay" type="ColorRect" parent="CardPreviewControl" unique_id=885664921]
+visible = false
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.15050223, 0.17617397, 0.20698006, 0.94509804)
+
+[node name="ViewAllCardsBtn" type="Button" parent="CardPreviewControl/DarkenOverlay" unique_id=1509689670]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 20.0
+offset_right = 130.0
+offset_bottom = 51.0
+text = "View all cards"
+
+[node name="CardSelectControl" type="Control" parent="CardPreviewControl" unique_id=1061532223]
+visible = false
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Title" type="Label" parent="CardPreviewControl/CardSelectControl" unique_id=1457118706]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -576.0
+offset_right = 576.0
+offset_bottom = 82.0
+grow_horizontal = 2
+theme_type_variation = &"HeaderLarge"
+text = "Choose 2 cards to remove from your deck"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ContinueBtn" type="Button" parent="CardPreviewControl/CardSelectControl" unique_id=1153585650]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = 256.0
+offset_right = 60.0
+offset_bottom = 287.0
+grow_horizontal = 2
+text = "Continue"
+
+[node name="CardsPreview" parent="CardPreviewControl" unique_id=298369957 instance=ExtResource("4_ui8q5")]
+visible = false
+layout_mode = 1
+offset_left = 268.0
+offset_top = 142.0
+offset_right = 844.0
+offset_bottom = 466.0
+
+[connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="." method="_on_option_button_1_pressed"]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton2" to="." method="_on_option_button_2_pressed"]
+[connection signal="gui_input" from="CardPreviewControl/DarkenOverlay" to="." method="_darken_overlay_click"]
+[connection signal="pressed" from="CardPreviewControl/DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
+[connection signal="pressed" from="CardPreviewControl/CardSelectControl/ContinueBtn" to="." method="_on_continue_btn_pressed"]
+[connection signal="on_card_cap_hit" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_on_card_cap_hit"]
+[connection signal="on_card_cap_not_hit" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_on_card_cap_not_hit"]
+[connection signal="visibility_changed" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_visibility_changed"]
