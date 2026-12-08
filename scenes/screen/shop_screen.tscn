@@ -4,6 +4,8 @@
 [ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://assets/shader/rotating_background.gdshader" id="1_ueblv"]
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="3_3j83b"]
 [ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="4_ui8q5"]
+[ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="5_ui8q5"]
+[ext_resource type="PackedScene" uid="uid://dvlkcj8figec4" path="res://scenes/screen/round_screen.tscn" id="6_76ndf"]
 
 [sub_resource type="Gradient" id="Gradient_ueblv"]
 offsets = PackedFloat32Array(0, 0.0882353, 0.34162897, 0.45022625, 0.61312217, 0.7760181, 0.84841627)
@@ -187,6 +189,22 @@ offset_left = 268.0
 offset_top = 142.0
 offset_right = 844.0
 offset_bottom = 466.0
+
+[node name="TransferButton" parent="." unique_id=236914884 instance=ExtResource("5_ui8q5")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -186.0
+offset_top = -58.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "NEXT DUEL"
+transfer = ExtResource("6_76ndf")
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="." method="_on_option_button_1_pressed"]
