@@ -1,9 +1,9 @@
 class_name CardsPreview extends FlowContainer
 
-enum Mode { REROLL, VIEW_ALL, VIEW_AVAILABLE ,NONE }
+enum Mode {REROLL, VIEW_ALL, VIEW_AVAILABLE, NONE}
 var view_mode := Mode.REROLL
 
-func get_cards():
+func get_cards() -> Array[Card]:
 	return get_children().filter(func(node: Node): return node is Card)
 
 func show_cards(cards: Array[Card], mode: Mode): # Tu zrobiłem zmianę przestawiłem ustawienie view mode-a na początek
