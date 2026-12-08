@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://7vcwgfe2tj34"]
 
-[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip_condition.gd" id="1_mi2ph"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/component/lucky_chip_condition.gd" id="1_mi2ph"]
 [ext_resource type="Script" uid="uid://deh1g3dqc8y2p" path="res://scripts/lucky_chip_conditions/all_colors_on_hand.gd" id="2_mi2ph"]
-[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip_modifier.gd" id="3_3hfaf"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/component/lucky_chip_modifier.gd" id="3_3hfaf"]
 [ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip_modifiers/math_operation.gd" id="4_xbplm"]
-[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="5_nghk0"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/component/lucky_chip.gd" id="5_nghk0"]
 
 [sub_resource type="Resource" id="Resource_d2klf"]
 script = ExtResource("2_mi2ph")
