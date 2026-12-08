@@ -9,6 +9,7 @@ enum RoundState {
 func init_game_state():
 	rounds_state = [RoundState.NOT_PLAYED, RoundState.NOT_PLAYED, RoundState.NOT_PLAYED]
 	current_round_idx = 0
+	PlayerData.init_data()
 
 func round_end(state: RoundState):
 	GameGlobal.rounds_state[GameGlobal.current_round_idx] = state

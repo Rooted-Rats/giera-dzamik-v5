@@ -3,7 +3,7 @@ extends Node
 const MIN_SCORE := 9
 var player_set: Array[Card] = []
 var placed_cards: Array[Card] = []
-var score := 0.
+var score := 0.0
 
 @export var info_bar: InfoBar
 @export var cards_display: Control
@@ -64,7 +64,7 @@ func _update_score():
 		GameGlobal.round_end(GameGlobal.RoundState.LOST)
 
 func _apply_score_modifiers() -> float:
-	var total := 0.
+	var total := 0.0
 	for card in placed_cards:
 		var card_score := card.get_value()
 		for chip in PlayerData.player_chips:

@@ -33,8 +33,8 @@ func _ready():
 	texture = _get_texture()
 
 func _enter_tree() -> void:
-	if get_parent() is CardsPreview:
-		connect("on_card_pressed", get_parent().on_card_in_preview_selected)
+	if get_parent().get_parent() is CardsPreview:
+		connect("on_card_pressed", get_parent().get_parent().on_card_in_preview_selected)
 
 func _get_texture():
 	match special_type:
