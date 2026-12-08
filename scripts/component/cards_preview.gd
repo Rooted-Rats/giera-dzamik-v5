@@ -10,7 +10,7 @@ signal on_card_cap_not_hit
 func get_cards() -> Array[Card]:
 	return get_children().filter(func(node: Node): return node is Card)
 
-func show_cards(cards: Array[Card], mode: Mode): # Tu zrobiłem zmianę przestawiłem ustawienie view mode-a na początek
+func show_cards(cards: Array[Card], mode: Mode):
 	view_mode = mode
 	visible = true
 	for c in get_cards():
