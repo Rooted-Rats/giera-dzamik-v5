@@ -4,8 +4,8 @@ enum Mode {REROLL, VIEW_ALL, VIEW_AVAILABLE, SELECT_TWO, NONE}
 var view_mode := Mode.REROLL
 var cards_selected: int = 0
 
-signal on_card_select_limit_satisfied
-signal on_card_select_limit_not_satisfied
+signal card_select_limit_reached
+signal card_select_limit_loosened
 
 func get_cards() -> Array[Card]:
 	return get_children().filter(func(node: Node): return node is Card)
@@ -26,9 +26,9 @@ func on_card_in_preview_selected(card: Card) -> void:
 		card.selected = false
 		cards_selected -= 1
 	if cards_selected == 2:
-		on_card_select_limit_satisfied.emit()
+		card_select_limit_reached.emit()
 	else:
-		on_card_select_limit_not_satisfied.emit()
+		card_select_limit_loosened.emit()
 
 func hide_cards():
 	view_mode = Mode.NONE

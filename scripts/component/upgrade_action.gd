@@ -2,4 +2,4 @@
 class_name UpgradeAction extends Resource
 
 @abstract
-func apply_upgrade_action(player_data: PlayerData, selected_cards) -> void
+func apply_upgrade_action(selected_cards) -> void

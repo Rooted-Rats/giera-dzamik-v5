@@ -208,11 +208,11 @@ offset_right = 844.0
 offset_bottom = 466.0
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
-[connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="." method="_on_option_button_1_pressed"]
-[connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton2" to="." method="_on_option_button_2_pressed"]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="." method="_buy_upgrade" binds= [true]]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton2" to="." method="_buy_upgrade" binds= [false]]
 [connection signal="gui_input" from="CardPreviewControl/DarkenOverlay" to="." method="_darken_overlay_click"]
 [connection signal="pressed" from="CardPreviewControl/DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="CardPreviewControl/CardSelectControl/ContinueBtn" to="." method="_on_continue_btn_pressed"]
-[connection signal="on_card_cap_hit" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_on_card_cap_hit"]
-[connection signal="on_card_cap_not_hit" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_on_card_cap_not_hit"]
+[connection signal="card_select_limit_loosened" from="CardPreviewControl/CardsPreview" to="." method="_on_card_select_limit_loosened"]
+[connection signal="card_select_limit_reached" from="CardPreviewControl/CardsPreview" to="." method="_on_card_select_limit_reached"]
 [connection signal="visibility_changed" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_visibility_changed"]

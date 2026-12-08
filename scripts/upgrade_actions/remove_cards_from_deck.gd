@@ -5,6 +5,6 @@ class_name RemoveCardsFromDeck extends UpgradeAction
 func get_amount() -> int:
 	return amount
 
-func apply_upgrade_action(player_data: PlayerData, selected_cards) -> void:
+func apply_upgrade_action(selected_cards) -> void:
 	for each in selected_cards:
-		player_data.player_deck.erase(each)
+		PlayerData.player_deck.erase(each)
