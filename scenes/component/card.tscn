@@ -1,27 +1,29 @@
 [gd_scene format=3 uid="uid://bdrtlc55u81ig"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://assets/godot.svg" id="1_d81rb"]
+[ext_resource type="Texture2D" uid="uid://dgcunskm25qra" path="res://assets/card/normal/emptycard.png" id="1_c7s3e"]
 [ext_resource type="Script" uid="uid://cew3moplw6nex" path="res://scripts/card.gd" id="2_6u4wf"]
+[ext_resource type="Texture2D" uid="uid://vwitn6eoni" path="res://assets/card/card_cross.png" id="3_c7wqm"]
 
-[node name="Card" type="BoxContainer" unique_id=1383053498]
-custom_minimum_size = Vector2(64, 64)
-offset_right = 64.0
-offset_bottom = 91.0
+[node name="Card" type="TextureRect" unique_id=1803598957 node_paths=PackedStringArray("cross")]
+custom_minimum_size = Vector2(100, 150)
+offset_right = 100.0
+offset_bottom = 150.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-alignment = 1
-vertical = true
+texture = ExtResource("1_c7s3e")
+expand_mode = 1
+stretch_mode = 5
 script = ExtResource("2_6u4wf")
+cross = NodePath("Cross")
 metadata/_custom_type_script = "uid://cew3moplw6nex"
 
-[node name="Label" type="Label" parent="." unique_id=1262692973]
-layout_mode = 2
-horizontal_alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=420301548]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("1_d81rb")
+[node name="Cross" type="TextureRect" parent="." unique_id=1520811216]
+visible = false
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_c7wqm")
 expand_mode = 1
 stretch_mode = 5
 

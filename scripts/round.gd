@@ -3,7 +3,7 @@ extends Node
 const MIN_SCORE := 9
 var player_set: Array[Card] = []
 var placed_cards: Array[Card] = []
-var score := 0
+var score := 0.
 
 @export var info_bar: InfoBar
 @export var cards_display: Control
@@ -45,6 +45,7 @@ func hit():
 	var drawn_card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE);
 	cards_display.add_child(drawn_card)
 	_update_score()
+	card.hit()
 
 func stand():
 	_update_score()
@@ -53,15 +54,15 @@ func stand():
 	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= MIN_SCORE else GameGlobal.RoundState.LOST)
 
 func _update_score():
-	score = placed_cards.reduce(func(accum, card: Card): return accum + card.value(), 0)
-	score_display.text = "SCORE: " + str(score) + " / " + str(PlayerData.max_cap)
+	score = placed_cards.reduce(func(accum, card: Card): return accum + card.get_value(), 0)
+	score_display.text = "SCORE: " + String.num(score) + " / " + str(PlayerData.max_cap)
 	if score > PlayerData.max_cap:
 		GameGlobal.round_end(GameGlobal.RoundState.LOST)
 
-func _apply_score_modifiers() -> int:
-	var total: int = 0
+func _apply_score_modifiers() -> float:
+	var total := 0.
 	for card in placed_cards:
-		var card_score: int = card.value()
+		var card_score := card.get_value()
 		for chip in PlayerData.player_chips:
 			card_score = chip.modified_score(card_score, card, placed_cards)
 		total += card_score

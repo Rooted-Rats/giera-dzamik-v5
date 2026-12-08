@@ -1,4 +1,4 @@
-class_name CardsPreview extends FlowContainer
+class_name CardsPreview extends Container
 
 enum Mode {REROLL, VIEW_ALL, VIEW_AVAILABLE, SELECT_TWO, NONE}
 var view_mode := Mode.REROLL
@@ -8,15 +8,15 @@ signal card_select_limit_reached
 signal card_select_limit_loosened
 
 func get_cards() -> Array[Card]:
-	return get_children().filter(func(node: Node): return node is Card)
+	return $Cards.get_children().filter(func(node: Node): return node is Card)
 
 func show_cards(cards: Array[Card], mode: Mode):
 	view_mode = mode
 	visible = true
 	for c in get_cards():
-		remove_child(c)
+		$Cards.remove_child(c)
 	for c in cards:
-		add_child(c)
+		$Cards.add_child(c)
 		c.selectable = view_mode == Mode.REROLL or view_mode == Mode.SELECT_TWO
 
 func on_card_in_preview_selected(card: Card) -> void:
@@ -37,4 +37,4 @@ func hide_cards():
 		c.selectable = false
 		c.selected = false
 		c.disconnect("on_card_pressed", on_card_in_preview_selected)
-		remove_child(c)
+		$Cards.remove_child(c)

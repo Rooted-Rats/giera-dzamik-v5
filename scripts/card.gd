@@ -1,50 +1,59 @@
-extends BoxContainer
+extends TextureRect
 class_name Card
 
-enum CardType {
-	ACE, TWO, THREE, FOUR, FIVE
+enum Type {
+	Normal, UnoPlus2, Water, Bird
 }
 
-enum CardColor {
-	HEART, DIAMOND, SPADE, CLUB
+enum Suit {
+	Heart, Diamond, Spade, Club,
+	Elemental, Special
 }
 
 signal on_card_pressed(card)
+const val_to_name := {1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five"}
 
-@export var type: CardType
-@export var color: CardColor
+@export var cross: TextureRect
+
+@export var default_value: float
+@export var special_type: Type
+@export var suit: Suit
 @export var selectable := false
 @export var selected := false:
 	set(val):
 		selected = val
-		modulate = Color.ORANGE_RED if selected else Color.WHITE
+		cross.visible = selected
 
 func _ready():
-	$Label.text = (str(type+1) if type < 5 else CardType.find_key(type)) + " " + CardColor.find_key(color)
+	cross.hide()
+	texture = _get_texture()
 
 func _enter_tree() -> void:
 	if get_parent() is CardsPreview:
 		connect("on_card_pressed", get_parent().on_card_in_preview_selected)
 
-func value() -> int:
-	match type:
-		CardType.ACE:
-			return 1
-		CardType.TWO:
-			return 2
-		CardType.THREE:
-			return 3
-		CardType.FOUR:
-			return 4
-		CardType.FIVE:
-			return 5
-		_:
-			return 0
+func _get_texture():
+	match special_type:
+		Type.UnoPlus2: return preload("res://assets/card/unoplus2.png")
+		Type.Water: return preload("res://assets/card/water.png")
+		Type.Normal:
+			if default_value >= 1 and default_value <= 5:
+				return load("res://assets/card/normal/" + val_to_name[default_value] + Suit.find_key(suit).to_lower() + ".png")
+	return preload("res://assets/godot.svg")
 
-static func create(card_type: CardType, card_color: CardColor) -> Card:
-	var card = load("res://scenes/component/card.tscn").instantiate()
-	card.type = card_type
-	card.color = card_color
+func get_value() -> float:
+	match special_type:
+		_: return default_value
+
+func hit():
+	match special_type:
+		Type.Water: pass # todo impl remove 2 cards from placed, place 2 cards from set
+
+static func create(card_value: float, card_suit: Suit, card_type: Type = Type.Normal) -> Card:
+	var card: Card = load("res://scenes/component/card.tscn").instantiate()
+	card.default_value = card_value
+	card.special_type = card_type
+	card.suit = card_suit
 
 	return card
 
