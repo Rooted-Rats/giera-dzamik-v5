@@ -55,7 +55,8 @@ func stand():
 
 func _update_score():
 	score = placed_cards.reduce(func(accum, card: Card): return accum + card.get_value(), 0)
-	score_display.text = "SCORE: " + String.num(score) + " / " + str(PlayerData.max_cap)
+	var score_str := str(int(score)) if score == int(score) else str(score)
+	score_display.text = "SCORE: " + score_str + " / " + str(PlayerData.max_cap)
 	if score > PlayerData.max_cap:
 		GameGlobal.round_end(GameGlobal.RoundState.LOST)
 
