@@ -134,11 +134,11 @@ SHOP UI
 
 - 23. Flurry of Knives lucky chip: For each card in hand, a global score multiplier of +0.1 is added
 
-- 24. Growing lucky chip: For each card with a value of 1, gain 3 SCORE and for each card with a value 2, gain 3 SCORE
+- 24. Growing lucky chip: For each card with a value of 1 or 2, gain 3 SCORE
 
 - 25. Greedy lucky chip: For every three cards in your hand, gain 1 Gold
 
-- 26. Chunky lucky chip: Gain SCORE equal to the value of the card with the highest value from your hand
+- 26. Chunky lucky chip: Gain SCORE equal to the value of the card with the highest value from your hand / Value of the card with the highest value is doubled
 
 - 27. Powerful lucky chip: Gain SCORE equal to twice the value of the card with the highest value from your SET
 
