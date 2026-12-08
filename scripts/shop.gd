@@ -33,7 +33,7 @@ func _ready() -> void:
 	upgrade_option_button_2.text = upgrade_option_2.title
 
 func _input(event):
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") and cards_preview.view_mode != cards_preview.Mode.SELECT_TWO:
 		cards_preview.hide_cards()
 
 func _on_view_all_cards_pressed():
