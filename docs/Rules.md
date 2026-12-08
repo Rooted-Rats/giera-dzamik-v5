@@ -42,9 +42,9 @@ ROUND SUMMARY:
 
 DUEL SUMMARY:
 
-- For winning a DUEL a player receives -> 3 + ⎣ summed 𝑆𝐶𝑂𝑅𝐸 for all rounds / 3𝑋 ⎦  
+- For winning a DUEL a player receives -> 3 + ⎣ summed 𝑆𝐶𝑂𝑅𝐸 for all rounds / 3𝑋 ⎦  Gold
 
-- For winning a DUEL without losing a ROUND -> 3 + ⎣2 * summed 𝑆𝐶𝑂𝑅𝐸 for all rounds / 3𝑋 ⎦ 
+- For winning a DUEL without losing a ROUND -> 3 + ⎣2 * summed 𝑆𝐶𝑂𝑅𝐸 for all rounds / 3𝑋 ⎦  Gold
 
 - If a player loses a DUEL, the run is ended in a loss.
 
@@ -88,49 +88,61 @@ SHOP UI
 
 ## LUCKY CHIPS
 
-- 1. small lucky chip: For each card with a value of 1 or 2, gain 3 SCORE 
+- 1. Small lucky chip: For each card with a value of 1 or 2, gain 3 SCORE 
 
-- 2. big lucky chip: For each card with a value of 4 or 5, gain 2 SCORE 
+- 2. Big lucky chip: For each card with a value of 4 or 5, gain 2 SCORE 
 
-- 3. triforce lucky chip: If a player has two or more cards with value 3, gain 3 SCORE for each  (ZELDA)
+- 3. Triforce lucky chip: If a player has two or more cards with value 3, gain 3 SCORE for each  (ZELDA)
 
-- 4. red lucky chip: For each card with a suit of hearts or diamonds, gain 3 SCORE
+- 4. Red lucky chip: For each card with a suit of hearts or diamonds, gain 3 SCORE
 
-- 5. black lucky chip: For each card with a suit of spades or clubs, gain 2 SCORE
+- 5. Black lucky chip: For each card with a suit of spades or clubs, gain 2 SCORE
 
-- 6. pride lucky chip: If each suit is in the hand, multiply SCORE by 4
+- 6. Pride lucky chip: If each suit is in the hand, multiply SCORE by 4
 
-- 7. bing bong lucky chip: A player can check if the next card drawn will exceed MAX CAP (PEAK)
+- 7. Bing Bong lucky chip: A player can check if the next card drawn will exceed MAX CAP (PEAK)
 
-- 8. companion lucky chip: Multiply SCORE by 5. It is removed after one DUEL (PORTAL)
+- 8. Companion lucky chip: Multiply SCORE by 5. It is removed after one DUEL (PORTAL)
 
-- 9. gamblers lucky chip: Transform into a random chip (missing reference)
+- 9. Gamblers lucky chip: Transform into a random chip (missing reference)
 
-- 10. minä lucky chip: Swap additive and multiplicative modifiers of other chips (NOITA)
+- 10. Minä lucky chip: Swap additive and multiplicative modifiers of other chips (NOITA)
 
-- 11. keke lucky chip: Each chip affecting suits now affects all cards (BABA IS YOU) 
+- 11. Keke lucky chip: Each chip affecting suits now affects all cards (BABA IS YOU) 
 
-- 12. unusual lucky chip: For each special card in the hand, gain 1 SCORE
+- 12. Unusual lucky chip: For each special card in the hand, gain 1 SCORE
 
-- 13. robot lucky chip: If you match the HAND VALUE with MAX CAP, gain +5 SCORE (dicy dungeons)
+- 13. Robot lucky chip: If you match the HAND VALUE with MAX CAP, gain +5 SCORE (dicy dungeons)
 
 - 14. The one chip: Multiply SCORE by the amount of cards with value 1 (does nothing if none are present) (LOTR)
 
-- 15. lucky cat chip: If the hand contains two pairs, multiply SCORE by 2. A pair consists of two cards with the same values (clover pit)
+- 15. Lucky cat chip: If the hand contains two pairs, multiply SCORE by 2. A pair consists of two cards with the same values (clover pit)
 
-- 16. placeholder lucky chip: Aces count as having value 6
+- 16. Placeholder lucky chip: Aces count as having value 6
 
-- 17. cabbage lucky chip: For each elemental card, gain +2 SCORE (ATLA)
+- 17. Cabbage lucky chip: For each elemental card, gain +2 SCORE (ATLA)
 
-- 18. Absoulte lucky chip: All card values are converted to positive values (absolute)
+- 18. Absolute lucky chip: All card values are converted to positive values (absolute)
 
 - 19. Oceans lucky chip: If there exactly are 11 cards in hand, multiply SCORE by 11 (Ocean 11)
 
-- 20. broken lucky chip: All non-integer cards have their value multiplied by 3
+- 20. Broken lucky chip: All non-integer cards have their value multiplied by 3
 
-- 21. Royal promise: If you have at least three cards in one suit, multiply SCORE by 2 (Root)
+- 21. Royal promise lucky chip: If you have at least three cards in one suit, multiply SCORE by 2 (Root)
 
-- 22. Prismatic Shard: For each card played, a global score multiplier of +0.25 is added (stardew valley)
+- 22. Prismatic Shard lucky chip: For each card played, a global score multiplier of +0.25 is added (stardew valley)
+
+- 23. Flurry of Knives lucky chip: For each card in hand, a global score multiplier of +0.1 is added
+
+- 24. Growing lucky chip: For each card with a value of 1, gain 3 SCORE and for each card with a value 2, gain 3 SCORE
+
+- 25. Greedy lucky chip: For every three cards in your hand, gain 1 Gold
+
+- 26. Chunky lucky chip: Gain SCORE equal to the value of the card with the highest value from your hand
+
+- 27. Powerful lucky chip: Gain SCORE equal to twice the value of the card with the highest value from your SET
+
+- 28. Millionaire lucky chip: Select a card in your hand. Gain Gold equal to the card's value -1
 
 ## SPECIAL CARDS
 
