@@ -6,6 +6,7 @@ class_name TransferButton extends BaseButton
 @export var use_transition := false
 @export var transition_type: GameGlobal.TransitionType = GameGlobal.TransitionType.FADE
 @export var transition_duration := 0.3
+@export var transition_color := Color(0.0, 0.0, 0.0)
 
 enum SpecialButtonAction { NONE, EXIT, INIT_GAME, NEXT_DUEL }
 @export var special_action: SpecialButtonAction
@@ -23,6 +24,11 @@ func _on_pressed():
 			GameGlobal.init_duel_state()
 	if transfer != null:
 		if use_transition:
-			GameGlobal.change_screen(transfer.resource_path, transition_type, transition_duration)
+			GameGlobal.change_screen(
+				transfer.resource_path,
+				transition_type,
+				transition_duration,
+				transition_color
+			)
 		else:
 			AudioPlayer.get_tree().change_scene_to_packed(transfer)

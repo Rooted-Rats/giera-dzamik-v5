@@ -31,8 +31,6 @@ const val_to_name := {1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five"}
 		selected = val
 		cross.visible = selected
 
-@onready var texture = $TextureRect
-
 func _ready():
 	cross.hide()
 	texture = _get_texture()
@@ -80,15 +78,15 @@ func _on_gui_input(event: InputEvent):
 		clicked.emit(self)
 
 func _on_mouse_entered() -> void:
-	if not selectable or not texture:
+	if not selectable:
 		return
 	_start_shake()
 
 func _start_shake() -> void:
-	texture.pivot_offset = texture.size * 0.5
+	self.pivot_offset = self.size * 0.5
 
 	var shake_tween = create_tween()
-	shake_tween.tween_property(texture, "rotation", animation_angle, animation_step)
-	shake_tween.tween_property(texture, "rotation", -animation_angle, animation_step)
-	shake_tween.tween_property(texture, "rotation", animation_angle * 0.5, animation_step)
-	shake_tween.tween_property(texture, "rotation", 0.0, animation_step)
+	shake_tween.tween_property(self, "rotation", animation_angle, animation_step)
+	shake_tween.tween_property(self, "rotation", -animation_angle, animation_step)
+	shake_tween.tween_property(self, "rotation", animation_angle * 0.5, animation_step)
+	shake_tween.tween_property(self, "rotation", 0.0, animation_step)
