@@ -21,8 +21,11 @@ signal on_card_pressed(card)
 
 func _ready():
 	$Label.text = (str(type+1) if type < 5 else CardType.find_key(type)) + " " + CardColor.find_key(color)
+
+func _enter_tree() -> void:
 	if get_parent() is CardsPreview:
 		connect("on_card_pressed", get_parent().on_card_in_preview_selected)
+		print("---", type, color)
 
 func value() -> int:
 	match type:

@@ -69,6 +69,22 @@ offset_right = 1152.0
 grow_horizontal = 1
 hide_round_score_markers = true
 
+[node name="TransferButton" parent="." unique_id=236914884 instance=ExtResource("5_ui8q5")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -186.0
+offset_top = -58.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "NEXT DUEL"
+transfer = ExtResource("6_76ndf")
+
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1762311627]
 layout_mode = 1
 anchors_preset = 8
@@ -189,22 +205,6 @@ offset_left = 268.0
 offset_top = 142.0
 offset_right = 844.0
 offset_bottom = 466.0
-
-[node name="TransferButton" parent="." unique_id=236914884 instance=ExtResource("5_ui8q5")]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -186.0
-offset_top = -58.0
-offset_right = -20.0
-offset_bottom = -20.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "NEXT DUEL"
-transfer = ExtResource("6_76ndf")
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="." method="_on_option_button_1_pressed"]

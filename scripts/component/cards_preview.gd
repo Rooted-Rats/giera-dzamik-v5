@@ -28,6 +28,7 @@ func on_card_in_preview_selected(card: Card) -> void:
 	if view_mode == Mode.SELECT_TWO and cards_selected > 2:
 		card.selected = false
 		cards_selected -= 1
+	print(cards_selected)
 	if cards_selected == 2:
 		on_card_cap_hit.emit()
 	else:
