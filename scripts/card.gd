@@ -15,6 +15,9 @@ enum Suit {
 }
 
 signal clicked(card: Card)
+const animation_angle := deg_to_rad(4.0)
+const animation_step := 0.05
+
 const val_to_name := {1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five"}
 
 @export var cross: TextureRect
@@ -29,14 +32,12 @@ const val_to_name := {1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five"}
 		cross.visible = selected
 
 @onready var texture = $TextureRect
-var _shake_tween: Tween
 
 func _ready():
 	cross.hide()
 	texture = _get_texture()
 	
 	mouse_entered.connect(_on_mouse_entered)
-	mouse_exited.connect(_on_mouse_exited)
 
 func _enter_tree() -> void:
 	if get_parent().get_parent() is CardsPreview:
@@ -78,30 +79,16 @@ func _on_gui_input(event: InputEvent):
 		selected = not selected
 		clicked.emit(self)
 
-# card shake
 func _on_mouse_entered() -> void:
 	if not selectable or not texture:
 		return
 	_start_shake()
 
-func _on_mouse_exited() -> void:
-	_stop_shake()
-
 func _start_shake() -> void:
-	_stop_shake()
 	texture.pivot_offset = texture.size * 0.5
-	var angle := deg_to_rad(4.0)
-	var step := 0.05
 
-	_shake_tween = create_tween()
-	_shake_tween.tween_property(texture, "rotation", angle, step)
-	_shake_tween.tween_property(texture, "rotation", -angle, step)
-	_shake_tween.tween_property(texture, "rotation", angle * 0.5, step)
-	_shake_tween.tween_property(texture, "rotation", 0.0, step)
-
-func _stop_shake() -> void:
-	if _shake_tween:
-		_shake_tween.kill()
-		_shake_tween = null
-	if texture:
-		texture.rotation = 0.0
+	var shake_tween = create_tween()
+	shake_tween.tween_property(texture, "rotation", animation_angle, animation_step)
+	shake_tween.tween_property(texture, "rotation", -animation_angle, animation_step)
+	shake_tween.tween_property(texture, "rotation", animation_angle * 0.5, animation_step)
+	shake_tween.tween_property(texture, "rotation", 0.0, animation_step)
