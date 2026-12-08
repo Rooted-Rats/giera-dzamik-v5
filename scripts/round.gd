@@ -38,14 +38,17 @@ func _reroll_cards_pressed():
 	hit()
 	info_bar.update()
 
-func hit():
-	var card = player_set.pick_random();
+func hit(card_comparator: Callable = func(_c1, _c2): return true):
+	var cards = player_set.duplicate()
+	cards.shuffle()
+	cards.sort_custom(card_comparator)
+	var card = cards[0]
 	player_set.erase(card)
 	placed_cards.append(card)
 	var drawn_card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE);
 	cards_display.add_child(drawn_card)
 	_update_score()
-	card.hit()
+	card.hit(self)
 
 func stand():
 	_update_score()

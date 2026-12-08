@@ -2,7 +2,11 @@ extends TextureRect
 class_name Card
 
 enum Type {
-	Normal, UnoPlus2, Water, Bird
+	Normal, Bird,
+	## When drawn, draw one card from the most common suit in SET (uno)
+	UnoPlus2,
+	## When drawn, remove 2 cards from placed, place 2 cards from set
+	Water
 }
 
 enum Suit {
@@ -45,9 +49,15 @@ func get_value() -> float:
 	match special_type:
 		_: return default_value
 
-func hit():
+func hit(round_data):
 	match special_type:
-		Type.Water: pass # todo impl remove 2 cards from placed, place 2 cards from set
+		Type.UnoPlus2:
+			var cards: Array[Card] = round_data.player_set
+			var counts := {}
+			for card in cards:
+				counts[card.suit] = counts.get(card.suit, 0) + 1
+			round_data.hit(func(c1, c2): return counts[c1.suit] < counts[c2.suit])
+		Type.Water: pass # todo impl
 
 static func create(card_value: float, card_suit: Suit, card_type: Type = Type.Normal) -> Card:
 	var card: Card = load("res://scenes/component/card.tscn").instantiate()
