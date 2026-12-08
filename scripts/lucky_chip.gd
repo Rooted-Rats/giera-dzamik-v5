@@ -8,7 +8,7 @@ extends Resource
 @export var conditions: Array[LuckyChipCondition]
 @export var modifiers: Array[LuckyChipModifier]
 
-func modified_score(score: int, card: Card, hand: Array[Card]) -> int:
-	if conditions.any(func(condition: LuckyChipCondition): return not condition.check(card, hand)):
+func modified_score(score: float, card: Card, hand: Array[Card]) -> float:
+	if conditions.any(func(condition): return not condition.check(card, hand)):
 		return score
 	return modifiers.reduce(func(accum, modifier): return modifier.apply(accum), score)
