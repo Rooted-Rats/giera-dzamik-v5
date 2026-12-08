@@ -4,6 +4,7 @@ extends Control
 @export var darken_overlay: ColorRect
 @export var view_cards_button: Button
 @export var card_preview_control: Control
+@export var card_select_control: Control
 
 func _ready() -> void:
 	card_preview_control.visible = true
@@ -26,5 +27,18 @@ func _darken_overlay_click(event):
 
 func _on_cards_preview_visibility_changed():
 	darken_overlay.visible = cards_preview.visible
-	if not cards_preview.visible:
-		view_cards_button.visible = true
+	if cards_preview.visible:
+		if cards_preview.view_mode != CardsPreview.Mode.REROLL:
+			view_cards_button.visible = true
+			card_select_control.visible = false
+		elif cards_preview.view_mode == CardsPreview.Mode.REROLL:
+			view_cards_button.visible = false
+			card_select_control.visible = true
+
+func _on_option_button_1_pressed() -> void:
+	cards_preview.show_cards(PlayerData.player_deck, CardsPreview.Mode.REROLL)
+
+func _on_continue_btn_pressed() -> void:
+	var selected_cards = cards_preview.get_cards().filter(func(c: Card): return c.selected)
+	print(selected_cards)
+	

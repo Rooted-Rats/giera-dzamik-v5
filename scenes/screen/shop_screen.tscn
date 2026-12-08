@@ -30,7 +30,7 @@ shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
 shader_parameter/noise_magnitude = 0.106000005035
 shader_parameter/rotation_speed = 0.0050000002375
 
-[node name="ShopScreen" type="Control" unique_id=1014134351 node_paths=PackedStringArray("cards_preview", "darken_overlay", "view_cards_button", "card_preview_control")]
+[node name="ShopScreen" type="Control" unique_id=1014134351 node_paths=PackedStringArray("cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,6 +42,7 @@ cards_preview = NodePath("CardPreviewControl/CardsPreview")
 darken_overlay = NodePath("CardPreviewControl/DarkenOverlay")
 view_cards_button = NodePath("CardPreviewControl/DarkenOverlay/ViewAllCardsBtn")
 card_preview_control = NodePath("CardPreviewControl")
+card_select_control = NodePath("CardPreviewControl/CardSelectControl")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1628361838]
 material = SubResource("ShaderMaterial_uplk5")
@@ -142,13 +143,13 @@ offset_right = 130.0
 offset_bottom = 51.0
 text = "View all cards"
 
-[node name="EarlyRerollView" type="Control" parent="CardPreviewControl" unique_id=1061532223]
+[node name="CardSelectControl" type="Control" parent="CardPreviewControl" unique_id=1061532223]
 visible = false
 anchors_preset = 0
 offset_right = 1152.0
 offset_bottom = 648.0
 
-[node name="Title" type="Label" parent="CardPreviewControl/EarlyRerollView" unique_id=1457118706]
+[node name="Title" type="Label" parent="CardPreviewControl/CardSelectControl" unique_id=1457118706]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -162,7 +163,7 @@ text = "Choose any number of cards to reroll"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="ContinueToGameBtn" type="Button" parent="CardPreviewControl/EarlyRerollView" unique_id=1153585650]
+[node name="ContinueBtn" type="Button" parent="CardPreviewControl/CardSelectControl" unique_id=1153585650]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -184,5 +185,8 @@ offset_right = 844.0
 offset_bottom = 466.0
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="." method="_on_option_button_1_pressed"]
+[connection signal="gui_input" from="CardPreviewControl/DarkenOverlay" to="." method="_darken_overlay_click"]
 [connection signal="pressed" from="CardPreviewControl/DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
+[connection signal="pressed" from="CardPreviewControl/CardSelectControl/ContinueBtn" to="." method="_on_continue_btn_pressed"]
 [connection signal="visibility_changed" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_visibility_changed"]
