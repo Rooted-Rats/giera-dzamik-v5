@@ -1,10 +1,15 @@
 class_name InfoBar extends ColorRect
 
 @export var round_score_markers: HBoxContainer
+@export var hide_round_score_markers: bool
 signal view_all_cards_pressed
 
 var lost_marker := preload("res://assets/round_marker/lost.png")
 var won_marker := preload("res://assets/round_marker/won.png")
+
+func _ready() -> void:
+	if hide_round_score_markers:
+		round_score_markers.visible = false
 
 func update():
 	for i in 3:
