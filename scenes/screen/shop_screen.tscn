@@ -202,9 +202,9 @@ text = "Continue"
 [node name="CardsPreview" parent="CardPreviewControl" unique_id=298369957 instance=ExtResource("4_ui8q5")]
 visible = false
 layout_mode = 1
-offset_left = 268.0
-offset_top = 142.0
-offset_right = 844.0
+offset_left = 146.0
+offset_top = 70.0
+offset_right = 982.0
 offset_bottom = 466.0
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
