@@ -30,7 +30,7 @@ shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
 shader_parameter/noise_magnitude = 0.106000005035
 shader_parameter/rotation_speed = 0.0050000002375
 
-[node name="ShopScreen" type="Control" unique_id=1014134351 node_paths=PackedStringArray("cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control", "upgrade_option_button_1", "upgrade_option_button_2")]
+[node name="ShopScreen" type="Control" unique_id=1014134351 node_paths=PackedStringArray("cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control", "upgrade_option_button_1", "upgrade_option_button_2", "continue_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,6 +45,7 @@ card_preview_control = NodePath("CardPreviewControl")
 card_select_control = NodePath("CardPreviewControl/CardSelectControl")
 upgrade_option_button_1 = NodePath("HBoxContainer/UpgradesContainer/OptionButton1")
 upgrade_option_button_2 = NodePath("HBoxContainer/UpgradesContainer/OptionButton2")
+continue_button = NodePath("CardPreviewControl/CardSelectControl/ContinueBtn")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1628361838]
 material = SubResource("ShaderMaterial_uplk5")
@@ -192,4 +193,6 @@ offset_bottom = 466.0
 [connection signal="gui_input" from="CardPreviewControl/DarkenOverlay" to="." method="_darken_overlay_click"]
 [connection signal="pressed" from="CardPreviewControl/DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="CardPreviewControl/CardSelectControl/ContinueBtn" to="." method="_on_continue_btn_pressed"]
+[connection signal="on_card_cap_hit" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_on_card_cap_hit"]
+[connection signal="on_card_cap_not_hit" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_on_card_cap_not_hit"]
 [connection signal="visibility_changed" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_visibility_changed"]

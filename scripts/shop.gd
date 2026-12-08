@@ -7,8 +7,14 @@ extends Control
 @export var card_select_control: Control
 @export var upgrade_option_button_1: Button
 @export var upgrade_option_button_2: Button
+@export var continue_button: Button
 
 var avaiable_upgrades: Array = []
+var upgrade_bought: bool = false:
+	set(value):
+		if value == true:
+			upgrade_option_button_1.disabled = true
+			upgrade_option_button_2.disabled = true
 
 var upgrade_option_1: PermamentUpgrade
 var upgrade_option_2: PermamentUpgrade
@@ -45,22 +51,26 @@ func _darken_overlay_click(event):
 func _on_cards_preview_visibility_changed():
 	darken_overlay.visible = cards_preview.visible
 	if cards_preview.visible:
-		if cards_preview.view_mode != CardsPreview.Mode.REROLL:
+		if cards_preview.view_mode != CardsPreview.Mode.SELECT_TWO:
 			view_cards_button.visible = true
 			card_select_control.visible = false
-		elif cards_preview.view_mode == CardsPreview.Mode.REROLL:
+		elif cards_preview.view_mode == CardsPreview.Mode.SELECT_TWO:
 			view_cards_button.visible = false
 			card_select_control.visible = true
 
 func _on_option_button_1_pressed() -> void:
+	upgrade_bought = true
 	if upgrade_option_1.actions[0] is RemoveCardsFromDeck:
-		cards_preview.show_cards(PlayerData.player_deck, CardsPreview.Mode.REROLL)
+		continue_button.disabled = true
+		cards_preview.show_cards(PlayerData.player_deck, CardsPreview.Mode.SELECT_TWO)
 		return
 	upgrade_option_1.apply_upgrade(PlayerData)
 
 func _on_option_button_2_pressed() -> void:
+	upgrade_bought = true
 	if upgrade_option_2.actions[0] is RemoveCardsFromDeck:
-		cards_preview.show_cards(PlayerData.player_deck, CardsPreview.Mode.REROLL)
+		continue_button.disabled = true
+		cards_preview.show_cards(PlayerData.player_deck, CardsPreview.Mode.SELECT_TWO)
 		return
 	upgrade_option_2.apply_upgrade(PlayerData)
 
@@ -88,3 +98,9 @@ func load_from_folder(path: String) -> Array:
 				output.append(res)
 		file_name = dir.get_next()
 	return output
+
+func _on_cards_preview_on_card_cap_hit() -> void:
+	continue_button.disabled = false
+
+func _on_cards_preview_on_card_cap_not_hit() -> void:
+	continue_button.disabled = true
