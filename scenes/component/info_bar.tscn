@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bpbjlqaecxwnb" path="res://assets/round_marker/unknown.png" id="1_mph6p"]
 [ext_resource type="Script" uid="uid://h66vrywtwccw" path="res://scripts/info_bar.gd" id="1_yb4rc"]
 
-[node name="InfoBar" type="ColorRect" unique_id=212230576 node_paths=PackedStringArray("round_score_markers")]
+[node name="InfoBar" type="ColorRect" unique_id=212230576 node_paths=PackedStringArray("round_score_markers", "money_display_label")]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -13,6 +13,7 @@ offset_bottom = 69.0
 grow_horizontal = 2
 script = ExtResource("1_yb4rc")
 round_score_markers = NodePath("RoundScoreMarkers")
+money_display_label = NodePath("MoneyDisplay")
 
 [node name="ViewAllCardsBtn" type="Button" parent="." unique_id=1322457681]
 layout_mode = 0
@@ -43,5 +44,22 @@ stretch_mode = 5
 layout_mode = 2
 texture = ExtResource("1_mph6p")
 stretch_mode = 5
+
+[node name="MoneyDisplay" type="Label" parent="." unique_id=1031521494]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -141.0
+offset_top = -17.5
+offset_right = -17.0
+offset_bottom = 17.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "CASH: X"
 
 [connection signal="pressed" from="ViewAllCardsBtn" to="." method="_on_view_all_cards_btn_pressed"]
