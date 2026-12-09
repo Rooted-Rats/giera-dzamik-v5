@@ -57,6 +57,10 @@ func _reroll_cards_pressed():
 	_set_actions_enabled(true)
 
 func hit(card_comparator: Callable = func(_c1, _c2): return true):
+	if player_set.size() <= 1:
+		hit_button.disabled = true
+	if player_set.size() == 0:
+		return
 	var cards = player_set.duplicate()
 	cards.shuffle()
 	cards.sort_custom(card_comparator)
@@ -154,6 +158,8 @@ func _input(event):
 	if event.is_action_pressed("ui_cancel"):
 		_cancel_hand_choice()
 		cards_preview.hide_cards()
+	if event.is_action_pressed("cheat_win_round"):
+		GameGlobal.round_end(GameGlobal.RoundState.WON, 67)
 
 func _view_cards_pressed():
 	if cards_preview.visible:

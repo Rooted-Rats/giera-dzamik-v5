@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cew3moplw6nex" path="res://scripts/card.gd" id="2_6u4wf"]
 [ext_resource type="Texture2D" uid="uid://vwitn6eoni" path="res://assets/card/card_cross.png" id="3_c7wqm"]
 
-[node name="Card" type="TextureRect" unique_id=1803598957 node_paths=PackedStringArray("cross")]
+[node name="Card" type="TextureRect" unique_id=1803598957 node_paths=PackedStringArray("price_label", "cross")]
 custom_minimum_size = Vector2(100, 150)
 offset_right = 100.0
 offset_bottom = 150.0
@@ -14,6 +14,7 @@ texture = ExtResource("1_c7s3e")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_6u4wf")
+price_label = NodePath("PriceLabel")
 cross = NodePath("Cross")
 metadata/_custom_type_script = "uid://cew3moplw6nex"
 
@@ -26,6 +27,20 @@ offset_bottom = 40.0
 texture = ExtResource("3_c7wqm")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="PriceLabel" type="Label" parent="." unique_id=1113911956]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 150.0
+offset_right = 101.0
+offset_bottom = 173.0
+theme_override_font_sizes/font_size = 10
+text = "BUY FOR €0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

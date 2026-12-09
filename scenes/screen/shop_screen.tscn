@@ -5,8 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="3_3j83b"]
 [ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="4_ui8q5"]
 [ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="5_ui8q5"]
-[ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="6_1g4db"]
+[ext_resource type="Theme" uid="uid://djqcintoumwyg" path="res://assets/main_theme.tres" id="6_1g4db"]
 [ext_resource type="PackedScene" uid="uid://dvlkcj8figec4" path="res://scenes/screen/round_screen.tscn" id="6_76ndf"]
+[ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="7_1g4db"]
 
 [sub_resource type="Gradient" id="Gradient_ueblv"]
 offsets = PackedFloat32Array(0, 0.0882353, 0.34162897, 0.45022625, 0.61312217, 0.7760181, 0.84841627)
@@ -33,7 +34,7 @@ shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
 shader_parameter/noise_magnitude = 0.106000005035
 shader_parameter/rotation_speed = 0.0050000002375
 
-[node name="ShopScreen" type="Control" unique_id=1014134351 node_paths=PackedStringArray("cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control", "upgrade_option_button_1", "upgrade_option_button_2", "continue_button")]
+[node name="ShopScreen" type="Control" unique_id=1014134351 node_paths=PackedStringArray("cards_container", "cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control", "upgrade_option_button_1", "upgrade_option_button_2", "continue_button", "info_bar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,6 +42,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_g34ai")
+cards_container = NodePath("HBoxContainer/CardsContainer")
 cards_preview = NodePath("CardPreviewControl/CardsPreview")
 darken_overlay = NodePath("CardPreviewControl/DarkenOverlay")
 view_cards_button = NodePath("CardPreviewControl/DarkenOverlay/ViewAllCardsBtn")
@@ -49,6 +51,7 @@ card_select_control = NodePath("CardPreviewControl/CardSelectControl")
 upgrade_option_button_1 = NodePath("HBoxContainer/UpgradesContainer/OptionButton1")
 upgrade_option_button_2 = NodePath("HBoxContainer/UpgradesContainer/OptionButton2")
 continue_button = NodePath("CardPreviewControl/CardSelectControl/ContinueBtn")
+info_bar = NodePath("InfoBar")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1628361838]
 material = SubResource("ShaderMaterial_uplk5")
@@ -96,16 +99,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -533.5
+offset_top = -247.0
+offset_right = 533.5
+offset_bottom = 262.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="CardsContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=310744830]
+[node name="CardsContainer" type="FlowContainer" parent="HBoxContainer" unique_id=1208260910]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
+theme = ExtResource("6_1g4db")
+theme_override_constants/v_separation = 20
 alignment = 1
 
 [node name="Divider" type="ColorRect" parent="HBoxContainer" unique_id=389962514]
@@ -113,7 +119,8 @@ custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 color = Color(0, 0, 0, 1)
 
-[node name="ChipsContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1690368417]
+[node name="ChipsContainer" type="FlowContainer" parent="HBoxContainer" unique_id=2039075501]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 alignment = 1
 
@@ -122,7 +129,8 @@ custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 color = Color(0, 0, 0, 1)
 
-[node name="ItemsContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=778028292]
+[node name="ItemsContainer" type="FlowContainer" parent="HBoxContainer" unique_id=29061522]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 alignment = 1
 
@@ -132,23 +140,34 @@ layout_mode = 2
 color = Color(0, 0, 0, 1)
 
 [node name="UpgradesContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1863101701]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
+theme = ExtResource("6_1g4db")
+theme_override_constants/separation = 50
 alignment = 1
 
 [node name="OptionButton1" type="Button" parent="HBoxContainer/UpgradesContainer" unique_id=118621303]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
+theme = ExtResource("6_1g4db")
+theme_type_variation = &"UpgradeOption"
 text = "OPTION 1"
-script = ExtResource("6_1g4db")
+script = ExtResource("7_1g4db")
 
 [node name="ChoiceText" type="Label" parent="HBoxContainer/UpgradesContainer" unique_id=1487416122]
 layout_mode = 2
+theme = ExtResource("6_1g4db")
+theme_type_variation = &"HeaderLarge"
 text = "OR"
 horizontal_alignment = 1
 
 [node name="OptionButton2" type="Button" parent="HBoxContainer/UpgradesContainer" unique_id=2021283156]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
+theme = ExtResource("6_1g4db")
+theme_type_variation = &"UpgradeOption"
 text = "OPTION 2"
-script = ExtResource("6_1g4db")
+script = ExtResource("7_1g4db")
 
 [node name="CardPreviewControl" type="Control" parent="." unique_id=704668549]
 anchors_preset = 0
@@ -169,7 +188,7 @@ offset_top = 20.0
 offset_right = 130.0
 offset_bottom = 51.0
 text = "View all cards"
-script = ExtResource("6_1g4db")
+script = ExtResource("7_1g4db")
 
 [node name="CardSelectControl" type="Control" parent="CardPreviewControl" unique_id=1061532223]
 visible = false
@@ -204,7 +223,7 @@ offset_right = 60.0
 offset_bottom = 287.0
 grow_horizontal = 2
 text = "Continue"
-script = ExtResource("6_1g4db")
+script = ExtResource("7_1g4db")
 
 [node name="CardsPreview" parent="CardPreviewControl" unique_id=298369957 instance=ExtResource("4_ui8q5")]
 visible = false
