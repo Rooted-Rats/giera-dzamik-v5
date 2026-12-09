@@ -5,10 +5,11 @@
 [ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip_modifier.gd" id="2_yd3tj"]
 [ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="3_a0wfh"]
 [ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip_modifiers/math_operation.gd" id="4_pa8pr"]
+[ext_resource type="Texture2D" uid="uid://dyp2mm3dog8yp" path="res://assets/chip/chip_placeholder.png" id="6_pa8pr"]
 
 [sub_resource type="Resource" id="Resource_u7p3f"]
 script = ExtResource("2_a0wfh")
-card_types = Array[int]([0, 1])
+card_values = Array[int]([0, 1])
 metadata/_custom_type_script = "uid://ctawbfm22he56"
 
 [sub_resource type="Resource" id="Resource_qg71y"]

@@ -3,21 +3,21 @@ extends Node
 
 signal hand_card_chosen(view: Card)
 
-const MIN_SCORE := 9
 var player_set: Array[Card] = []
 var placed_cards: Array[Card] = []
 var score := 0.0
 var max_cap_bonus := 0
 var hand_value_bonus := 0
-
 var _hand_views: Dictionary[Card, Card] = {}
 var _choosing_hand_card := false
+var min_score: int
 
 @export var info_bar: InfoBar
 @export var cards_display: Control
 @export var score_display: Label
 @export var cards_preview: CardsPreview
 @export var darken_overlay: Control
+@export var casino_side_display: Label
 
 @export var view_all_cards_button_darkened: Button
 @export var view_cards_button: Button
@@ -29,6 +29,8 @@ var _choosing_hand_card := false
 @export var hand_choice_label: Label
 
 func _ready():
+	min_score = GameGlobal.DUEL_GOALS[GameGlobal.current_duel_idx]
+	casino_side_display.text = "TO HIT: " + str(min_score)
 	info_bar.update()
 	var shuffled = PlayerData.player_deck.duplicate()
 	shuffled.shuffle()
@@ -69,8 +71,13 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	card.hit(self)
 
 func stand():
+	if score > max_cap():
+		GameGlobal.round_end(GameGlobal.RoundState.LOST, score)
+		return
 	_update_score()
-	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= MIN_SCORE else GameGlobal.RoundState.LOST)
+	score_display.text = "SCORE: " + str(score)
+	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score)
+
 
 func max_cap() -> int:
 	return PlayerData.max_cap + max_cap_bonus
@@ -79,8 +86,6 @@ func _update_score():
 	score = _calculate_score()
 	var score_str := str(int(score)) if score == int(score) else str(score)
 	score_display.text = "SCORE: " + score_str + " / " + str(max_cap())
-	if score > max_cap():
-		GameGlobal.round_end(GameGlobal.RoundState.LOST)
 
 func _calculate_score() -> float:
 	var total: float = hand_value_bonus
