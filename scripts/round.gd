@@ -1,9 +1,17 @@
+class_name RoundScreen
 extends Node
+
+signal hand_card_chosen(view: Card)
 
 const MIN_SCORE := 9
 var player_set: Array[Card] = []
 var placed_cards: Array[Card] = []
 var score := 0.0
+var max_cap_bonus := 0
+var hand_value_bonus := 0
+
+var _hand_views: Dictionary[Card, Card] = {}
+var _choosing_hand_card := false
 
 @export var info_bar: InfoBar
 @export var cards_display: Control
@@ -14,6 +22,11 @@ var score := 0.0
 @export var view_all_cards_button_darkened: Button
 @export var view_cards_button: Button
 @export var early_reroll_view: Control
+@export var items_display: Container
+@export var hit_button: Button
+@export var stand_button: Button
+@export var hand_choice_prompt: Control
+@export var hand_choice_label: Label
 
 func _ready():
 	info_bar.update()
@@ -21,6 +34,8 @@ func _ready():
 	shuffled.shuffle()
 	player_set = shuffled.slice(0, PlayerData.player_set_size)
 	cards_preview.show_cards(player_set, CardsPreview.Mode.REROLL)
+	_show_items()
+	_set_actions_enabled(false)
 
 func _reroll_cards_pressed():
 	early_reroll_view.visible = false
@@ -37,6 +52,7 @@ func _reroll_cards_pressed():
 		player_set.append_array(to_add_overflow.slice(0, PlayerData.player_set_size - player_set.size()))
 	hit()
 	info_bar.update()
+	_set_actions_enabled(true)
 
 func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	var cards = player_set.duplicate()
@@ -45,7 +61,9 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	var card = cards[0]
 	player_set.erase(card)
 	placed_cards.append(card)
-	var drawn_card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE);
+	var drawn_card: Card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE)
+	_hand_views[drawn_card] = card
+	drawn_card.clicked.connect(_on_hand_card_clicked)
 	cards_display.add_child(drawn_card)
 	_update_score()
 	card.hit(self)
@@ -54,15 +72,18 @@ func stand():
 	_update_score()
 	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= MIN_SCORE else GameGlobal.RoundState.LOST)
 
+func max_cap() -> int:
+	return PlayerData.max_cap + max_cap_bonus
+
 func _update_score():
 	score = _calculate_score()
 	var score_str := str(int(score)) if score == int(score) else str(score)
-	score_display.text = "SCORE: " + score_str + " / " + str(PlayerData.max_cap)
-	if score > PlayerData.max_cap:
+	score_display.text = "SCORE: " + score_str + " / " + str(max_cap())
+	if score > max_cap():
 		GameGlobal.round_end(GameGlobal.RoundState.LOST)
 
 func _calculate_score() -> float:
-	var total := 0.0
+	var total: float = hand_value_bonus
 	for card in placed_cards:
 		var card_score := card.get_value()
 		for chip in PlayerData.player_chips:
@@ -70,8 +91,58 @@ func _calculate_score() -> float:
 		total += card_score
 	return total
 
+func choose_card_from_hand(prompt: String) -> Card:
+	_choosing_hand_card = true
+	_set_actions_enabled(false)
+	hand_choice_label.text = prompt
+	hand_choice_prompt.visible = true
+	for view in _hand_views:
+		view.selectable = true
+	var chosen: Card = await hand_card_chosen
+	for view in _hand_views:
+		view.selectable = false
+		view.selected = false
+	hand_choice_prompt.visible = false
+	_choosing_hand_card = false
+	_set_actions_enabled(true)
+	return chosen
+
+func throw_out(view: Card) -> void:
+	placed_cards.erase(_hand_views[view])
+	_hand_views.erase(view)
+	view.queue_free()
+
+func _on_hand_card_clicked(view: Card) -> void:
+	if _choosing_hand_card:
+		hand_card_chosen.emit(view)
+
+func _cancel_hand_choice() -> void:
+	if _choosing_hand_card:
+		hand_card_chosen.emit(null)
+
+func _show_items() -> void:
+	for item in PlayerData.player_items:
+		var button := ItemButton.create(item)
+		button.pressed.connect(_use_item.bind(button))
+		items_display.add_child(button)
+
+func _use_item(button: ItemButton) -> void:
+	@warning_ignore("redundant_await")
+	var used: bool = await button.item.use(self)
+	if used:
+		PlayerData.player_items.erase(button.item)
+		button.queue_free()
+		_update_score()
+
+func _set_actions_enabled(enabled: bool) -> void:
+	hit_button.disabled = not enabled
+	stand_button.disabled = not enabled
+	for button in items_display.get_children():
+		(button as ItemButton).disabled = not enabled
+
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
+		_cancel_hand_choice()
 		cards_preview.hide_cards()
 
 func _view_cards_pressed():

@@ -36,5 +36,5 @@ func hide_cards():
 	for c in get_cards():
 		c.selectable = false
 		c.selected = false
-		c.disconnect("on_card_pressed", on_card_in_preview_selected)
+		c.disconnect("clicked", on_card_in_preview_selected)
 		$Cards.remove_child(c)

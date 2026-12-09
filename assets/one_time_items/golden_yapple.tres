@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MaxCapBonus" format=3 uid="uid://dbtnl55qhhboy"]
+
+[ext_resource type="Script" uid="uid://j4sclgeym1hy" path="res://scripts/one_time_items/max_cap_bonus.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+title = "Golden YAP-ple"
+description = "Increase MAX CAP by 2 this round"
+metadata/_custom_type_script = "uid://j4sclgeym1hy"

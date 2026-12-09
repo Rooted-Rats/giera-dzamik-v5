@@ -31,7 +31,7 @@ shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
 shader_parameter/noise_magnitude = 0.106000005035
 shader_parameter/rotation_speed = 0.0050000002375
 
-[node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("info_bar", "cards_display", "score_display", "cards_preview", "darken_overlay", "view_all_cards_button_darkened", "view_cards_button", "early_reroll_view")]
+[node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("info_bar", "cards_display", "score_display", "cards_preview", "darken_overlay", "view_all_cards_button_darkened", "view_cards_button", "early_reroll_view", "items_display", "hit_button", "stand_button", "hand_choice_prompt", "hand_choice_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,6 +50,11 @@ darken_overlay = NodePath("DarkenOverlay")
 view_all_cards_button_darkened = NodePath("DarkenOverlay/ViewAllCardsBtn")
 view_cards_button = NodePath("ViewCardsBtn")
 early_reroll_view = NodePath("EarlyRerollView")
+items_display = NodePath("ItemsDisp")
+hit_button = NodePath("HitButton")
+stand_button = NodePath("StandBtn")
+hand_choice_prompt = NodePath("HandChoicePrompt")
+hand_choice_label = NodePath("HandChoicePrompt/Label")
 
 [node name="BG" type="ColorRect" parent="." unique_id=959162540]
 material = SubResource("ShaderMaterial_ps72f")
@@ -109,6 +114,34 @@ offset_bottom = 77.224
 grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
+
+[node name="HandChoicePrompt" type="VBoxContainer" parent="." unique_id=1392867589]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -80.0
+offset_right = 300.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Label" type="Label" parent="HandChoicePrompt" unique_id=1712247540]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+horizontal_alignment = 1
+
+[node name="CancelBtn" type="Button" parent="HandChoicePrompt" unique_id=995120254]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Cancel"
 
 [node name="ItemsDisp" type="VBoxContainer" parent="." unique_id=306719738]
 layout_mode = 1
@@ -229,6 +262,7 @@ layout_mode = 1
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HitButton" to="." method="hit"]
 [connection signal="pressed" from="StandBtn" to="." method="stand"]
+[connection signal="pressed" from="HandChoicePrompt/CancelBtn" to="." method="_cancel_hand_choice"]
 [connection signal="gui_input" from="DarkenOverlay" to="." method="_darken_overlay_click"]
 [connection signal="pressed" from="DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="ViewCardsBtn" to="." method="_view_cards_pressed"]

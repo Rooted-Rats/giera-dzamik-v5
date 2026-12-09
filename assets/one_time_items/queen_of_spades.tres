@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HandValueBonus" format=3 uid="uid://bfb1ytjv45cnd"]
+
+[ext_resource type="Script" uid="uid://cx1gglm3pbxmv" path="res://scripts/one_time_items/hand_value_bonus.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+title = "Queen of Spades"
+description = "Decrease HAND VALUE by 2 this round"
+metadata/_custom_type_script = "uid://cx1gglm3pbxmv"
