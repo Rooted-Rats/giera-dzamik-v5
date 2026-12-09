@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip_modifier.gd" id="3_3hfaf"]
 [ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip_modifiers/math_operation.gd" id="4_xbplm"]
 [ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="5_nghk0"]
+[ext_resource type="Texture2D" uid="uid://dyp2mm3dog8yp" path="res://assets/chip/chip_placeholder.png" id="6_t0f4g"]
 
 [sub_resource type="Resource" id="Resource_d2klf"]
 script = ExtResource("2_mi2ph")
