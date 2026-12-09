@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://chopq1vouwfte"]
+
+[ext_resource type="Script" uid="uid://b0q3a6ycv6muk" path="res://scripts/component/lucky_chip_scene.gd" id="1_nnxtd"]
+
+[node name="LuckyChipVisual" type="Control" unique_id=101557666]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 100.0
+script = ExtResource("1_nnxtd")
+
+[node name="ChipTexture" type="TextureRect" parent="." unique_id=293196353]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
