@@ -19,6 +19,7 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 [resource]
 script = ExtResource("5_wags3")
 title = "Red Lucky Chip"
+description = "For each card with a suit of hearts or diamonds, gain 3 SCORE"
 conditions = Array[ExtResource("1_bfdj5")]([SubResource("Resource_u7p3f")])
 modifiers = Array[ExtResource("3_wa5i8")]([SubResource("Resource_qg71y")])
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

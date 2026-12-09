@@ -20,6 +20,7 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 [resource]
 script = ExtResource("5_hwxct")
 title = "Black Lucky Chip"
+description = "For each card with a suit of spades or clubs, gain 2 SCORE"
 conditions = Array[ExtResource("1_650xn")]([SubResource("Resource_mvnpn")])
 modifiers = Array[ExtResource("3_airot")]([SubResource("Resource_qg71y")])
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

@@ -20,6 +20,7 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 [resource]
 script = ExtResource("4_uf056")
 title = "Triforce Lucky Chip"
+description = "If a player has two or more cards with value 3, gain 3 SCORE for each"
 conditions = Array[ExtResource("1_xyod6")]([SubResource("Resource_mvnpn")])
 modifiers = Array[ExtResource("2_6mjoe")]([SubResource("Resource_uf056")])
 metadata/_custom_type_script = "uid://c41s8aaitchoa"
