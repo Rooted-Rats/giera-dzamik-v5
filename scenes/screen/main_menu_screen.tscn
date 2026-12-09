@@ -29,6 +29,9 @@ grow_vertical = 2
 layout_mode = 2
 text = "Play"
 transfer = ExtResource("2_mvnpn")
+use_transition = true
+transition_type = 9
+transition_color = Color(0.8037327, 0.6611318, 0.0733121, 1)
 special_action = 2
 
 [node name="SettingsButton" parent="VBoxContainer" unique_id=703770845 instance=ExtResource("1_0ad5b")]
