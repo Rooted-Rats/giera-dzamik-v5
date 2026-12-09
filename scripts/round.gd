@@ -73,7 +73,7 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 func stand():
 	_update_score()
 	score_display.text = "SCORE: " + str(score)
-	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score)
+	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= min_score and score > max_cap() else GameGlobal.RoundState.LOST, score)
 
 
 func max_cap() -> int:
@@ -83,8 +83,6 @@ func _update_score():
 	score = _calculate_score()
 	var score_str := str(int(score)) if score == int(score) else str(score)
 	score_display.text = "SCORE: " + score_str + " / " + str(max_cap())
-	if score > max_cap():
-		GameGlobal.round_end(GameGlobal.RoundState.LOST, score)
 
 func _calculate_score() -> float:
 	var total: float = hand_value_bonus

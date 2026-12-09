@@ -14,6 +14,7 @@ func init_game_state():
 	rounds_state = [RoundState.NOT_PLAYED, RoundState.NOT_PLAYED, RoundState.NOT_PLAYED]
 	current_round_idx = 0
 	current_duel_idx = 0
+	current_score_sum = 0
 	PlayerData.init_data()
 
 func init_duel_state():
