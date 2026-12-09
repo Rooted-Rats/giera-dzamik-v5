@@ -52,18 +52,16 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 
 func stand():
 	_update_score()
-	score = _apply_score_modifiers()
-	score_display.text = "SCORE: " + str(score)
 	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= MIN_SCORE else GameGlobal.RoundState.LOST)
 
 func _update_score():
-	score = placed_cards.reduce(func(accum, card: Card): return accum + card.get_value(), 0)
+	score = _calculate_score()
 	var score_str := str(int(score)) if score == int(score) else str(score)
 	score_display.text = "SCORE: " + score_str + " / " + str(PlayerData.max_cap)
 	if score > PlayerData.max_cap:
 		GameGlobal.round_end(GameGlobal.RoundState.LOST)
 
-func _apply_score_modifiers() -> float:
+func _calculate_score() -> float:
 	var total := 0.0
 	for card in placed_cards:
 		var card_score := card.get_value()
