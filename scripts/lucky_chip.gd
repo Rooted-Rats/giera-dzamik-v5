@@ -3,8 +3,7 @@ extends Resource
 
 @export var title: String = "the chippest chip of all chips"
 @export var description: String = "Chipi chipi chapa chapa Dubi dubi daba daba Mágico mi dubi dubi Boom boom boom boom boom!"
-# TODO: Default texture
-@export var texture: Texture2D = null
+@export var texture: Texture2D = preload("res://assets/chip/chip_placeholder.png")
 @export var conditions: Array[LuckyChipCondition]
 @export var modifiers: Array[LuckyChipModifier]
 
