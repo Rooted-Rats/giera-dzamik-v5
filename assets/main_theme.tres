@@ -5,3 +5,5 @@ FlowContainer/constants/h_separation = 20
 FlowContainer/constants/v_separation = 12
 HeaderLarge/font_sizes/font_size = 32
 ScrollContainer/constants/scrollbar_v_separation = 100
+UpgradeOption/base_type = &"Button"
+UpgradeOption/font_sizes/font_size = 32

@@ -18,8 +18,9 @@ signal clicked(card: Card)
 const animation_angle := deg_to_rad(4.0)
 const animation_step := 0.05
 
-const val_to_name := {1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five"}
+const val_to_name := {-5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "negtwo", -1.: "negace", 1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five", 6.: "six", 7.: "seven", 8.: "eight", 0.25: "fourth", 0.33: "third", 0.5: "half"}
 
+@export var price_label: Label
 @export var cross: TextureRect
 
 @export var default_value: float
@@ -34,6 +35,7 @@ const val_to_name := {1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five"}
 func _ready():
 	cross.hide()
 	texture = _get_texture()
+	price_label.text = "BUY FOR €" + str(get_price())
 
 func _enter_tree() -> void:
 	if get_parent().get_parent() is CardsPreview:
@@ -44,13 +46,18 @@ func _get_texture():
 		Type.UnoPlus2: return preload("res://assets/card/unoplus2.png")
 		Type.Water: return preload("res://assets/card/water.png")
 		Type.Normal:
-			if default_value >= 1 and default_value <= 5:
+			if default_value >= -5 and default_value <= 5:
 				return load("res://assets/card/normal/" + val_to_name[default_value] + Suit.find_key(suit).to_lower() + ".png")
 	return preload("res://assets/godot.svg")
 
 func get_value() -> float:
 	match special_type:
 		_: return default_value
+
+func get_price() -> int:
+	match special_type:
+		Type.Normal: return 5 if default_value > 0 and default_value <= 5 else 7
+		_: return 10
 
 func hit(round_data: RoundScreen):
 	AudioPlayer.play_hit()

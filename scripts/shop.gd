@@ -1,5 +1,6 @@
-extends Control
+class_name Shop extends Control
 
+@export var cards_container: FlowContainer
 @export var cards_preview: CardsPreview
 @export var darken_overlay: ColorRect
 @export var view_cards_button: Button
@@ -8,6 +9,7 @@ extends Control
 @export var upgrade_option_button_1: Button
 @export var upgrade_option_button_2: Button
 @export var continue_button: Button
+@export var info_bar: InfoBar
 
 var bought_upgrade: PermamentUpgrade = null:
 	set(value):
@@ -18,6 +20,8 @@ var bought_upgrade: PermamentUpgrade = null:
 
 var upgrade_option_1: PermamentUpgrade
 var upgrade_option_2: PermamentUpgrade
+
+var available_cards: Array[Card] = []
 
 func _ready() -> void:
 	GameGlobal.rounds_state = [GameGlobal.RoundState.NOT_PLAYED, GameGlobal.RoundState.NOT_PLAYED, GameGlobal.RoundState.NOT_PLAYED]
@@ -32,6 +36,17 @@ func _ready() -> void:
 	
 	upgrade_option_button_1.text = upgrade_option_1.title
 	upgrade_option_button_2.text = upgrade_option_2.title
+	
+	available_cards.append_array(CardsRegistry.load_shop().map(func(card): return card.duplicate()))
+	for card in available_cards:
+		card.price_label.visible = true
+		card.connect("clicked", _card_bought)
+		if PlayerData.player_money < card.get_price():
+			card.modulate = Color.GRAY
+		else:
+			card.selectable = true
+		cards_container.add_child(card)
+	info_bar.update()
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel") and cards_preview.view_mode != cards_preview.Mode.SELECT_TWO:
@@ -95,3 +110,19 @@ func _on_card_select_limit_reached():
 
 func _on_card_select_limit_loosened():
 	continue_button.disabled = true
+
+func _card_bought(card: Card):
+	var price = card.get_price()
+	if PlayerData.player_money < price:
+		card.selected = false
+		return
+	PlayerData.player_money -= price
+	card.price_label.hide()
+	PlayerData.player_deck.append(card.duplicate())
+	card.selected = true
+	card.selectable = false
+	for c in available_cards:
+		if not c.selected and PlayerData.player_money < c.get_price():
+			c.modulate = Color.GRAY
+			c.selectable = false
+	info_bar.update()
