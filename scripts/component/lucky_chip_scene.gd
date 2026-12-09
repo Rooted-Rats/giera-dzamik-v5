@@ -4,6 +4,8 @@ const LUCKY_CHIP_SCENE = preload("uid://chopq1vouwfte")
 
 @export var chip_texture: TextureRect
 
+signal clicked(card: Card)
+
 var lucky_chip: LuckyChip
 
 static func create(data: LuckyChip) -> LuckyChipScene:

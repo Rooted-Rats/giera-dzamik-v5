@@ -1,5 +1,7 @@
 extends Control
 
+const AMOUNT_OF_CHIPS_IN_SHOP := 4
+
 @export var cards_preview: CardsPreview
 @export var darken_overlay: ColorRect
 @export var view_cards_button: Button
@@ -8,6 +10,9 @@ extends Control
 @export var upgrade_option_button_1: Button
 @export var upgrade_option_button_2: Button
 @export var continue_button: Button
+@export var cards_container: VBoxContainer
+@export var chips_container: VBoxContainer
+@export var items_container: VBoxContainer
 
 var bought_upgrade: PermamentUpgrade = null:
 	set(value):
@@ -26,12 +31,23 @@ func _ready() -> void:
 	card_preview_control.visible = true
 	
 	var avaiable_upgrades := load_from_folder("res://assets/permament_upgrades/")
+	var avaiable_lucky_chips := load_from_folder("res://assets/lucky_chips/")
+	
 	avaiable_upgrades.shuffle()
 	upgrade_option_1 = avaiable_upgrades[0]
 	upgrade_option_2 = avaiable_upgrades[1]
 	
 	upgrade_option_button_1.text = upgrade_option_1.title
 	upgrade_option_button_2.text = upgrade_option_2.title
+	
+	for i in range(AMOUNT_OF_CHIPS_IN_SHOP):
+		if avaiable_lucky_chips.is_empty():
+			break
+		var each_chip: LuckyChip = avaiable_lucky_chips.pick_random()
+		var each_chip_scene = LuckyChipScene.create(each_chip)
+		chips_container.add_child(each_chip_scene)
+		
+		
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel") and cards_preview.view_mode != cards_preview.Mode.SELECT_TWO:
@@ -75,8 +91,8 @@ func _on_continue_btn_pressed() -> void:
 	cards_preview.hide_cards()
 	card_select_control.visible = false
 
-func load_from_folder(path: String) -> Array[PermamentUpgrade]:
-	var output: Array[PermamentUpgrade] = []
+func load_from_folder(path: String) -> Array:
+	var output: Array = []
 	var dir := DirAccess.open(path)
 	if not dir:
 		return []
@@ -85,7 +101,7 @@ func load_from_folder(path: String) -> Array[PermamentUpgrade]:
 	while file_name != "":
 		if file_name.ends_with(".tres"):
 			var res := load(path + file_name)
-			if res is PermamentUpgrade:
+			if res is PermamentUpgrade or res is LuckyChip:
 				output.append(res)
 		file_name = dir.get_next()
 	return output
