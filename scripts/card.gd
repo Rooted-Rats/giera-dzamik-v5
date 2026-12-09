@@ -34,8 +34,6 @@ const val_to_name := {1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five"}
 func _ready():
 	cross.hide()
 	texture = _get_texture()
-	
-	mouse_entered.connect(_on_mouse_entered)
 
 func _enter_tree() -> void:
 	if get_parent().get_parent() is CardsPreview:
