@@ -84,7 +84,6 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "NEXT DUEL"
 transfer = ExtResource("6_76ndf")
-special_action = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1762311627]
 layout_mode = 1

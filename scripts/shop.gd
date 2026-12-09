@@ -20,6 +20,9 @@ var upgrade_option_1: PermamentUpgrade
 var upgrade_option_2: PermamentUpgrade
 
 func _ready() -> void:
+	GameGlobal.rounds_state = [GameGlobal.RoundState.NOT_PLAYED, GameGlobal.RoundState.NOT_PLAYED, GameGlobal.RoundState.NOT_PLAYED]
+	GameGlobal.current_round_idx = 0
+
 	card_preview_control.visible = true
 	
 	var avaiable_upgrades := load_from_folder("res://assets/permament_upgrades/")
