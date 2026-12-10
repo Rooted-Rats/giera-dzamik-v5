@@ -49,17 +49,17 @@ func round_end(state: RoundState, score_from_round: float):
 		PlayerData.player_money += 3 + ceil((2 * current_score_sum) / (3 * DUEL_GOALS[current_duel_idx])) if current_round_idx == 2 else 3 + ceil(current_score_sum / (3 * DUEL_GOALS[current_duel_idx]))
 		current_duel_idx += 1
 		target = SCREENS["shop"]
-		transition = ScreenTransition.Type.FADE
+		transition = ScreenTransition.Type.CURTAIN_X
 	elif rounds_state.count(RoundState.LOST) >= 2:
 		current_duel_idx += 1 # a to jakbyśmy robili że gracz może raz przegrać na wszelki
 		target = SCREENS["loose"]
-		transition = ScreenTransition.Type.FADE
+		transition = ScreenTransition.Type.CURTAIN_X
 
 	change_screen(target, transition)
 
 func change_screen(
 	scene_path: String,
-	transition: ScreenTransition.Type = ScreenTransition.Type.FADE,
+	transition: ScreenTransition.Type = ScreenTransition.Type.CURTAIN_X,
 	duration: float = 0.35,
 	accent_color: Color = ScreenTransition.DEFAULT_COLOR
 	) -> void:

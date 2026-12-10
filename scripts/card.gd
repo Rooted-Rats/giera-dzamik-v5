@@ -73,11 +73,10 @@ static func create(card_value: float, card_suit: Suit, card_type: Type = Type.No
 func _on_gui_input(event: InputEvent):
 	if selectable and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		selected = not selected
+		_start_shake()
 		clicked.emit(self)
 
 func _on_mouse_entered() -> void:
-	if not selectable:
-		return
 	_start_shake()
 
 func _start_shake() -> void:
@@ -86,5 +85,5 @@ func _start_shake() -> void:
 	var shake_tween = create_tween()
 	shake_tween.tween_property(self, "rotation", animation_angle, animation_step)
 	shake_tween.tween_property(self, "rotation", -animation_angle, animation_step)
-	shake_tween.tween_property(self, "rotation", animation_angle * 0.5, animation_step)
+	shake_tween.tween_property(self, "rotation", -animation_angle * 0.5, animation_step)
 	shake_tween.tween_property(self, "rotation", 0.0, animation_step)
