@@ -15,3 +15,9 @@ static func create(for_item: OneTimeItem) -> ItemButton:
 	button.expand_icon = true
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return button
+
+func _enter_tree() -> void:
+	pressed.connect(_on_pressed)
+
+func _on_pressed() -> void:
+	AudioPlayer.play_card_click()

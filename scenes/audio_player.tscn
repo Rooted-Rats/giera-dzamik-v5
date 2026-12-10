@@ -1,11 +1,31 @@
 [gd_scene format=3 uid="uid://b4066bcvt8hfb"]
 
 [ext_resource type="Script" uid="uid://c8hhv7fi7gm0o" path="res://scripts/audio.gd" id="1_bwtr5"]
-[ext_resource type="AudioStream" uid="uid://cwrrr8fr2il1w" path="res://assets/sound/click.mp3" id="2_f5a2e"]
+[ext_resource type="AudioStream" uid="uid://o84l2mp100xo" path="res://assets/sound/click.mp3" id="2_f5a2e"]
+[ext_resource type="AudioStream" uid="uid://dhbrcji53rwtj" path="res://assets/sound/card_click.mp3" id="3_syohv"]
+[ext_resource type="AudioStream" uid="uid://ravxj37x61ou" path="res://assets/sound/hover.mp3" id="4_qbjj0"]
+[ext_resource type="AudioStream" uid="uid://d1p4utca4qn8c" path="res://assets/sound/hit.mp3" id="5_mfaxx"]
 
 [node name="AudioPlayer" type="Node" unique_id=884134414]
 script = ExtResource("1_bwtr5")
 
 [node name="Click" type="AudioStreamPlayer" parent="." unique_id=789893137]
 stream = ExtResource("2_f5a2e")
-volume_db = -13.0
+volume_db = -5.115
+
+[node name="CardClick" type="AudioStreamPlayer" parent="." unique_id=1155314316]
+stream = ExtResource("3_syohv")
+pitch_scale = 0.73
+max_polyphony = 99
+
+[node name="Hover" type="AudioStreamPlayer" parent="." unique_id=786746012]
+stream = ExtResource("4_qbjj0")
+volume_db = -8.0
+pitch_scale = 0.7
+max_polyphony = 99
+
+[node name="Hit" type="AudioStreamPlayer" parent="." unique_id=1564571443]
+stream = ExtResource("5_mfaxx")
+volume_db = -2.0
+pitch_scale = 1.99
+max_polyphony = 99

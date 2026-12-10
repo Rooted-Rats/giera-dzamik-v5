@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bpbjlqaecxwnb" path="res://assets/round_marker/unknown.png" id="1_mph6p"]
 [ext_resource type="Script" uid="uid://h66vrywtwccw" path="res://scripts/info_bar.gd" id="1_yb4rc"]
+[ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="2_ydu4u"]
 
 [node name="InfoBar" type="ColorRect" unique_id=212230576 node_paths=PackedStringArray("round_score_markers", "money_display_label")]
 anchors_preset = 5
@@ -22,6 +23,7 @@ offset_top = 20.0
 offset_right = 130.0
 offset_bottom = 51.0
 text = "View all cards"
+script = ExtResource("2_ydu4u")
 
 [node name="RoundScoreMarkers" type="HBoxContainer" parent="." unique_id=1930488945]
 layout_mode = 0
@@ -63,3 +65,4 @@ theme_override_font_sizes/font_size = 24
 text = "CASH: X"
 
 [connection signal="pressed" from="ViewAllCardsBtn" to="." method="_on_view_all_cards_btn_pressed"]
+[connection signal="pressed" from="ViewAllCardsBtn" to="ViewAllCardsBtn" method="_on_pressed"]

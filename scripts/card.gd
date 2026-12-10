@@ -55,6 +55,7 @@ func get_value() -> float:
 		_: return default_value
 
 func hit(round_data: RoundScreen):
+	AudioPlayer.play_hit()
 	match special_type:
 		Type.UnoPlus2:
 			var cards: Array[Card] = round_data.player_set
@@ -78,9 +79,11 @@ func _on_gui_input(event: InputEvent):
 	if selectable and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		selected = not selected
 		_start_shake()
+		AudioPlayer.play_card_click()
 		clicked.emit(self)
 
 func _on_mouse_entered() -> void:
+	AudioPlayer.play_ui_hover()
 	_start_shake()
 
 func _update_cross_visual() -> void:
