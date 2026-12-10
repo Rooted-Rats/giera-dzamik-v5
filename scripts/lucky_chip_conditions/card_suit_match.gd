@@ -4,4 +4,4 @@ extends LuckyChipCondition
 @export var suits: Array[Card.Suit]
 
 func check(current_card: Card, _hand: Array[Card]) -> bool:
-	return current_card.special_type == Card.Type.Bird or current_card.suit in suits
+	return suits.any(func(suit: Card.Suit) -> bool: return current_card.has_suit(suit))

@@ -1,12 +1,22 @@
-extends TextureRect
+extends Control
 class_name Card
 
 enum Type {
 	Normal, Bird,
 	## When drawn, draw one card from the most common suit in SET (uno)
 	UnoPlus2,
-	## When drawn, remove 2 cards from placed, place 2 cards from set
-	Water
+	## When drawn, remove up to 2 cards from hand and draw the same amount
+	Water,
+	## When drawn, decrease the values of two chosen cards in hand by 1
+	Earth,
+	## When drawn, throw out two chosen cards from hand
+	Fire,
+	## When drawn, increase the values of two chosen cards in hand by 1
+	Air,
+	## Value is decreased by 4 for each diamond in SET
+	Moon,
+	## Value is increased by 4 for each diamond in SET
+	Devil
 }
 
 enum Suit {
@@ -22,10 +32,13 @@ const val_to_name := {-5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "neg
 
 @export var price_label: Label
 @export var cross: TextureRect
+@export var main_texture: TextureRect
 
 @export var default_value: float
 @export var special_type: Type
 @export var suit: Suit
+## Round-local value modifier used by cards such as Air and Earth.
+var temporary_round_bonus := 0.0
 @export var selectable := false
 @export var selected := false:
 	set(val):
@@ -34,43 +47,80 @@ const val_to_name := {-5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "neg
 
 func _ready():
 	cross.hide()
-	texture = _get_texture()
+	main_texture.texture = _get_texture()
 	price_label.text = "BUY FOR €" + str(get_price())
 
 func _enter_tree() -> void:
 	if get_parent().get_parent() is CardsPreview:
 		connect("clicked", get_parent().get_parent().on_card_in_preview_selected)
 
-func _get_texture():
+func _get_texture() -> Texture2D:
 	match special_type:
 		Type.UnoPlus2: return preload("res://assets/card/unoplus2.png")
+		Type.Bird: return preload("res://assets/card/birb.png")
 		Type.Water: return preload("res://assets/card/water.png")
+		Type.Earth: return preload("res://assets/card/earth.png")
+		Type.Fire: return preload("res://assets/card/fire.png")
+		Type.Air: return preload("res://assets/card/air.png")
+		Type.Moon: return preload("res://assets/card/moon.png")
+		Type.Devil: return preload("res://assets/card/devil.png")
 		Type.Normal:
 			if default_value >= -5 and default_value <= 5:
 				return load("res://assets/card/normal/" + val_to_name[default_value] + Suit.find_key(suit).to_lower() + ".png")
 	return preload("res://assets/godot.svg")
 
 func get_value() -> float:
+	var value := default_value
 	match special_type:
-		_: return default_value
+		Type.Moon: value -= 4.0 * _suit_cnt_in_deck(Suit.Heart)
+		Type.Devil: value += 4.0 * _suit_cnt_in_deck(Suit.Diamond)
+	return value + temporary_round_bonus
+
+func _suit_cnt_in_deck(card_suit: Suit) -> int:
+	return PlayerData.player_deck.reduce(
+		func(total: int, card: Card) -> int: return total + 1 if card.has_suit(card_suit) else 0,
+		0
+	)
+
+func has_suit(card_suit: Suit) -> bool:
+	if special_type == Type.Bird:
+		return true
+	return suit == card_suit
 
 func get_price() -> int:
 	match special_type:
 		Type.Normal: return 5 if default_value > 0 and default_value <= 5 else 7
 		_: return 10
 
-func hit(round_data: RoundScreen):
+func hit(round_data: RoundScreen) -> void:
 	AudioPlayer.play_hit()
 	match special_type:
-		Type.UnoPlus2:
-			var cards: Array[Card] = round_data.player_set
-			if cards.is_empty():
-				return
-			var counts := {}
-			for card in cards:
-				counts[card.suit] = counts.get(card.suit, 0) + 1
-			round_data.hit(func(c1, c2): return counts[c1.suit] < counts[c2.suit])
-		Type.Water: pass # todo impl
+		Type.UnoPlus2: _hit_most_common_suit(round_data)
+		Type.Water:
+			var removed := await _throw_out_hand_cards(round_data)
+			for i in removed:
+				await round_data.hit()
+		Type.Earth: await _change_hand_card_values(round_data, -1)
+		Type.Fire: await _throw_out_hand_cards(round_data)
+		Type.Air: await _change_hand_card_values(round_data, 1)
+
+func _hit_most_common_suit(round_data: RoundScreen) -> void:
+	var counts := {}
+	for card: Card in round_data.player_set:
+		counts[card.suit] = counts.get(card.suit, 0) + 1
+	round_data.hit(func(c1: Card, c2: Card) -> bool: return counts[c1.suit] < counts[c2.suit])
+
+func _change_hand_card_values(round_data: RoundScreen, delta: float) -> void:
+	var action := "INCREASE" if delta > 0 else "DECREASE"
+	var cards: Array[Card] = await round_data.choose_cards_from_hand("to %s by %d" % [action, abs(delta)])
+	for view: Card in cards:
+		round_data.change_hand_card_value(view, delta)
+
+func _throw_out_hand_cards(round_data: RoundScreen) -> int:
+	var cards: Array[Card] = await round_data.choose_cards_from_hand("to throw out")
+	for view: Card in cards:
+		round_data.throw_out(view)
+	return cards.size()
 
 static func create(card_value: float, card_suit: Suit, card_type: Type = Type.Normal) -> Card:
 	var card: Card = load("res://scenes/component/card.tscn").instantiate()
