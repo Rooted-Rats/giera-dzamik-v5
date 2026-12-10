@@ -114,11 +114,11 @@ func _update_cross_visual() -> void:
 				cross.modulate.a = 1.0
 		)
 
-func _start_shake() -> void:
+func _start_shake(amp: float = 1.0) -> void:
 	self.pivot_offset = self.size * 0.5
 
 	var shake_tween = create_tween()
-	shake_tween.tween_property(self, "rotation", animation_angle, animation_step)
-	shake_tween.tween_property(self, "rotation", -animation_angle, animation_step)
-	shake_tween.tween_property(self, "rotation", -animation_angle * 0.5, animation_step)
+	shake_tween.tween_property(self, "rotation", animation_angle * amp, animation_step)
+	shake_tween.tween_property(self, "rotation", -animation_angle * amp, animation_step)
+	shake_tween.tween_property(self, "rotation", -animation_angle * 0.5 * amp, animation_step)
 	shake_tween.tween_property(self, "rotation", 0.0, animation_step)
