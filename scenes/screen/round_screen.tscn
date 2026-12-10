@@ -170,6 +170,33 @@ offset_bottom = -39.0
 grow_horizontal = 0
 grow_vertical = 0
 
+[node name="HitButton" type="Button" parent="." unique_id=53505636]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 154.0
+offset_top = -100.0
+offset_right = 301.0
+offset_bottom = -29.0
+grow_vertical = 0
+text = "HIT"
+
+[node name="StandBtn" type="Button" parent="." unique_id=1087515086]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -318.0
+offset_top = -108.0
+offset_right = -171.0
+offset_bottom = -37.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "STAND"
+
 [node name="DarkenOverlay" type="ColorRect" parent="." unique_id=1483355938]
 visible = false
 layout_mode = 0
@@ -198,33 +225,6 @@ offset_right = 134.0
 offset_bottom = -11.0
 grow_vertical = 0
 text = "preview cards"
-
-[node name="HitButton" type="Button" parent="." unique_id=53505636]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 154.0
-offset_top = -100.0
-offset_right = 301.0
-offset_bottom = -29.0
-grow_vertical = 0
-text = "HIT"
-
-[node name="StandBtn" type="Button" parent="." unique_id=1087515086]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -318.0
-offset_top = -108.0
-offset_right = -171.0
-offset_bottom = -37.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "STAND"
 
 [node name="EarlyRerollView" type="Control" parent="." unique_id=1745617384]
 anchors_preset = 0
@@ -263,10 +263,10 @@ layout_mode = 1
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HandChoicePrompt/CancelBtn" to="." method="_cancel_hand_choice"]
+[connection signal="pressed" from="HitButton" to="." method="hit"]
+[connection signal="pressed" from="StandBtn" to="." method="stand"]
 [connection signal="gui_input" from="DarkenOverlay" to="." method="_darken_overlay_click"]
 [connection signal="pressed" from="DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="ViewCardsBtn" to="." method="_view_cards_pressed"]
-[connection signal="pressed" from="HitButton" to="." method="hit"]
-[connection signal="pressed" from="StandBtn" to="." method="stand"]
 [connection signal="pressed" from="EarlyRerollView/ContinueToGameBtn" to="." method="_reroll_cards_pressed"]
 [connection signal="visibility_changed" from="CardsPreview" to="." method="_on_cards_preview_visibility_changed"]
