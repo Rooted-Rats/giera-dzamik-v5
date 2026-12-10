@@ -53,7 +53,7 @@ func _reroll_cards_pressed():
 		var to_add_overflow = PlayerData.player_deck.filter(func(c: Card): return c not in player_set).duplicate()
 		to_add_overflow.shuffle()
 		player_set.append_array(to_add_overflow.slice(0, PlayerData.player_set_size - player_set.size()))
-	hit()
+	await hit()
 	info_bar.update()
 	_set_actions_enabled(true)
 
@@ -73,6 +73,7 @@ func hit(card_comparator: Callable = func(_c1, _c2): return false):
 	var drawn_card: Card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE)
 	_hand_views[drawn_card] = card
 	drawn_card.clicked.connect(_on_hand_card_clicked)
+	drawn_card.modulate.a = 0.0
 	cards_display.add_child(drawn_card)
 
 	if player_set.is_empty():
@@ -81,6 +82,7 @@ func hit(card_comparator: Callable = func(_c1, _c2): return false):
 	await get_tree().process_frame
 	if not is_instance_valid(drawn_card):
 		_update_score()
+		card.hit(self)
 		return
 
 	var is_first_card := placed_cards.size() == 1
@@ -90,7 +92,6 @@ func hit(card_comparator: Callable = func(_c1, _c2): return false):
 	drawn_card.pivot_offset = drawn_card.size * 0.5
 	drawn_card.scale = start_scale
 	drawn_card.rotation = 0.0
-	drawn_card.modulate.a = 0.0
 
 	var toss := create_tween().set_parallel(true)
 	toss.tween_property(drawn_card, "scale", Vector2.ONE, anim_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -100,6 +101,7 @@ func hit(card_comparator: Callable = func(_c1, _c2): return false):
 		await _shake_table(0.18, 7.0)
 
 	_update_score()
+	card.hit(self)
 
 func _shake_table(duration: float, strength: float) -> void:
 	if not is_instance_valid(cards_display):
@@ -193,7 +195,7 @@ func _use_item(button: ItemButton) -> void:
 		_update_score()
 
 func _set_actions_enabled(enabled: bool) -> void:
-	hit_button.disabled = not enabled
+	hit_button.disabled = not enabled or drawing_finished
 	stand_button.disabled = not enabled
 	for button in items_display.get_children():
 		(button as ItemButton).disabled = not enabled
