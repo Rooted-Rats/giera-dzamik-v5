@@ -28,3 +28,4 @@ max_polyphony = 99
 stream = ExtResource("5_mfaxx")
 volume_db = -2.0
 pitch_scale = 1.99
+max_polyphony = 99

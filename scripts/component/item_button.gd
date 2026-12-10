@@ -17,7 +17,7 @@ static func create(for_item: OneTimeItem) -> ItemButton:
 	return button
 
 func _enter_tree() -> void:
-	connect("pressed", _on_pressed)
+	pressed.connect(_on_pressed)
 
 func _on_pressed() -> void:
-	AudioPlayer.play_click()
+	AudioPlayer.play_card_click()

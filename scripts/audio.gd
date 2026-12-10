@@ -3,7 +3,7 @@ extends Node
 func play_ui_click():
 	$Click.play()
 
-func play_click():
+func play_card_click():
 	$CardClick.pitch_scale = randf_range(0.7, 0.85)
 	$CardClick.play()
 

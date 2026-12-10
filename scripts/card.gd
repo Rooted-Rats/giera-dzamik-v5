@@ -79,7 +79,7 @@ func _on_gui_input(event: InputEvent):
 	if selectable and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		selected = not selected
 		_start_shake()
-		AudioPlayer.play_click()
+		AudioPlayer.play_card_click()
 		clicked.emit(self)
 
 func _on_mouse_entered() -> void:
