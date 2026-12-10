@@ -52,18 +52,15 @@ func get_value() -> float:
 	match special_type:
 		_: return default_value
 
-func hit(round_data):
-	if round_data == null:
-		return
-	if "drawing_finished" in round_data and round_data.drawing_finished:
+func hit(round_data: RoundScreen):
+	if round_data.drawing_finished:
 		return
 
 	match special_type:
 		Type.UnoPlus2:
 			var cards: Array[Card] = round_data.player_set
 			if cards.is_empty():
-				if round_data.has_method("finish_drawing"):
-					round_data.finish_drawing()
+				round_data.finish_drawing()
 				return
 			var counts := {}
 			for card in cards:
