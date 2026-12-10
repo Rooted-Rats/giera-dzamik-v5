@@ -186,6 +186,7 @@ grow_vertical = 0
 text = "HIT"
 script = ExtResource("5_anx5q")
 transition_type = 0
+click_sound = 1
 
 [node name="StandBtn" type="Button" parent="." unique_id=1087515086]
 layout_mode = 1

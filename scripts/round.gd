@@ -57,6 +57,7 @@ func _reroll_cards_pressed():
 	_set_actions_enabled(true)
 
 func hit(card_comparator: Callable = func(_c1, _c2): return true):
+	AudioPlayer.play_hit()
 	var cards = player_set.duplicate()
 	cards.shuffle()
 	cards.sort_custom(card_comparator)

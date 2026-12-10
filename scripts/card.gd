@@ -55,6 +55,7 @@ func get_value() -> float:
 		_: return default_value
 
 func hit(round_data: RoundScreen):
+	AudioPlayer.play_hit()
 	match special_type:
 		Type.UnoPlus2:
 			var cards: Array[Card] = round_data.player_set

@@ -8,5 +8,9 @@ func play_click():
 	$CardClick.play()
 
 func play_ui_hover():
-	$CardClick.pitch_scale = randf_range(0.6, 0.8)
+	$Hover.pitch_scale = randf_range(0.65, 0.75)
 	$Hover.play()
+
+func play_hit():
+	$Hit.pitch_scale = randf_range(1.9, 2.1)
+	$Hit.play()
