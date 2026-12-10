@@ -53,14 +53,24 @@ func get_value() -> float:
 		_: return default_value
 
 func hit(round_data):
+	if round_data == null:
+		return
+	if "drawing_finished" in round_data and round_data.drawing_finished:
+		return
+
 	match special_type:
 		Type.UnoPlus2:
 			var cards: Array[Card] = round_data.player_set
+			if cards.is_empty():
+				if round_data.has_method("finish_drawing"):
+					round_data.finish_drawing()
+				return
 			var counts := {}
 			for card in cards:
 				counts[card.suit] = counts.get(card.suit, 0) + 1
 			round_data.hit(func(c1, c2): return counts[c1.suit] < counts[c2.suit])
-		Type.Water: pass # todo impl
+		Type.Water:
+			pass # todo impl
 
 static func create(card_value: float, card_suit: Suit, card_type: Type = Type.Normal) -> Card:
 	var card: Card = load("res://scenes/component/card.tscn").instantiate()
