@@ -65,16 +65,18 @@ func hit(card_comparator: Callable = func(_c1, _c2): return false):
 	var cards = player_set.duplicate()
 	cards.shuffle()
 	cards.sort_custom(card_comparator)
-	var card = cards[0]
+	var card: Card = cards[0]
 
 	player_set.erase(card)
 	placed_cards.append(card)
 
+	var drawn_card: Card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE)
+	_hand_views[drawn_card] = card
+	drawn_card.clicked.connect(_on_hand_card_clicked)
+	cards_display.add_child(drawn_card)
+
 	if player_set.is_empty():
 		finish_drawing()
-
-	var drawn_card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE)
-	cards_display.add_child(drawn_card)
 
 	await get_tree().process_frame
 	if not is_instance_valid(drawn_card):
