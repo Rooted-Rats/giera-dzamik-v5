@@ -11,7 +11,6 @@ var hand_value_bonus := 0
 var _hand_views: Dictionary[Card, Card] = {}
 var _choosing_hand_card := false
 var min_score: int
-var drawing_finished := false
 
 @export var info_bar: InfoBar
 @export var cards_display: Control
@@ -58,10 +57,6 @@ func _reroll_cards_pressed():
 	_set_actions_enabled(true)
 
 func hit(card_comparator: Callable = func(_c1, _c2): return false):
-	if not can_draw():
-		finish_drawing()
-		return
-
 	var cards = player_set.duplicate()
 	cards.shuffle()
 	cards.sort_custom(card_comparator)
@@ -75,9 +70,6 @@ func hit(card_comparator: Callable = func(_c1, _c2): return false):
 	drawn_card.clicked.connect(_on_hand_card_clicked)
 	drawn_card.modulate.a = 0.0
 	cards_display.add_child(drawn_card)
-
-	if player_set.is_empty():
-		finish_drawing()
 
 	await get_tree().process_frame
 	if not is_instance_valid(drawn_card):
@@ -115,16 +107,6 @@ func _shake_table(duration: float, strength: float) -> void:
 		shake.tween_property(cards_display, "position", base_pos + offset, step_time)
 	shake.tween_property(cards_display, "position", base_pos, step_time)
 	await shake.finished
-
-func finish_drawing() -> void:
-	if drawing_finished:
-		return
-	drawing_finished = true
-	if is_instance_valid(hit_button):
-		hit_button.disabled = true
-
-func can_draw() -> bool:
-	return not drawing_finished and not player_set.is_empty()
 
 func stand():
 	if score > max_cap():
