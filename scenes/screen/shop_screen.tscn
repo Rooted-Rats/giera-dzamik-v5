@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="3_3j83b"]
 [ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="4_ui8q5"]
 [ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="5_ui8q5"]
+[ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="6_1g4db"]
 [ext_resource type="PackedScene" uid="uid://dvlkcj8figec4" path="res://scenes/screen/round_screen.tscn" id="6_76ndf"]
 
 [sub_resource type="Gradient" id="Gradient_ueblv"]
@@ -137,6 +138,7 @@ alignment = 1
 [node name="OptionButton1" type="Button" parent="HBoxContainer/UpgradesContainer" unique_id=118621303]
 layout_mode = 2
 text = "OPTION 1"
+script = ExtResource("6_1g4db")
 
 [node name="ChoiceText" type="Label" parent="HBoxContainer/UpgradesContainer" unique_id=1487416122]
 layout_mode = 2
@@ -146,6 +148,7 @@ horizontal_alignment = 1
 [node name="OptionButton2" type="Button" parent="HBoxContainer/UpgradesContainer" unique_id=2021283156]
 layout_mode = 2
 text = "OPTION 2"
+script = ExtResource("6_1g4db")
 
 [node name="CardPreviewControl" type="Control" parent="." unique_id=704668549]
 anchors_preset = 0
@@ -166,6 +169,7 @@ offset_top = 20.0
 offset_right = 130.0
 offset_bottom = 51.0
 text = "View all cards"
+script = ExtResource("6_1g4db")
 
 [node name="CardSelectControl" type="Control" parent="CardPreviewControl" unique_id=1061532223]
 visible = false
@@ -200,6 +204,7 @@ offset_right = 60.0
 offset_bottom = 287.0
 grow_horizontal = 2
 text = "Continue"
+script = ExtResource("6_1g4db")
 
 [node name="CardsPreview" parent="CardPreviewControl" unique_id=298369957 instance=ExtResource("4_ui8q5")]
 visible = false
@@ -210,11 +215,15 @@ offset_right = 982.0
 offset_bottom = 466.0
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="HBoxContainer/UpgradesContainer/OptionButton1" method="_on_pressed"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="." method="_buy_upgrade" binds= [true]]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton2" to="HBoxContainer/UpgradesContainer/OptionButton2" method="_on_pressed"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton2" to="." method="_buy_upgrade" binds= [false]]
 [connection signal="gui_input" from="CardPreviewControl/DarkenOverlay" to="." method="_darken_overlay_click"]
 [connection signal="pressed" from="CardPreviewControl/DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
+[connection signal="pressed" from="CardPreviewControl/DarkenOverlay/ViewAllCardsBtn" to="CardPreviewControl/DarkenOverlay/ViewAllCardsBtn" method="_on_pressed"]
 [connection signal="pressed" from="CardPreviewControl/CardSelectControl/ContinueBtn" to="." method="_on_continue_btn_pressed"]
+[connection signal="pressed" from="CardPreviewControl/CardSelectControl/ContinueBtn" to="CardPreviewControl/CardSelectControl/ContinueBtn" method="_on_pressed"]
 [connection signal="card_select_limit_loosened" from="CardPreviewControl/CardsPreview" to="." method="_on_card_select_limit_loosened"]
 [connection signal="card_select_limit_reached" from="CardPreviewControl/CardsPreview" to="." method="_on_card_select_limit_reached"]
 [connection signal="visibility_changed" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_visibility_changed"]

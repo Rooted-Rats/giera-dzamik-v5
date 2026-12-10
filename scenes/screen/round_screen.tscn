@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="2_ps72f"]
 [ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="3_34yy6"]
 [ext_resource type="Theme" uid="uid://djqcintoumwyg" path="res://assets/main_theme.tres" id="4_m83j4"]
+[ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="5_anx5q"]
 
 [sub_resource type="Gradient" id="Gradient_34yy6"]
 offsets = PackedFloat32Array(0, 0.0882353, 0.34162897, 0.45022625, 0.61312217, 0.7760181, 0.84841627)
@@ -116,6 +117,8 @@ custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Cancel"
+script = ExtResource("5_anx5q")
+transition_type = 0
 
 [node name="ItemsDisp" type="VBoxContainer" parent="." unique_id=306719738]
 layout_mode = 1
@@ -181,6 +184,8 @@ offset_right = 301.0
 offset_bottom = -29.0
 grow_vertical = 0
 text = "HIT"
+script = ExtResource("5_anx5q")
+transition_type = 0
 
 [node name="StandBtn" type="Button" parent="." unique_id=1087515086]
 layout_mode = 1
@@ -196,6 +201,8 @@ offset_bottom = -37.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "STAND"
+script = ExtResource("5_anx5q")
+transition_type = 0
 
 [node name="DarkenOverlay" type="ColorRect" parent="." unique_id=1483355938]
 visible = false
@@ -212,6 +219,8 @@ offset_top = 20.0
 offset_right = 130.0
 offset_bottom = 51.0
 text = "View all cards"
+script = ExtResource("5_anx5q")
+transition_type = 0
 
 [node name="ViewCardsBtn" type="Button" parent="." unique_id=1398361981]
 visible = false
@@ -225,6 +234,8 @@ offset_right = 134.0
 offset_bottom = -11.0
 grow_vertical = 0
 text = "preview cards"
+script = ExtResource("5_anx5q")
+transition_type = 0
 
 [node name="EarlyRerollView" type="Control" parent="." unique_id=1745617384]
 anchors_preset = 0
@@ -257,16 +268,24 @@ offset_top = 200.0
 offset_right = 60.0
 grow_horizontal = 2
 text = "Continue"
+script = ExtResource("5_anx5q")
+transition_type = 0
 
 [node name="CardsPreview" parent="." unique_id=1504670242 instance=ExtResource("3_34yy6")]
 layout_mode = 1
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HandChoicePrompt/CancelBtn" to="." method="_cancel_hand_choice"]
+[connection signal="pressed" from="HandChoicePrompt/CancelBtn" to="HandChoicePrompt/CancelBtn" method="_on_pressed"]
 [connection signal="pressed" from="HitButton" to="." method="hit"]
 [connection signal="pressed" from="StandBtn" to="." method="stand"]
 [connection signal="gui_input" from="DarkenOverlay" to="." method="_darken_overlay_click"]
 [connection signal="pressed" from="DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
+[connection signal="pressed" from="DarkenOverlay/ViewAllCardsBtn" to="DarkenOverlay/ViewAllCardsBtn" method="_on_pressed"]
 [connection signal="pressed" from="ViewCardsBtn" to="." method="_view_cards_pressed"]
+[connection signal="pressed" from="ViewCardsBtn" to="ViewCardsBtn" method="_on_pressed"]
+[connection signal="pressed" from="HitButton" to="HitButton" method="_on_pressed"]
+[connection signal="pressed" from="StandBtn" to="StandBtn" method="_on_pressed"]
 [connection signal="pressed" from="EarlyRerollView/ContinueToGameBtn" to="." method="_reroll_cards_pressed"]
+[connection signal="pressed" from="EarlyRerollView/ContinueToGameBtn" to="EarlyRerollView/ContinueToGameBtn" method="_on_pressed"]
 [connection signal="visibility_changed" from="CardsPreview" to="." method="_on_cards_preview_visibility_changed"]

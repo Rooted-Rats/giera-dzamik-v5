@@ -11,7 +11,7 @@ enum SpecialButtonAction { NONE, EXIT, INIT_GAME, NEXT_DUEL }
 @export var special_action: SpecialButtonAction
 
 func _on_pressed():
-	AudioPlayer.play_ui_click()
+	AudioPlayer.play_click()
 
 	match special_action:
 		SpecialButtonAction.EXIT:
