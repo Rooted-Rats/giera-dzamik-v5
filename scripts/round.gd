@@ -52,7 +52,7 @@ func _reroll_cards_pressed():
 		var to_add_overflow = PlayerData.player_deck.filter(func(c: Card): return c not in player_set).duplicate()
 		to_add_overflow.shuffle()
 		player_set.append_array(to_add_overflow.slice(0, PlayerData.player_set_size - player_set.size()))
-	hit()
+	await hit()
 	info_bar.update()
 	_set_actions_enabled(true)
 
@@ -60,15 +60,53 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	var cards = player_set.duplicate()
 	cards.shuffle()
 	cards.sort_custom(card_comparator)
-	var card = cards[0]
+	var card: Card = cards[0]
+
 	player_set.erase(card)
 	placed_cards.append(card)
+
 	var drawn_card: Card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE)
 	_hand_views[drawn_card] = card
 	drawn_card.clicked.connect(_on_hand_card_clicked)
+	drawn_card.modulate.a = 0.0
 	cards_display.add_child(drawn_card)
+
+	await get_tree().process_frame
+	if not is_instance_valid(drawn_card):
+		_update_score()
+		card.hit(self)
+		return
+
+	var is_first_card := placed_cards.size() == 1
+	var start_scale := Vector2(2.1, 2.1) if is_first_card else Vector2(1.75, 1.75)
+	var anim_time := 0.34 if is_first_card else 0.24
+
+	drawn_card.pivot_offset = drawn_card.size * 0.5
+	drawn_card.scale = start_scale
+	drawn_card.rotation = 0.0
+
+	var toss := create_tween().set_parallel(true)
+	toss.tween_property(drawn_card, "scale", Vector2.ONE, anim_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	toss.tween_property(drawn_card, "modulate:a", 1.0, 0.1)
+
+	if is_first_card:
+		await _shake_table(0.18, 7.0)
+
 	_update_score()
 	card.hit(self)
+
+func _shake_table(duration: float, strength: float) -> void:
+	if not is_instance_valid(cards_display):
+		return
+	var base_pos := cards_display.position
+	var shake := create_tween()
+	var steps := 5
+	var step_time := duration / float(steps)
+	for i in range(steps):
+		var offset := Vector2(randf_range(-strength, strength), randf_range(-strength, strength))
+		shake.tween_property(cards_display, "position", base_pos + offset, step_time)
+	shake.tween_property(cards_display, "position", base_pos, step_time)
+	await shake.finished
 
 func stand():
 	if score > max_cap():
@@ -77,7 +115,6 @@ func stand():
 	_update_score()
 	score_display.text = "SCORE: " + str(score)
 	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score)
-
 
 func max_cap() -> int:
 	return PlayerData.max_cap + max_cap_bonus
