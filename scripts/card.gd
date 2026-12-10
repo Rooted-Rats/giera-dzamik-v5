@@ -55,9 +55,6 @@ func get_value() -> float:
 		_: return default_value
 
 func hit(round_data: RoundScreen):
-	if round_data.drawing_finished:
-		return
-
 	match special_type:
 		Type.UnoPlus2:
 			var cards: Array[Card] = round_data.player_set

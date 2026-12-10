@@ -177,7 +177,7 @@ func _use_item(button: ItemButton) -> void:
 		_update_score()
 
 func _set_actions_enabled(enabled: bool) -> void:
-	hit_button.disabled = not enabled or drawing_finished
+	hit_button.disabled = not enabled
 	stand_button.disabled = not enabled
 	for button in items_display.get_children():
 		(button as ItemButton).disabled = not enabled
