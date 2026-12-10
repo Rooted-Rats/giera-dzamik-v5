@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://c2dvcaksb5idl"]
+
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip_condition.gd" id="1_ptyhj"]
+[ext_resource type="Script" uid="uid://df05tkgccuwcl" path="res://scripts/lucky_chip_conditions/card_suit_match.gd" id="2_2ials"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip_modifier.gd" id="3_7eugy"]
+[ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip_modifiers/math_operation.gd" id="4_8sn2h"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="5_kg8q1"]
+[ext_resource type="Texture2D" uid="uid://c1uihjmu0qyjb" path="res://assets/chip/red.png" id="6_ewmxd"]
+
+[sub_resource type="Resource" id="Resource_u7p3f"]
+script = ExtResource("2_2ials")
+suits = Array[int]([0, 1])
+metadata/_custom_type_script = "uid://df05tkgccuwcl"
+
+[sub_resource type="Resource" id="Resource_qg71y"]
+script = ExtResource("4_8sn2h")
+value = 3.0
+metadata/_custom_type_script = "uid://b0yk1is1arxbh"
+
+[resource]
+script = ExtResource("5_kg8q1")
+title = "Red Lucky Chip"
+texture = ExtResource("6_ewmxd")
+conditions = Array[ExtResource("1_ptyhj")]([SubResource("Resource_u7p3f")])
+modifiers = Array[ExtResource("3_7eugy")]([SubResource("Resource_qg71y")])
+price = 2
+metadata/_custom_type_script = "uid://c41s8aaitchoa"

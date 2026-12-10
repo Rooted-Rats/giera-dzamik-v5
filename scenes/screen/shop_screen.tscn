@@ -34,7 +34,7 @@ shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
 shader_parameter/noise_magnitude = 0.106000005035
 shader_parameter/rotation_speed = 0.0050000002375
 
-[node name="ShopScreen" type="Control" unique_id=1014134351 node_paths=PackedStringArray("cards_container", "cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control", "upgrade_option_button_1", "upgrade_option_button_2", "continue_button", "info_bar")]
+[node name="ShopScreen" type="Control" unique_id=1014134351 node_paths=PackedStringArray("cards_container", "chips_container", "cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control", "upgrade_option_button_1", "upgrade_option_button_2", "continue_button", "info_bar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,6 +43,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_g34ai")
 cards_container = NodePath("HBoxContainer/CardsContainer")
+chips_container = NodePath("HBoxContainer/ChipsContainer")
 cards_preview = NodePath("CardPreviewControl/CardsPreview")
 darken_overlay = NodePath("CardPreviewControl/DarkenOverlay")
 view_cards_button = NodePath("CardPreviewControl/DarkenOverlay/ViewAllCardsBtn")

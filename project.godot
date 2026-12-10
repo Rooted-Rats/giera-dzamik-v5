@@ -23,6 +23,7 @@ AudioPlayer="*uid://b4066bcvt8hfb"
 PlayerData="*uid://d3wjcbgi33w0x"
 SettingsManager="*uid://h5c0kpdjbs2s"
 CardsRegistry="*uid://k5wobodm4v80"
+ChipsRegistry="*uid://b43slrjodrgpo"
 
 [display]
 

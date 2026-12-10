@@ -15,6 +15,7 @@ var min_score: int
 
 @export var info_bar: InfoBar
 @export var cards_display: Control
+@export var chips_display: Container
 @export var score_display: Label
 @export var cards_preview: CardsPreview
 @export var darken_overlay: Control
@@ -56,6 +57,10 @@ func _reroll_cards_pressed():
 		var to_add_overflow = PlayerData.player_deck.filter(func(c: Card): return c not in player_set).duplicate()
 		to_add_overflow.shuffle()
 		player_set.append_array(to_add_overflow.slice(0, PlayerData.player_set_size - player_set.size()))
+	for chip in PlayerData.player_chips:
+		chips_display.add_child(ChipsRegistry.create_node(chip))
+	var chip_cnt = PlayerData.player_chips.size()
+	chips_display.add_theme_constant_override("separation", (500.-100. * chip_cnt)/chip_cnt)
 	info_bar.update()
 	_update_score()
 	_set_actions_enabled(true)
@@ -210,6 +215,8 @@ func _input(event):
 		else:
 			cards_preview.hide_cards()
 	if event.is_action_pressed("cheat_win_round"):
+		if early_reroll_view.visible:
+			_reroll_cards_pressed()
 		GameGlobal.round_end(GameGlobal.RoundState.WON, 67)
 
 func _view_cards_pressed():
