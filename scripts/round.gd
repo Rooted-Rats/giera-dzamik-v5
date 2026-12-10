@@ -57,13 +57,21 @@ func _reroll_cards_pressed():
 	info_bar.update()
 	_set_actions_enabled(true)
 
-func hit():
-	if player_set.is_empty():
+func hit(card_comparator: Callable = func(_c1, _c2): return false):
+	if not can_draw():
+		finish_drawing()
 		return
-	
-	var card = player_set.pick_random()
+
+	var cards = player_set.duplicate()
+	cards.shuffle()
+	cards.sort_custom(card_comparator)
+	var card = cards[0]
+
 	player_set.erase(card)
 	placed_cards.append(card)
+
+	if player_set.is_empty():
+		finish_drawing()
 
 	var drawn_card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE)
 	cards_display.add_child(drawn_card)

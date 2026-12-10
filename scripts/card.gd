@@ -69,8 +69,7 @@ func hit(round_data):
 			for card in cards:
 				counts[card.suit] = counts.get(card.suit, 0) + 1
 			round_data.hit(func(c1, c2): return counts[c1.suit] < counts[c2.suit])
-		Type.Water:
-			pass # todo impl
+		Type.Water: pass # todo impl
 
 static func create(card_value: float, card_suit: Suit, card_type: Type = Type.Normal) -> Card:
 	var card: Card = load("res://scenes/component/card.tscn").instantiate()
