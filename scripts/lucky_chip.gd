@@ -6,6 +6,7 @@ extends Resource
 @export var texture: Texture2D = preload("res://assets/chip/chip_placeholder.png")
 @export var conditions: Array[LuckyChipCondition]
 @export var modifiers: Array[LuckyChipModifier]
+@export var price: int
 
 func modified_score(score: float, card: Card, hand: Array[Card]) -> float:
 	if conditions.any(func(condition): return not condition.check(card, hand)):

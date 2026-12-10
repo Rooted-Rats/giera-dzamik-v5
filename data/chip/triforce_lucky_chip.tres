@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bxt4f6sah1rfc" path="res://scripts/lucky_chip_conditions/triforce_condition.gd" id="2_yy8ew"]
 [ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip_modifiers/math_operation.gd" id="3_yy8ew"]
 [ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_uf056"]
-[ext_resource type="Texture2D" uid="uid://dyp2mm3dog8yp" path="res://assets/chip/chip_placeholder.png" id="6_yy8ew"]
+[ext_resource type="Texture2D" uid="uid://iqbo761p3c1m" path="res://assets/chip/triforce.png" id="6_vj6b0"]
 
 [sub_resource type="Resource" id="Resource_mvnpn"]
 script = ExtResource("2_yy8ew")
@@ -20,6 +20,8 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 [resource]
 script = ExtResource("4_uf056")
 title = "Triforce Lucky Chip"
+texture = ExtResource("6_vj6b0")
 conditions = Array[ExtResource("1_xyod6")]([SubResource("Resource_mvnpn")])
 modifiers = Array[ExtResource("2_6mjoe")]([SubResource("Resource_uf056")])
+price = 2
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

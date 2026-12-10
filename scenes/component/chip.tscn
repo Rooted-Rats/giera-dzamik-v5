@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dndvn5xjfntqt"]
+
+[ext_resource type="Script" uid="uid://jn3xjtmgvd1g" path="res://scripts/component/chip.gd" id="1_03367"]
+[ext_resource type="Texture2D" uid="uid://dyp2mm3dog8yp" path="res://assets/chip/chip_placeholder.png" id="2_nxbl5"]
+
+[node name="Chip" type="BoxContainer" unique_id=979773847 node_paths=PackedStringArray("texture_button", "price_label")]
+vertical = true
+script = ExtResource("1_03367")
+texture_button = NodePath("Texture")
+price_label = NodePath("Price")
+
+[node name="Texture" type="TextureButton" parent="." unique_id=1243200215]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture_normal = ExtResource("2_nxbl5")
+
+[node name="Price" type="Label" parent="." unique_id=969995579]
+layout_mode = 2
+text = "BUY FOR €0"
+
+[connection signal="pressed" from="Texture" to="." method="_on_pressed"]
