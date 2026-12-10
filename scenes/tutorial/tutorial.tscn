@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://cr46b4v7el6cb"]
+
+[ext_resource type="Script" uid="uid://bigvxd0eeo6gk" path="res://scripts/tutorial/tutorial_runner.gd" id="1_runr8"]
+[ext_resource type="Resource" uid="uid://ddf1cm2a4lov7" path="res://assets/tutorial/tutorial_config.tres" id="2_cfg4t"]
+[ext_resource type="Script" uid="uid://4gb7e1xjo2mk" path="res://scripts/tutorial/ui/tutorial_overlay.gd" id="3_ovl2k"]
+[ext_resource type="Shader" uid="uid://o50m13rc7n3l" path="res://assets/shader/tutorial_spotlight.gdshader" id="4_shd7q"]
+[ext_resource type="Script" uid="uid://dkd0h8w3fds6t" path="res://scripts/tutorial/ui/tutorial_spotlight.gd" id="5_spt3m"]
+[ext_resource type="Script" uid="uid://bt3fx8d7nne28" path="res://scripts/tutorial/ui/tutorial_dialogue_box.gd" id="6_dlg9x"]
+[ext_resource type="Script" uid="uid://bxxn3x1hsd6gx" path="res://scripts/tutorial/ui/tutorial_continue_indicator.gd" id="7_ind5c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spt3m"]
+shader = ExtResource("4_shd7q")
+
+[node name="Tutorial" type="Node" unique_id=1846203917 node_paths=PackedStringArray("overlay")]
+script = ExtResource("1_runr8")
+config = ExtResource("2_cfg4t")
+overlay = NodePath("Overlay")
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=402785119 node_paths=PackedStringArray("spotlight", "dialogue_box")]
+layer = 50
+script = ExtResource("3_ovl2k")
+spotlight = NodePath("Spotlight")
+dialogue_box = NodePath("DialogueBox")
+
+[node name="Spotlight" type="ColorRect" parent="Overlay" unique_id=1559310208]
+material = SubResource("ShaderMaterial_spt3m")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_spt3m")
+
+[node name="DialogueBox" type="Control" parent="Overlay" unique_id=977315642 node_paths=PackedStringArray("panel", "text_label", "name_tag", "portrait_frame", "portrait", "portrait_initial", "continue_indicator", "skip_button", "voice")]
+offset_right = 940.0
+offset_bottom = 172.0
+script = ExtResource("6_dlg9x")
+panel = NodePath("Panel")
+text_label = NodePath("Panel/Text")
+name_tag = NodePath("NameTag")
+portrait_frame = NodePath("Portrait")
+portrait = NodePath("Portrait/Picture")
+portrait_initial = NodePath("Portrait/Initial")
+continue_indicator = NodePath("ContinueIndicator")
+skip_button = NodePath("SkipButton")
+voice = NodePath("../Voice")
+
+[node name="Panel" type="PanelContainer" parent="Overlay/DialogueBox" unique_id=1203398361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"TutorialBox"
+
+[node name="Text" type="RichTextLabel" parent="Overlay/DialogueBox/Panel" unique_id=1655187340]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/line_separation = 2
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Portrait" type="Panel" parent="Overlay/DialogueBox" unique_id=736301935]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -16.0
+offset_right = 112.0
+offset_bottom = 136.0
+rotation = -0.07
+pivot_offset = Vector2(63, 152)
+mouse_filter = 2
+theme_type_variation = &"TutorialPortrait"
+
+[node name="Picture" type="TextureRect" parent="Overlay/DialogueBox/Portrait" unique_id=1980254577]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Initial" type="Label" parent="Overlay/DialogueBox/Portrait" unique_id=289152034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TutorialInitial"
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameTag" type="Label" parent="Overlay/DialogueBox" unique_id=607392451]
+layout_mode = 0
+offset_left = 128.0
+offset_top = -24.0
+offset_right = 200.0
+offset_bottom = 14.0
+rotation = -0.035
+theme_type_variation = &"TutorialNameTag"
+text = "???"
+
+[node name="SkipButton" type="Button" parent="Overlay/DialogueBox" unique_id=1092455776]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -172.0
+offset_top = -22.0
+offset_right = -24.0
+offset_bottom = 14.0
+grow_horizontal = 0
+rotation = 0.025
+focus_mode = 0
+theme_type_variation = &"TutorialSkip"
+text = "skip tutorial"
+
+[node name="ContinueIndicator" type="Control" parent="Overlay/DialogueBox" unique_id=1330717702]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -52.0
+offset_top = -40.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("7_ind5c")
+
+[node name="Voice" type="AudioStreamPlayer" parent="Overlay" unique_id=1779461044]
+volume_db = -18.0

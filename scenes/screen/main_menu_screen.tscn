@@ -1,60 +1,291 @@
 [gd_scene format=3 uid="uid://flooiln4wb54"]
 
+[ext_resource type="Script" uid="uid://cjk2pkd83w115" path="res://scripts/main_menu.gd" id="m_menu"]
 [ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="1_0ad5b"]
 [ext_resource type="PackedScene" uid="uid://dvlkcj8figec4" path="res://scenes/screen/round_screen.tscn" id="2_mvnpn"]
+[ext_resource type="Script" uid="uid://djox47pwbaiq0" path="res://scripts/ui/crunchy_wiggle.gd" id="w_wiggle"]
+[ext_resource type="Script" uid="uid://byw6vfyx678ib" path="res://scripts/ui/crunchy_hover.gd" id="h_hover"]
+[ext_resource type="Texture2D" uid="uid://ds65imlf84lvr" path="res://assets/card/normal/acespade.png" id="t_spade"]
+[ext_resource type="Texture2D" uid="uid://dcpd15uilqcpn" path="res://assets/card/normal/aceheart.png" id="t_heart"]
+[ext_resource type="Texture2D" uid="uid://qp3bn0b0pwtb" path="res://assets/card/normal/aceclub.png" id="t_club"]
+[ext_resource type="Texture2D" uid="uid://dyp2mm3dog8yp" path="res://assets/chip/chip_placeholder.png" id="t_chip"]
 
-[node name="MainMenuScreen" type="Control" unique_id=2067947682]
+[node name="MainMenuScreen" type="Control" unique_id=2067947682 node_paths=PackedStringArray("title", "subtitle", "buttons", "cards", "chips")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("m_menu")
+title = NodePath("Title")
+subtitle = NodePath("Subtitle")
+buttons = [NodePath("Menu/PlayButton"), NodePath("Menu/SettingsButton"), NodePath("Menu/QuitButton3")]
+cards = [NodePath("CardFan/AceOfSpades"), NodePath("CardFan/AceOfHearts"), NodePath("CardFan/AceOfClubs")]
+chips = [NodePath("ChipStack/BlueChip"), NodePath("ChipStack/GreenChip"), NodePath("ChipStack/PinkChip")]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1223507396]
+[node name="TopBand" type="ColorRect" parent="." unique_id=1437671202]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.42745098, 0.16078432, 0.27450981, 1)
+
+[node name="Edge" type="ColorRect" parent="TopBand" unique_id=648563996]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+
+[node name="BottomBand" type="ColorRect" parent="." unique_id=1692975436]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.42745098, 0.16078432, 0.27450981, 1)
+
+[node name="Edge" type="ColorRect" parent="BottomBand" unique_id=869949150]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 5.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+
+[node name="CardFan" type="Control" parent="." unique_id=1807665179]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AceOfSpades" type="TextureRect" parent="CardFan" unique_id=1582723311]
+layout_mode = 0
+offset_left = 40.0
+offset_top = -40.0
+offset_right = 190.0
+offset_bottom = 185.0
+rotation = -0.32
+pivot_offset = Vector2(75, 225)
+mouse_filter = 2
+texture = ExtResource("t_spade")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CrunchyWiggle" type="Node" parent="CardFan/AceOfSpades" unique_id=2123896565]
+script = ExtResource("w_wiggle")
+max_degrees = 1.5
+autostart = false
+
+[node name="AceOfHearts" type="TextureRect" parent="CardFan" unique_id=1907131032]
+layout_mode = 0
+offset_left = 120.0
+offset_top = -80.0
+offset_right = 270.0
+offset_bottom = 145.0
+rotation = -0.06
+pivot_offset = Vector2(75, 225)
+mouse_filter = 2
+texture = ExtResource("t_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CrunchyWiggle" type="Node" parent="CardFan/AceOfHearts" unique_id=1688920084]
+script = ExtResource("w_wiggle")
+max_degrees = 1.5
+autostart = false
+
+[node name="AceOfClubs" type="TextureRect" parent="CardFan" unique_id=1500227407]
+layout_mode = 0
+offset_left = 205.0
+offset_top = -50.0
+offset_right = 355.0
+offset_bottom = 175.0
+rotation = 0.22
+pivot_offset = Vector2(75, 225)
+mouse_filter = 2
+texture = ExtResource("t_club")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CrunchyWiggle" type="Node" parent="CardFan/AceOfClubs" unique_id=2080677840]
+script = ExtResource("w_wiggle")
+max_degrees = 1.5
+autostart = false
+
+[node name="ChipStack" type="Control" parent="." unique_id=1238251922]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BlueChip" type="TextureRect" parent="ChipStack" unique_id=162288247]
+modulate = Color(0.62, 0.62, 1, 1)
+layout_mode = 0
+offset_left = -250.0
+offset_top = -70.0
+offset_right = -146.0
+offset_bottom = 34.0
+rotation = 0.3
+pivot_offset = Vector2(52, 52)
+mouse_filter = 2
+texture = ExtResource("t_chip")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CrunchyWiggle" type="Node" parent="ChipStack/BlueChip" unique_id=1904633855]
+script = ExtResource("w_wiggle")
+max_degrees = 4.0
+autostart = false
+
+[node name="GreenChip" type="TextureRect" parent="ChipStack" unique_id=1099917037]
+modulate = Color(0.55, 0.95, 0.65, 1)
+layout_mode = 0
+offset_left = -205.0
+offset_top = 30.0
+offset_right = -101.0
+offset_bottom = 134.0
+rotation = -0.5
+pivot_offset = Vector2(52, 52)
+mouse_filter = 2
+texture = ExtResource("t_chip")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CrunchyWiggle" type="Node" parent="ChipStack/GreenChip" unique_id=1766358331]
+script = ExtResource("w_wiggle")
+max_degrees = 4.0
+autostart = false
+
+[node name="PinkChip" type="TextureRect" parent="ChipStack" unique_id=2125843130]
+modulate = Color(1, 1, 1, 1)
+layout_mode = 0
+offset_left = -265.0
+offset_top = 120.0
+offset_right = -161.0
+offset_bottom = 224.0
+rotation = 1.1
+pivot_offset = Vector2(52, 52)
+mouse_filter = 2
+texture = ExtResource("t_chip")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CrunchyWiggle" type="Node" parent="ChipStack/PinkChip" unique_id=634836507]
+script = ExtResource("w_wiggle")
+max_degrees = 4.0
+autostart = false
+
+[node name="Title" type="Label" parent="." unique_id=637814389]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 62.0
+offset_right = 400.0
+offset_bottom = 172.0
+grow_horizontal = 2
+rotation = -0.035
+theme_type_variation = &"BigTitleLabel"
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 96
+text = "MEMENTO MORI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CrunchyWiggle" type="Node" parent="Title" unique_id=1493662250]
+script = ExtResource("w_wiggle")
+max_degrees = 0.8
+autostart = false
+
+[node name="Subtitle" type="Label" parent="." unique_id=211354012]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 90.0
+offset_top = 168.0
+offset_right = 330.0
+offset_bottom = 222.0
+grow_horizontal = 2
+rotation = 0.06
+theme_type_variation = &"TutorialNameTag"
+theme_override_font_sizes/font_size = 36
+text = "homo stultus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CrunchyWiggle" type="Node" parent="Subtitle" unique_id=2034669085]
+script = ExtResource("w_wiggle")
+max_degrees = 1.5
+autostart = false
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1223507396]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -117.0
-offset_top = -50.5
-offset_right = 119.0
-offset_bottom = 50.5
+offset_left = -150.0
+offset_top = -50.0
+offset_right = 150.0
+offset_bottom = 218.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 20
 
-[node name="PlayButton" parent="VBoxContainer" unique_id=236914884 instance=ExtResource("1_0ad5b")]
+[node name="PlayButton" parent="Menu" unique_id=236914884 instance=ExtResource("1_0ad5b")]
+custom_minimum_size = Vector2(300, 88)
 layout_mode = 2
-text = "Play"
+theme_type_variation = &"HitButton"
+theme_override_font_sizes/font_size = 48
+text = "PLAY"
 transfer = ExtResource("2_mvnpn")
 use_transition = true
 transition_type = 5
 special_action = 2
 
-[node name="SettingsButton" parent="VBoxContainer" unique_id=703770845 instance=ExtResource("1_0ad5b")]
-layout_mode = 2
-text = "Settings"
+[node name="CrunchyHover" type="Node" parent="Menu/PlayButton" unique_id=436835654]
+script = ExtResource("h_hover")
 
-[node name="QuitButton3" parent="VBoxContainer" unique_id=1586902624 instance=ExtResource("1_0ad5b")]
+[node name="SettingsButton" parent="Menu" unique_id=703770845 instance=ExtResource("1_0ad5b")]
+custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
-text = "Quit"
+theme_override_font_sizes/font_size = 30
+text = "SETTINGS"
+
+[node name="CrunchyHover" type="Node" parent="Menu/SettingsButton" unique_id=343107963]
+script = ExtResource("h_hover")
+
+[node name="QuitButton3" parent="Menu" unique_id=1586902624 instance=ExtResource("1_0ad5b")]
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+theme_type_variation = &"StandButton"
+theme_override_font_sizes/font_size = 30
+text = "QUIT"
 special_action = 1
 
-[node name="Label" type="Label" parent="." unique_id=637814389]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.224
-anchor_right = 0.5
-anchor_bottom = 0.224
-offset_left = -252.0
-offset_top = -24.152008
-offset_right = 253.0
-offset_bottom = 25.847992
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 36
-text = "Memento Mori Homo Stultus"
-horizontal_alignment = 1
+[node name="CrunchyHover" type="Node" parent="Menu/QuitButton3" unique_id=898420159]
+script = ExtResource("h_hover")

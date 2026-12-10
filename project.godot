@@ -21,6 +21,7 @@ config/icon="uid://dr6vtnlty0wmf"
 GameGlobal="*uid://blhs62ruawda"
 AudioPlayer="*uid://b4066bcvt8hfb"
 PlayerData="*uid://d3wjcbgi33w0x"
+Tutorial="*uid://cr46b4v7el6cb"
 
 [display]
 
@@ -28,6 +29,10 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="uid://djqcintoumwyg"
 
 [physics]
 
@@ -37,4 +42,5 @@ window/stretch/aspect="expand"
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.19215687, 0.22352941, 0.20784314, 1)
 renderer/rendering_method.mobile="gl_compatibility"

@@ -14,6 +14,8 @@ enum Type {
 	BONK_DROP
 }
 
+signal finished
+
 const DEFAULT_COLOR := Color.BLACK
 
 var _is_transitioning := false
@@ -52,6 +54,7 @@ func change_screen(
 		Type.BONK_DROP: await _play_bonk_drop(scene_path, duration, accent_color)
 
 	_is_transitioning = false
+	finished.emit()
 
 func _setup_overlay() -> void:
 	_layer = CanvasLayer.new()

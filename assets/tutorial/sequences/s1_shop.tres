@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://bn7gnn0ykj5qq"]
+
+[ext_resource type="Script" uid="uid://cwhfga8j27qn5" path="res://scripts/tutorial/tutorial_condition.gd" id="1_2wv63"]
+[ext_resource type="Script" uid="uid://dxec350aovhe8" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_bag7i"]
+[ext_resource type="Script" uid="uid://daunfmmrqh5pw" path="res://scripts/tutorial/steps/line_step.gd" id="2_ns6pu"]
+[ext_resource type="Script" uid="uid://xjxat4lwuwx7" path="res://scripts/tutorial/tutorial_step.gd" id="3_du779"]
+
+[sub_resource type="Resource" id="Resource_1mnbq"]
+script = ExtResource("2_ns6pu")
+id = &"s1t1"
+text = "So here is where the magic happens. Here you can buy all things necessary to break the score display. I'll briefly talk you through all things on sale."
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_q80id"]
+script = ExtResource("2_ns6pu")
+id = &"s1t2"
+text = "Here you have some \"playing cards\". They pretty much never sell normal cards but at least they have some cool effects."
+highlight = &"shop_cards"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_w3706"]
+script = ExtResource("2_ns6pu")
+id = &"s1t3"
+text = "Here you have lucky chips, arguably the most important piece of the puzzle. They alter your SCORE after you press STAND and aren't restricted by the CAP. I think you know what that means."
+highlight = &"shop_chips"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_i8j76"]
+script = ExtResource("2_ns6pu")
+id = &"s1t4"
+text = "Here you have one time use items. As the name would suggest you can use them once and that's it."
+highlight = &"shop_items"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_b2laj"]
+script = ExtResource("2_ns6pu")
+id = &"s1t5"
+text = "And lastly here are some standard plain upgrades. You can only choose one and they are often worth the hassle."
+highlight = &"shop_upgrades"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_lj4h9"]
+script = ExtResource("2_ns6pu")
+id = &"s1t6"
+text = "I think that's it from me. You have some cash from the previous DUEL so spend it wisely and we'll meet again at DUEL 11."
+highlight = &"money"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[resource]
+script = ExtResource("1_bag7i")
+id = &"s1_shop"
+trigger = "shop_opened"
+steps = Array[ExtResource("3_du779")]([SubResource("Resource_1mnbq"), SubResource("Resource_q80id"), SubResource("Resource_w3706"), SubResource("Resource_i8j76"), SubResource("Resource_b2laj"), SubResource("Resource_lj4h9")])
+metadata/_custom_type_script = "uid://dxec350aovhe8"

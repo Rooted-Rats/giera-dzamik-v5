@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://dva0ungmjv78o"]
+
+[ext_resource type="Script" uid="uid://dxec350aovhe8" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_ujzde"]
+[ext_resource type="Script" uid="uid://b3m6wcihckqlj" path="res://scripts/tutorial/conditions/duel_is.gd" id="2_ncf10"]
+[ext_resource type="Script" uid="uid://4v11g5wcldoo" path="res://scripts/tutorial/conditions/round_is.gd" id="3_dhodz"]
+[ext_resource type="Script" uid="uid://7adexwmrf0cl" path="res://scripts/tutorial/steps/force_draws_step.gd" id="4_s0j8h"]
+[ext_resource type="Script" uid="uid://dthrkga63ipv8" path="res://scripts/tutorial/steps/skip_reroll_step.gd" id="5_xg9ed"]
+[ext_resource type="Script" uid="uid://daunfmmrqh5pw" path="res://scripts/tutorial/steps/line_step.gd" id="6_33xtp"]
+[ext_resource type="Script" uid="uid://civg5lxgp1lg6" path="res://scripts/tutorial/conditions/score_at_least.gd" id="7_9uvw5"]
+[ext_resource type="Script" uid="uid://cwhfga8j27qn5" path="res://scripts/tutorial/tutorial_condition.gd" id="8_3efr4"]
+[ext_resource type="Script" uid="uid://dlhrav5ol1a1l" path="res://scripts/tutorial/steps/wait_step.gd" id="9_ywb3w"]
+[ext_resource type="Script" uid="uid://xjxat4lwuwx7" path="res://scripts/tutorial/tutorial_step.gd" id="10_5fk2z"]
+
+[sub_resource type="Resource" id="Resource_8gxd6"]
+script = ExtResource("2_ncf10")
+metadata/_custom_type_script = "uid://b3m6wcihckqlj"
+
+[sub_resource type="Resource" id="Resource_epf91"]
+script = ExtResource("3_dhodz")
+metadata/_custom_type_script = "uid://4v11g5wcldoo"
+
+[sub_resource type="Resource" id="Resource_doc9i"]
+script = ExtResource("4_s0j8h")
+values = Array[int]([3, 3, 4])
+metadata/_custom_type_script = "uid://7adexwmrf0cl"
+
+[sub_resource type="Resource" id="Resource_t9lgm"]
+script = ExtResource("5_xg9ed")
+metadata/_custom_type_script = "uid://dthrkga63ipv8"
+
+[sub_resource type="Resource" id="Resource_n581u"]
+script = ExtResource("6_33xtp")
+id = &"l1t1"
+text = "Welcome to the casino my friend. I'm here to teach you some basic rules. Trust me you'll need it. This place is weirder than it looks."
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_lpft7"]
+script = ExtResource("6_33xtp")
+id = &"l1t2"
+text = "You will play with the casino three times and if you win two rounds before the casino does you win!"
+highlight = &"round_markers"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_5v2se"]
+script = ExtResource("6_33xtp")
+id = &"l1t3"
+text = "To win a round your SCORE needs to be higher than this number and your SCORE is just the sum of all your cards values."
+highlight = &"casino_target"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_h60kv"]
+script = ExtResource("6_33xtp")
+id = &"l1t4"
+text = "To draw a card press HIT."
+highlight = &"hit"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_j50ce"]
+script = ExtResource("7_9uvw5")
+score = 10.0
+metadata/_custom_type_script = "uid://civg5lxgp1lg6"
+
+[sub_resource type="Resource" id="Resource_edt2s"]
+script = ExtResource("9_ywb3w")
+conditions = Array[ExtResource("8_3efr4")]([SubResource("Resource_j50ce")])
+highlight = &"hit"
+blocked_actions = 2
+metadata/_custom_type_script = "uid://dlhrav5ol1a1l"
+
+[sub_resource type="Resource" id="Resource_kh5dn"]
+script = ExtResource("6_33xtp")
+id = &"l1t5"
+text = "[shake rate=20.0 level=8]WATCH OUT![/shake] You are currently limited to a maximum of 11 SCORE which is your CAP. If you beat the CAP you will lose no matter what. Don't worry we will get over that pesky thing in no time."
+highlight = &"score"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_sipzz"]
+script = ExtResource("6_33xtp")
+id = &"l1t6"
+text = "You can press STAND to finish drawing cards and compare your score with the casino or you can gamble a little bit. Who knows maybe you'll draw a 1 and everything will be alright? The casino always handsomely rewards those who blow the score out of the park."
+highlight = &"stand"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[resource]
+script = ExtResource("1_ujzde")
+id = &"l1_intro"
+conditions = Array[ExtResource("8_3efr4")]([SubResource("Resource_8gxd6"), SubResource("Resource_epf91")])
+steps = Array[ExtResource("10_5fk2z")]([SubResource("Resource_doc9i"), SubResource("Resource_t9lgm"), SubResource("Resource_n581u"), SubResource("Resource_lpft7"), SubResource("Resource_5v2se"), SubResource("Resource_h60kv"), SubResource("Resource_edt2s"), SubResource("Resource_kh5dn"), SubResource("Resource_sipzz")])
+metadata/_custom_type_script = "uid://dxec350aovhe8"

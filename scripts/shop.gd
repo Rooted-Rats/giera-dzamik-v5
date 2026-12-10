@@ -32,6 +32,7 @@ func _ready() -> void:
 	
 	upgrade_option_button_1.text = upgrade_option_1.title
 	upgrade_option_button_2.text = upgrade_option_2.title
+	Tutorial.notify(&"shop_opened", self)
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel") and cards_preview.view_mode != cards_preview.Mode.SELECT_TWO:

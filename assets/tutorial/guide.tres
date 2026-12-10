@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="TutorialSpeaker" format=3 uid="uid://dtq3g76ohg02y"]
+
+[ext_resource type="Script" uid="uid://pqhjqb0tuur5" path="res://scripts/tutorial/tutorial_speaker.gd" id="1_l1erb"]
+
+[resource]
+script = ExtResource("1_l1erb")
+metadata/_custom_type_script = "uid://pqhjqb0tuur5"

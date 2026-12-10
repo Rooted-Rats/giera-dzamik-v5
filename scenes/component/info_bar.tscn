@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bpbjlqaecxwnb" path="res://assets/round_marker/unknown.png" id="1_mph6p"]
 [ext_resource type="Script" uid="uid://h66vrywtwccw" path="res://scripts/info_bar.gd" id="1_yb4rc"]
+[ext_resource type="Script" uid="uid://den0cdv0ujnbe" path="res://scripts/tutorial/tutorial_anchor.gd" id="3_tanch"]
+[ext_resource type="Script" uid="uid://cqk0f6gsuy4x1" path="res://scripts/component/deck_button.gd" id="d_deck"]
 
 [node name="InfoBar" type="ColorRect" unique_id=212230576 node_paths=PackedStringArray("round_score_markers", "money_display_label")]
 anchors_preset = 5
@@ -11,17 +13,31 @@ offset_left = -576.0
 offset_right = 576.0
 offset_bottom = 69.0
 grow_horizontal = 2
+color = Color(0.42745098, 0.16078432, 0.27450981, 1)
 script = ExtResource("1_yb4rc")
 round_score_markers = NodePath("RoundScoreMarkers")
 money_display_label = NodePath("MoneyDisplay")
 
+[node name="BottomEdge" type="ColorRect" parent="." unique_id=1546020771]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+
 [node name="ViewAllCardsBtn" type="Button" parent="." unique_id=1322457681]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 20.0
-offset_right = 130.0
-offset_bottom = 51.0
-text = "View all cards"
+offset_left = 10.0
+offset_top = -4.0
+offset_right = 110.0
+offset_bottom = 100.0
+tooltip_text = "your whole deck"
+script = ExtResource("d_deck")
 
 [node name="RoundScoreMarkers" type="HBoxContainer" parent="." unique_id=1930488945]
 layout_mode = 0
@@ -58,8 +74,15 @@ offset_right = -17.0
 offset_bottom = 17.5
 grow_horizontal = 0
 grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"TitleLabel"
 text = "CASH: X"
+
+[node name="TutorialAnchor" type="Node" parent="RoundScoreMarkers" unique_id=1099975904]
+script = ExtResource("3_tanch")
+id = &"round_markers"
+
+[node name="TutorialAnchor" type="Node" parent="MoneyDisplay" unique_id=1070302523]
+script = ExtResource("3_tanch")
+id = &"money"
 
 [connection signal="pressed" from="ViewAllCardsBtn" to="." method="_on_view_all_cards_btn_pressed"]

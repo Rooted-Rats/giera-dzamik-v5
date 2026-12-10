@@ -10,6 +10,8 @@ var max_cap_bonus := 0
 var hand_value_bonus := 0
 var _hand_views: Dictionary[Card, Card] = {}
 var _choosing_hand_card := false
+var _actions_enabled := false
+var _forced_draws: Array[Card] = []
 var min_score: int
 
 @export var info_bar: InfoBar
@@ -38,6 +40,30 @@ func _ready():
 	cards_preview.show_cards(player_set, CardsPreview.Mode.REROLL)
 	_show_items()
 	_set_actions_enabled(false)
+	Tutorial.gates_changed.connect(_refresh_actions)
+	Tutorial.notify(&"round_started", self)
+
+func skip_reroll() -> void:
+	_reroll_cards_pressed()
+
+func force_draws(values: Array[int]) -> void:
+	for value in values:
+		var card := _bring_into_set(value)
+		if card != null:
+			_forced_draws.append(card)
+
+func _bring_into_set(value: int) -> Card:
+	var is_free := func(c: Card) -> bool:
+		return c.special_type == Card.Type.Normal and c.get_value() == value and c not in _forced_draws
+	var in_set := player_set.filter(is_free)
+	if not in_set.is_empty():
+		return in_set[0]
+	var in_deck := PlayerData.player_deck.filter(func(c: Card) -> bool: return c not in player_set and is_free.call(c))
+	if in_deck.is_empty():
+		return null
+	player_set.erase(player_set.filter(func(c: Card) -> bool: return c not in _forced_draws).pick_random())
+	player_set.append(in_deck[0])
+	return in_deck[0]
 
 func _reroll_cards_pressed():
 	early_reroll_view.visible = false
@@ -60,7 +86,7 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	var cards = player_set.duplicate()
 	cards.shuffle()
 	cards.sort_custom(card_comparator)
-	var card = cards[0]
+	var card: Card = _forced_draws.pop_front() if not _forced_draws.is_empty() else cards[0]
 	player_set.erase(card)
 	placed_cards.append(card)
 	var drawn_card: Card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE)
@@ -68,15 +94,18 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	drawn_card.clicked.connect(_on_hand_card_clicked)
 	cards_display.add_child(drawn_card)
 	_update_score()
+	Tutorial.notify(&"card_drawn", self, {"score": score})
 	card.hit(self)
 
 func stand():
-	if score > max_cap():
-		GameGlobal.round_end(GameGlobal.RoundState.LOST, score)
-		return
-	_update_score()
-	score_display.text = "SCORE: " + str(score)
-	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score)
+	_set_actions_enabled(false)
+	var busted := score > max_cap()
+	if not busted:
+		_update_score()
+		score_display.text = "SCORE: " + str(score)
+	var won := not busted and score >= min_score
+	await RoundResult.play(self, won, busted)
+	GameGlobal.round_end(GameGlobal.RoundState.WON if won else GameGlobal.RoundState.LOST, score)
 
 
 func max_cap() -> int:
@@ -86,6 +115,7 @@ func _update_score():
 	score = _calculate_score()
 	var score_str := str(int(score)) if score == int(score) else str(score)
 	score_display.text = "SCORE: " + score_str + " / " + str(max_cap())
+	(view_cards_button as DeckButton).count = player_set.size()
 
 func _calculate_score() -> float:
 	var total: float = hand_value_bonus
@@ -140,10 +170,17 @@ func _use_item(button: ItemButton) -> void:
 		_update_score()
 
 func _set_actions_enabled(enabled: bool) -> void:
-	hit_button.disabled = not enabled
-	stand_button.disabled = not enabled
+	_actions_enabled = enabled
+	_refresh_actions()
+
+func _refresh_actions() -> void:
+	hit_button.disabled = not _allowed(TutorialRunner.GameAction.HIT)
+	stand_button.disabled = not _allowed(TutorialRunner.GameAction.STAND)
 	for button in items_display.get_children():
-		(button as ItemButton).disabled = not enabled
+		(button as ItemButton).disabled = not _allowed(TutorialRunner.GameAction.ITEMS)
+
+func _allowed(action: TutorialRunner.GameAction) -> bool:
+	return _actions_enabled and Tutorial.allows(action)
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):

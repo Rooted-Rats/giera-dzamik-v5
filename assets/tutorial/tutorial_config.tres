@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="TutorialConfig" format=3 uid="uid://ddf1cm2a4lov7"]
+
+[ext_resource type="Script" uid="uid://bgc1oxm5x85dp" path="res://scripts/tutorial/tutorial_config.gd" id="1_fqfoe"]
+[ext_resource type="Script" uid="uid://dxec350aovhe8" path="res://scripts/tutorial/tutorial_sequence.gd" id="2_qh3av"]
+[ext_resource type="Resource" uid="uid://dva0ungmjv78o" path="res://assets/tutorial/sequences/l1_intro.tres" id="3_90ric"]
+[ext_resource type="Resource" uid="uid://dk2mrbi8gsyl7" path="res://assets/tutorial/sequences/l1_set.tres" id="4_7phkq"]
+[ext_resource type="Resource" uid="uid://bfot37vfj3ffc" path="res://assets/tutorial/sequences/l1_duel_lost.tres" id="5_dlmtt"]
+[ext_resource type="Resource" uid="uid://bu4vwvufh8djb" path="res://assets/tutorial/sequences/l1_duel_won.tres" id="6_7ns26"]
+[ext_resource type="Resource" uid="uid://bn7gnn0ykj5qq" path="res://assets/tutorial/sequences/s1_shop.tres" id="7_lrwbq"]
+[ext_resource type="Resource" uid="uid://cr5y48vr8suop" path="res://assets/tutorial/sequences/l3_rules.tres" id="8_cab69"]
+[ext_resource type="Resource" uid="uid://delyy7mcvorqe" path="res://assets/tutorial/sequences/l11_finale.tres" id="9_m64p2"]
+[ext_resource type="Resource" uid="uid://dtq3g76ohg02y" path="res://assets/tutorial/guide.tres" id="10_g158z"]
+
+[resource]
+script = ExtResource("1_fqfoe")
+sequences = Array[ExtResource("2_qh3av")]([ExtResource("3_90ric"), ExtResource("4_7phkq"), ExtResource("5_dlmtt"), ExtResource("6_7ns26"), ExtResource("7_lrwbq"), ExtResource("8_cab69"), ExtResource("9_m64p2")])
+default_speaker = ExtResource("10_g158z")
+glossary = Dictionary[String, Color]({
+"CAP": Color(0.77, 0.13, 0.23, 1),
+"DUEL": Color(0.45, 0.22, 0.62, 1),
+"HIT": Color(0.16, 0.52, 0.26, 1),
+"SCORE": Color(0.85, 0.33, 0.12, 1),
+"SET": Color(0.16, 0.45, 0.68, 1),
+"STAND": Color(0.43, 0.16, 0.28, 1)
+})
+always_replay = true
+metadata/_custom_type_script = "uid://bgc1oxm5x85dp"

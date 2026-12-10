@@ -9,7 +9,8 @@ static func create(for_item: OneTimeItem) -> ItemButton:
 	button.text = for_item.title
 	button.icon = for_item.texture
 	button.tooltip_text = "%s\n%s" % [for_item.title, for_item.description]
-	button.custom_minimum_size = Vector2(64, 64)
+	button.theme_type_variation = &"ItemTile"
+	button.custom_minimum_size = Vector2(100, 84)
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 	button.expand_icon = true

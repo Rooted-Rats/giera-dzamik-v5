@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://delyy7mcvorqe"]
+
+[ext_resource type="Script" uid="uid://dxec350aovhe8" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_ogz5k"]
+[ext_resource type="Script" uid="uid://b3m6wcihckqlj" path="res://scripts/tutorial/conditions/duel_is.gd" id="2_v0mwu"]
+[ext_resource type="Script" uid="uid://4v11g5wcldoo" path="res://scripts/tutorial/conditions/round_is.gd" id="3_32byv"]
+[ext_resource type="Script" uid="uid://daunfmmrqh5pw" path="res://scripts/tutorial/steps/line_step.gd" id="4_ogfqr"]
+[ext_resource type="Script" uid="uid://cwhfga8j27qn5" path="res://scripts/tutorial/tutorial_condition.gd" id="5_qzj86"]
+[ext_resource type="Script" uid="uid://xjxat4lwuwx7" path="res://scripts/tutorial/tutorial_step.gd" id="6_5ufrd"]
+
+[sub_resource type="Resource" id="Resource_ok16z"]
+script = ExtResource("2_v0mwu")
+number = 11
+metadata/_custom_type_script = "uid://b3m6wcihckqlj"
+
+[sub_resource type="Resource" id="Resource_fxbv9"]
+script = ExtResource("3_32byv")
+metadata/_custom_type_script = "uid://4v11g5wcldoo"
+
+[sub_resource type="Resource" id="Resource_7s6eh"]
+script = ExtResource("4_ogfqr")
+id = &"l11t1"
+text = "I guess you made it till the end. Was it hard? Was it fun? I want to hear all about it."
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_clri1"]
+script = ExtResource("4_ogfqr")
+id = &"l11t2"
+text = "But first win this last DUEL. And then you can write something in the comment section on the itch page. You think we have a different means of communication?"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[resource]
+script = ExtResource("1_ogz5k")
+id = &"l11_finale"
+conditions = Array[ExtResource("5_qzj86")]([SubResource("Resource_ok16z"), SubResource("Resource_fxbv9")])
+steps = Array[ExtResource("6_5ufrd")]([SubResource("Resource_7s6eh"), SubResource("Resource_clri1")])
+metadata/_custom_type_script = "uid://dxec350aovhe8"

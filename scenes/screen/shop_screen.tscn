@@ -1,36 +1,11 @@
 [gd_scene format=3 uid="uid://cop0wfgfwr1hn"]
 
 [ext_resource type="Script" uid="uid://c21nldfai33as" path="res://scripts/shop.gd" id="1_g34ai"]
-[ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://assets/shader/rotating_background.gdshader" id="1_ueblv"]
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="3_3j83b"]
 [ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="4_ui8q5"]
 [ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="5_ui8q5"]
 [ext_resource type="PackedScene" uid="uid://dvlkcj8figec4" path="res://scenes/screen/round_screen.tscn" id="6_76ndf"]
-
-[sub_resource type="Gradient" id="Gradient_ueblv"]
-offsets = PackedFloat32Array(0, 0.0882353, 0.34162897, 0.45022625, 0.61312217, 0.7760181, 0.84841627)
-colors = PackedColorArray(0.07591114, 0.35415116, 0.43106464, 1, 0.28588635, 0.38567868, 0.7280254, 1, 0.22653759, 0.6261766, 0.45787627, 1, 0.10045271, 0.6866881, 0.6296185, 1, 0.051371157, 0.524417, 0.6181007, 1, 0.043137256, 0.30980393, 0.5568628, 1, 0.28627452, 0.38431373, 0.7294118, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_34yy6"]
-gradient = SubResource("Gradient_ueblv")
-width = 100
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_uposk"]
-noise_type = 0
-seed = 3
-frequency = 0.0303
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kuf61"]
-generate_mipmaps = false
-noise = SubResource("FastNoiseLite_uposk")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_uplk5"]
-shader = ExtResource("1_ueblv")
-shader_parameter/image_color = SubResource("GradientTexture1D_34yy6")
-shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
-shader_parameter/noise_magnitude = 0.106000005035
-shader_parameter/rotation_speed = 0.0050000002375
+[ext_resource type="Script" uid="uid://den0cdv0ujnbe" path="res://scripts/tutorial/tutorial_anchor.gd" id="7_tanch"]
 
 [node name="ShopScreen" type="Control" unique_id=1014134351 node_paths=PackedStringArray("cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control", "upgrade_option_button_1", "upgrade_option_button_2", "continue_button")]
 layout_mode = 3
@@ -50,14 +25,13 @@ upgrade_option_button_2 = NodePath("HBoxContainer/UpgradesContainer/OptionButton
 continue_button = NodePath("CardPreviewControl/CardSelectControl/ContinueBtn")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1628361838]
-material = SubResource("ShaderMaterial_uplk5")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.44965288, 0.15208475, 0.5402171, 1)
+color = Color(0.19215687, 0.22352941, 0.20784314, 1)
 
 [node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("3_3j83b")]
 layout_mode = 0
@@ -104,6 +78,7 @@ grow_vertical = 2
 alignment = 1
 
 [node name="CardsContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=310744830]
+custom_minimum_size = Vector2(200, 260)
 layout_mode = 2
 alignment = 1
 
@@ -113,6 +88,7 @@ layout_mode = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ChipsContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1690368417]
+custom_minimum_size = Vector2(200, 260)
 layout_mode = 2
 alignment = 1
 
@@ -122,6 +98,7 @@ layout_mode = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ItemsContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=778028292]
+custom_minimum_size = Vector2(200, 260)
 layout_mode = 2
 alignment = 1
 
@@ -131,6 +108,7 @@ layout_mode = 2
 color = Color(0, 0, 0, 1)
 
 [node name="UpgradesContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1863101701]
+custom_minimum_size = Vector2(200, 260)
 layout_mode = 2
 alignment = 1
 
@@ -208,6 +186,22 @@ offset_left = 146.0
 offset_top = 70.0
 offset_right = 982.0
 offset_bottom = 466.0
+
+[node name="TutorialAnchor" type="Node" parent="HBoxContainer/CardsContainer" unique_id=1190580830]
+script = ExtResource("7_tanch")
+id = &"shop_cards"
+
+[node name="TutorialAnchor" type="Node" parent="HBoxContainer/ChipsContainer" unique_id=1936196520]
+script = ExtResource("7_tanch")
+id = &"shop_chips"
+
+[node name="TutorialAnchor" type="Node" parent="HBoxContainer/ItemsContainer" unique_id=1361399321]
+script = ExtResource("7_tanch")
+id = &"shop_items"
+
+[node name="TutorialAnchor" type="Node" parent="HBoxContainer/UpgradesContainer" unique_id=507811516]
+script = ExtResource("7_tanch")
+id = &"shop_upgrades"
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="." method="_buy_upgrade" binds= [true]]
