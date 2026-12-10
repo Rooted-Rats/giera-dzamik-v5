@@ -56,7 +56,7 @@ func _reroll_cards_pressed():
 	info_bar.update()
 	_set_actions_enabled(true)
 
-func hit(card_comparator: Callable = func(_c1, _c2): return false):
+func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	var cards = player_set.duplicate()
 	cards.shuffle()
 	cards.sort_custom(card_comparator)

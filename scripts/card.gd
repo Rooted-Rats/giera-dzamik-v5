@@ -59,7 +59,6 @@ func hit(round_data: RoundScreen):
 		Type.UnoPlus2:
 			var cards: Array[Card] = round_data.player_set
 			if cards.is_empty():
-				round_data.finish_drawing()
 				return
 			var counts := {}
 			for card in cards:
