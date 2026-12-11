@@ -148,6 +148,7 @@ func _chip_bought(node: LuckyChipNode):
 	node.texture_button.disabled = true
 	node.texture_button.texture_normal = null
 	PlayerData.player_chips.append(node.chip)
+	chip.on_buy()
 	for c: LuckyChipNode in chips_container.get_children():
 		if PlayerData.player_money < c.chip.price:
 			c.texture_button.modulate = Color.GRAY

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://cgpi6qsn0adp2"]
+
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_2yb7x"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_bsxk1"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_joaco"]
+[ext_resource type="Script" uid="uid://fmplghwbdyop" path="res://scripts/lucky_chip/modifier/absolute.gd" id="4_bsxk1"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_cb4ol"]
+[ext_resource type="Texture2D" uid="uid://c5emcshfn1y5d" path="res://assets/chip/absolute.png" id="5_2yb7x"]
+
+[sub_resource type="Resource" id="Resource_mt30d"]
+script = ExtResource("4_bsxk1")
+metadata/_custom_type_script = "uid://fmplghwbdyop"
+
+[resource]
+script = ExtResource("4_cb4ol")
+title = "Undifferentiable chip"
+description = "All card values are converted to positive values"
+texture = ExtResource("5_2yb7x")
+modifiers = Array[ExtResource("3_joaco")]([SubResource("Resource_mt30d")])
+metadata/_custom_type_script = "uid://c41s8aaitchoa"

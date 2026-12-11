@@ -90,28 +90,36 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	await card.hit(self)
 
 func stand():
+	for chip in PlayerData.player_chips:
+		for callback in chip.callbacks:
+			callback.after_round(self)
 	if score > max_cap():
 		GameGlobal.round_end(GameGlobal.RoundState.LOST, score)
 		return
-	_update_score()
+	_update_score(true)
 	score_display.text = "SCORE: " + str(score)
 	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score)
 
 func max_cap() -> int:
 	return PlayerData.max_cap + max_cap_bonus
 
-func _update_score():
-	score = _calculate_score()
+func _update_score(is_stand := false):
+	if is_stand:
+		score = _calculate_score()
+	else:
+		score = placed_cards.reduce(func(accum: float, card: Card): return accum + card.get_value(), hand_value_bonus)
 	var score_str := str(int(score)) if score == int(score) else str(score)
-	score_display.text = "SCORE: " + score_str + " / " + str(max_cap())
+	score_display.text = "SCORE: " + score_str + " / " + str(max_cap()) + "(" + str(_calculate_score()) + ")"
 
 func _calculate_score() -> float:
 	var total: float = hand_value_bonus
 	for card in placed_cards:
 		var card_score := card.get_value()
 		for chip in PlayerData.player_chips:
-			card_score = chip.modified_score(card_score, card, placed_cards)
+			card_score = chip.modified_score(card_score, card, self)
 		total += card_score
+	for chip in PlayerData.player_chips:
+		total = chip.modified_score(total, null, self)
 	return total
 
 func change_hand_card_value(view: Card, delta: float) -> void:
@@ -217,6 +225,9 @@ func _input(event):
 	if event.is_action_pressed("cheat_win_round"):
 		if early_reroll_view.visible:
 			_reroll_cards_pressed()
+		for chip in PlayerData.player_chips:
+			for callback in chip.callbacks:
+				callback.after_round(self)
 		GameGlobal.round_end(GameGlobal.RoundState.WON, 67)
 
 func _view_cards_pressed():

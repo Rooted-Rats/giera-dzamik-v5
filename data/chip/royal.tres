@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://b4g14t4648k8"]
+
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_6cgmf"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_a0wec"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_fsr3e"]
+[ext_resource type="Script" uid="uid://ckba12qwyi5b8" path="res://scripts/lucky_chip/condition/royal.gd" id="3_nu164"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_nu164"]
+[ext_resource type="Texture2D" uid="uid://ensrk5ojxtp7" path="res://assets/chip/royal.png" id="5_6cgmf"]
+[ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip/modifier/math_operation.gd" id="5_uem7w"]
+[ext_resource type="Script" uid="uid://cpbf00uvl64yv" path="res://scripts/lucky_chip/value_provider/constant.gd" id="6_ojaii"]
+
+[sub_resource type="Resource" id="Resource_mt30d"]
+script = ExtResource("3_nu164")
+metadata/_custom_type_script = "uid://ckba12qwyi5b8"
+
+[sub_resource type="Resource" id="Resource_kjtd6"]
+script = ExtResource("6_ojaii")
+value = 2.0
+metadata/_custom_type_script = "uid://cpbf00uvl64yv"
+
+[sub_resource type="Resource" id="Resource_hgsck"]
+script = ExtResource("5_uem7w")
+operation = 1
+value_provider = SubResource("Resource_kjtd6")
+metadata/_custom_type_script = "uid://b0yk1is1arxbh"
+
+[resource]
+script = ExtResource("4_nu164")
+title = "Royal promise lucky chip"
+description = "If you have at least three cards in one suit, multiply SCORE by 2"
+texture = ExtResource("5_6cgmf")
+conditions = Array[ExtResource("2_a0wec")]([SubResource("Resource_mt30d")])
+modifiers = Array[ExtResource("3_fsr3e")]([SubResource("Resource_hgsck")])
+apply_per_card = false
+metadata/_custom_type_script = "uid://c41s8aaitchoa"

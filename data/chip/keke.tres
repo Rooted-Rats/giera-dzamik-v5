@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://belfr7f6fipy2"]
+
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_kroyh"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_5s0nm"]
+[ext_resource type="Script" uid="uid://ylghgx7u48yu" path="res://scripts/lucky_chip/callback/apply_globally_for_suited_cards.gd" id="2_kignt"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_kignt"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_lh101"]
+[ext_resource type="Texture2D" uid="uid://bj52ahjjh2tla" path="res://assets/chip/keke.png" id="5_kroyh"]
+
+[sub_resource type="Resource" id="Resource_ld5pk"]
+script = ExtResource("2_kignt")
+metadata/_custom_type_script = "uid://ylghgx7u48yu"
+
+[resource]
+script = ExtResource("4_lh101")
+title = "Keke lucky chip"
+description = "Each chip affecting suits now affects all cards"
+texture = ExtResource("5_kroyh")
+callbacks = Array[ExtResource("1_kroyh")]([SubResource("Resource_ld5pk")])
+metadata/_custom_type_script = "uid://c41s8aaitchoa"

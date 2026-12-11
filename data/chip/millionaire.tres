@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://dy6ux3kxb6gg7"]
+
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_8ebnb"]
+[ext_resource type="Script" uid="uid://dxdq45uxdcm2v" path="res://scripts/lucky_chip/value_provider/extreme_card_value.gd" id="2_7reim"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_lg3x3"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_7reim"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_4c7hr"]
+[ext_resource type="Script" uid="uid://vnagfiepgr6e" path="res://scripts/lucky_chip/callback/give_gold.gd" id="4_14ugl"]
+[ext_resource type="Texture2D" uid="uid://hq6j5kkotgjc" path="res://assets/chip/millionaire.png" id="7_cu0xo"]
+
+[sub_resource type="Resource" id="Resource_mt30d"]
+script = ExtResource("2_7reim")
+metadata/_custom_type_script = "uid://dxdq45uxdcm2v"
+
+[sub_resource type="Resource" id="Resource_cu0xo"]
+script = ExtResource("4_14ugl")
+amount_provider = SubResource("Resource_mt30d")
+metadata/_custom_type_script = "uid://vnagfiepgr6e"
+
+[resource]
+script = ExtResource("4_4c7hr")
+title = "Millionaire lucky chip"
+description = "Gain Gold equal to the maximum card value - 1"
+texture = ExtResource("7_cu0xo")
+callbacks = Array[ExtResource("1_8ebnb")]([SubResource("Resource_cu0xo")])
+metadata/_custom_type_script = "uid://c41s8aaitchoa"

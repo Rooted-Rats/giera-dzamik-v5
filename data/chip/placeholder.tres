@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://dvxqdoa54necc"]
+
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_kxi50"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_whcgp"]
+[ext_resource type="Script" uid="uid://ctawbfm22he56" path="res://scripts/lucky_chip/condition/card_value_match.gd" id="3_rg4e7"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_xp4va"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_72yy4"]
+[ext_resource type="Script" uid="uid://df05tkgccuwcl" path="res://scripts/lucky_chip/condition/card_suit_match.gd" id="4_tf823"]
+[ext_resource type="Texture2D" uid="uid://beb70xfevi4h" path="res://assets/chip/placeholder.png" id="5_kxi50"]
+[ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip/modifier/math_operation.gd" id="6_rni10"]
+[ext_resource type="Script" uid="uid://cpbf00uvl64yv" path="res://scripts/lucky_chip/value_provider/constant.gd" id="7_8lg2m"]
+
+[sub_resource type="Resource" id="Resource_kxi50"]
+script = ExtResource("3_rg4e7")
+card_values = Array[float]([1.0])
+metadata/_custom_type_script = "uid://ctawbfm22he56"
+
+[sub_resource type="Resource" id="Resource_whcgp"]
+script = ExtResource("4_tf823")
+suits = Array[int]([0, 1, 2, 3])
+metadata/_custom_type_script = "uid://df05tkgccuwcl"
+
+[sub_resource type="Resource" id="Resource_72yy4"]
+script = ExtResource("7_8lg2m")
+value = 6.0
+metadata/_custom_type_script = "uid://cpbf00uvl64yv"
+
+[sub_resource type="Resource" id="Resource_xp4va"]
+script = ExtResource("6_rni10")
+operation = 1
+value_provider = SubResource("Resource_72yy4")
+metadata/_custom_type_script = "uid://b0yk1is1arxbh"
+
+[resource]
+script = ExtResource("4_72yy4")
+title = "placeholder chip"
+description = "Aces have value 6"
+texture = ExtResource("5_kxi50")
+conditions = Array[ExtResource("2_whcgp")]([SubResource("Resource_kxi50"), SubResource("Resource_whcgp")])
+modifiers = Array[ExtResource("3_xp4va")]([SubResource("Resource_xp4va")])
+metadata/_custom_type_script = "uid://c41s8aaitchoa"
