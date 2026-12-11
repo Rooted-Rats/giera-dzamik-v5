@@ -92,13 +92,13 @@ SHOP UI
 
 - 2. Big lucky chip: For each card with a value of 4 or 5, gain 2 SCORE 
 
-- 3. Triforce lucky chip: If a player has two or more cards with value 3, gain 3 SCORE for each  (ZELDA)
+- 3. Triforce lucky chip: If a player has two or more cards with value 3, gain 3 SCORE for each one  (ZELDA)
 
 - 4. Red lucky chip: For each card with a suit of hearts or diamonds, gain 3 SCORE
 
 - 5. Black lucky chip: For each card with a suit of spades or clubs, gain 2 SCORE
 
-- 6. Pride lucky chip: If each suit is in the hand, multiply SCORE by 4
+- 6. Pride lucky chip: If each suit is in your hand, multiply SCORE by 4
 
 - 7. Bing Bong lucky chip: A player can check if the next card drawn will exceed MAX CAP (PEAK)
 
@@ -118,7 +118,7 @@ SHOP UI
 
 - 15. Lucky cat chip: If the hand contains two pairs, multiply SCORE by 2. A pair consists of two cards with the same values (clover pit)
 
-- 16. Placeholder lucky chip: Aces count as having value 6
+- 16. Placeholder lucky chip: Aces now have a value of 6
 
 - 17. Cabbage lucky chip: For each elemental card, gain +2 SCORE (ATLA)
 

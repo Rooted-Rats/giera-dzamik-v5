@@ -26,7 +26,7 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 
 [resource]
 script = ExtResource("4_ld5pk")
-description = "All fractional cards have their value multiplied by 3"
+description = "All non-integer cards have their value multiplied by 3"
 texture = ExtResource("5_nei51")
 conditions = Array[ExtResource("2_orjsn")]([SubResource("Resource_mt30d")])
 modifiers = Array[ExtResource("3_ragh7")]([SubResource("Resource_ragh7")])
