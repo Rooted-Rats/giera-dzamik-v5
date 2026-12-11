@@ -24,10 +24,8 @@ func _ready() -> void:
 	add_child(_transition)
 
 func init_game_state():
-	rounds_state = [RoundState.NOT_PLAYED, RoundState.NOT_PLAYED, RoundState.NOT_PLAYED]
-	current_round_idx = 0
 	current_duel_idx = 0
-	current_score_sum = 0
+	init_duel_state()
 	PlayerData.init_data()
 
 func init_duel_state():
@@ -48,10 +46,16 @@ func round_end(state: RoundState, score_from_round: float):
 	if rounds_state.count(RoundState.WON) >= 2:
 		PlayerData.player_money += 3 + ceil((2 * current_score_sum) / (3 * DUEL_GOALS[current_duel_idx])) if current_round_idx == 2 else 3 + ceil(current_score_sum / (3 * DUEL_GOALS[current_duel_idx]))
 		current_duel_idx += 1
+		for chip in PlayerData.player_chips.duplicate():
+			for callback in chip.callbacks:
+				callback.after_duel(chip)
 		target = SCREENS["shop"]
 		transition = ScreenTransition.Type.CURTAIN_X
 	elif rounds_state.count(RoundState.LOST) >= 2:
 		current_duel_idx += 1 # a to jakbyśmy robili że gracz może raz przegrać na wszelki
+		for chip in PlayerData.player_chips.duplicate():
+			for callback in chip.callbacks:
+				callback.after_duel(chip)
 		target = SCREENS["loose"]
 		transition = ScreenTransition.Type.CURTAIN_X
 

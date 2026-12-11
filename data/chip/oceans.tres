@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://blxwaubaagcj1"]
+
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_njvsd"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_e1uh6"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_43hni"]
+[ext_resource type="Script" uid="uid://bwuskr8yswn8l" path="res://scripts/lucky_chip/condition/card_count.gd" id="3_nwfxp"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_nwfxp"]
+[ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip/modifier/math_operation.gd" id="5_jk8c6"]
+[ext_resource type="Texture2D" uid="uid://3ts1omiwd60b" path="res://assets/chip/ocean.png" id="5_njvsd"]
+[ext_resource type="Script" uid="uid://cpbf00uvl64yv" path="res://scripts/lucky_chip/value_provider/constant.gd" id="6_bvcw0"]
+
+[sub_resource type="Resource" id="Resource_mt30d"]
+script = ExtResource("3_nwfxp")
+count = 11
+metadata/_custom_type_script = "uid://bwuskr8yswn8l"
+
+[sub_resource type="Resource" id="Resource_kjtd6"]
+script = ExtResource("6_bvcw0")
+value = 11.0
+metadata/_custom_type_script = "uid://cpbf00uvl64yv"
+
+[sub_resource type="Resource" id="Resource_hgsck"]
+script = ExtResource("5_jk8c6")
+operation = 1
+value_provider = SubResource("Resource_kjtd6")
+metadata/_custom_type_script = "uid://b0yk1is1arxbh"
+
+[resource]
+script = ExtResource("4_nwfxp")
+title = "Oceans lucky chip"
+description = "If there exactly are 11 cards in hand, multiply SCORE by 11"
+texture = ExtResource("5_njvsd")
+conditions = Array[ExtResource("2_e1uh6")]([SubResource("Resource_mt30d")])
+modifiers = Array[ExtResource("3_43hni")]([SubResource("Resource_hgsck")])
+apply_per_card = false
+metadata/_custom_type_script = "uid://c41s8aaitchoa"

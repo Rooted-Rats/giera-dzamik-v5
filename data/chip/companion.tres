@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://bx73dlyqwi2ce"]
+
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="1_qi4pf"]
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_vr64p"]
+[ext_resource type="Script" uid="uid://pwjyknnm1l6s" path="res://scripts/lucky_chip/callback/selfdestruct.gd" id="2_bl76w"]
+[ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip/modifier/math_operation.gd" id="2_on7xa"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="3_1aig6"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="3_e3ifu"]
+[ext_resource type="Texture2D" uid="uid://blodyqysshd8j" path="res://assets/chip/companion.png" id="4_qi4pf"]
+[ext_resource type="Script" uid="uid://cpbf00uvl64yv" path="res://scripts/lucky_chip/value_provider/constant.gd" id="6_bl76w"]
+
+[sub_resource type="Resource" id="Resource_re1yc"]
+script = ExtResource("2_bl76w")
+metadata/_custom_type_script = "uid://pwjyknnm1l6s"
+
+[sub_resource type="Resource" id="Resource_ll6xk"]
+script = ExtResource("6_bl76w")
+value = 5.0
+metadata/_custom_type_script = "uid://cpbf00uvl64yv"
+
+[sub_resource type="Resource" id="Resource_50deo"]
+script = ExtResource("2_on7xa")
+operation = 1
+value_provider = SubResource("Resource_ll6xk")
+
+[resource]
+script = ExtResource("3_e3ifu")
+title = "Companion Lucky Chip"
+description = "Multiply SCORE by 5. It is removed after one DUEL"
+texture = ExtResource("4_qi4pf")
+modifiers = Array[ExtResource("1_qi4pf")]([SubResource("Resource_50deo")])
+callbacks = Array[ExtResource("1_vr64p")]([SubResource("Resource_re1yc")])
+metadata/_custom_type_script = "uid://c41s8aaitchoa"

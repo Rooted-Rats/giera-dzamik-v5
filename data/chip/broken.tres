@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://bjbm6ng2ejqv5"]
+
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_nei51"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_orjsn"]
+[ext_resource type="Script" uid="uid://360ysp1gv7sm" path="res://scripts/lucky_chip/condition/fraction.gd" id="3_orjsn"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_ragh7"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_ld5pk"]
+[ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip/modifier/math_operation.gd" id="5_ld5pk"]
+[ext_resource type="Texture2D" uid="uid://bxll6v47kdc33" path="res://assets/chip/broken.png" id="5_nei51"]
+[ext_resource type="Script" uid="uid://cpbf00uvl64yv" path="res://scripts/lucky_chip/value_provider/constant.gd" id="6_4s640"]
+
+[sub_resource type="Resource" id="Resource_mt30d"]
+script = ExtResource("3_orjsn")
+metadata/_custom_type_script = "uid://360ysp1gv7sm"
+
+[sub_resource type="Resource" id="Resource_ld5pk"]
+script = ExtResource("6_4s640")
+value = 3.0
+metadata/_custom_type_script = "uid://cpbf00uvl64yv"
+
+[sub_resource type="Resource" id="Resource_ragh7"]
+script = ExtResource("5_ld5pk")
+operation = 1
+value_provider = SubResource("Resource_ld5pk")
+metadata/_custom_type_script = "uid://b0yk1is1arxbh"
+
+[resource]
+script = ExtResource("4_ld5pk")
+description = "All fractional cards have their value multiplied by 3"
+texture = ExtResource("5_nei51")
+conditions = Array[ExtResource("2_orjsn")]([SubResource("Resource_mt30d")])
+modifiers = Array[ExtResource("3_ragh7")]([SubResource("Resource_ragh7")])
+metadata/_custom_type_script = "uid://c41s8aaitchoa"

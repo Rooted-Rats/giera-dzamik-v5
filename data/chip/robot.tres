@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://dtvfrbtwyx3r0"]
+
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_fgtsw"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_4e51d"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_qrka5"]
+[ext_resource type="Script" uid="uid://dhjb6d3xldwdw" path="res://scripts/lucky_chip/condition/match_constants.gd" id="3_vricy"]
+[ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip/modifier/math_operation.gd" id="4_4e51d"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_vricy"]
+[ext_resource type="Texture2D" uid="uid://dv5quea5ld6ps" path="res://assets/chip/robot.png" id="6_qrka5"]
+[ext_resource type="Script" uid="uid://cpbf00uvl64yv" path="res://scripts/lucky_chip/value_provider/constant.gd" id="6_vricy"]
+
+[sub_resource type="Resource" id="Resource_1g4db"]
+script = ExtResource("3_vricy")
+metadata/_custom_type_script = "uid://dhjb6d3xldwdw"
+
+[sub_resource type="Resource" id="Resource_kjtd6"]
+script = ExtResource("6_vricy")
+value = 5.0
+metadata/_custom_type_script = "uid://cpbf00uvl64yv"
+
+[sub_resource type="Resource" id="Resource_qe5xa"]
+script = ExtResource("4_4e51d")
+value_provider = SubResource("Resource_kjtd6")
+metadata/_custom_type_script = "uid://b0yk1is1arxbh"
+
+[resource]
+script = ExtResource("4_vricy")
+title = "Robot lucky chip"
+description = "If you match the HAND VALUE with MAX CAP, gain +5 SCORE"
+texture = ExtResource("6_qrka5")
+conditions = Array[ExtResource("2_4e51d")]([SubResource("Resource_1g4db")])
+modifiers = Array[ExtResource("3_qrka5")]([SubResource("Resource_qe5xa")])
+apply_per_card = false
+metadata/_custom_type_script = "uid://c41s8aaitchoa"
