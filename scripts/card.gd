@@ -31,7 +31,7 @@ var _cross_tween: Tween
 @export var selected := false:
 	set(val):
 		selected = val
-		_update_cross_visual()
+		cross.visible = selected
 
 func _ready():
 	cross.hide()
@@ -85,34 +85,6 @@ func _on_gui_input(event: InputEvent):
 func _on_mouse_entered() -> void:
 	AudioPlayer.play_ui_hover()
 	_start_shake()
-
-func _update_cross_visual() -> void:
-	if not is_instance_valid(cross) or not is_node_ready():
-		return
-
-	if _cross_tween and _cross_tween.is_valid():
-		_cross_tween.kill()
-
-	if selected:
-		cross.visible = true
-		cross.modulate.a = 0.0
-		cross.scale = Vector2(1.65, 1.65)
-		await get_tree().process_frame
-		if not is_instance_valid(cross) or not selected:
-			return
-
-		cross.pivot_offset = cross.size * 0.5
-		_cross_tween = create_tween().set_parallel(true)
-		_cross_tween.tween_property(cross, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		_cross_tween.tween_property(cross, "modulate:a", 1.0, 0.08)
-	elif cross.visible:
-		_cross_tween = create_tween()
-		_cross_tween.tween_property(cross, "modulate:a", 0.0, 0.1)
-		_cross_tween.finished.connect(func():
-			if is_instance_valid(cross) and not selected:
-				cross.visible = false
-				cross.modulate.a = 1.0
-		)
 
 func _start_shake(amp: float = 1.0) -> void:
 	self.pivot_offset = self.size * 0.5
