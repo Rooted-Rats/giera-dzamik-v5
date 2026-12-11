@@ -3,19 +3,25 @@
 [ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_bv6il"]
 [ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_820p8"]
 [ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_8svsw"]
-[ext_resource type="Script" uid="uid://cxaysja1miqmi" path="res://scripts/lucky_chip/modifier/max_card_value.gd" id="4_820p8"]
+[ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip/modifier/math_operation.gd" id="4_8svsw"]
 [ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_snea3"]
 [ext_resource type="Texture2D" uid="uid://dtjfb3orlpswa" path="res://assets/chip/powerful.png" id="5_bv6il"]
+[ext_resource type="Script" uid="uid://dxdq45uxdcm2v" path="res://scripts/lucky_chip/value_provider/extreme_card_value.gd" id="5_snea3"]
 
-[sub_resource type="Resource" id="Resource_x2uco"]
-script = ExtResource("4_820p8")
-metadata/_custom_type_script = "uid://cxaysja1miqmi"
+[sub_resource type="Resource" id="Resource_c7wqm"]
+script = ExtResource("5_snea3")
+metadata/_custom_type_script = "uid://dxdq45uxdcm2v"
+
+[sub_resource type="Resource" id="Resource_c7s3e"]
+script = ExtResource("4_8svsw")
+value_provider = SubResource("Resource_c7wqm")
+metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 
 [resource]
 script = ExtResource("4_snea3")
-title = "Powerful chip"
+title = "Powerful lucky chip"
 description = "Gain SCORE equal to twice the value of the card with the highest value from your SET"
 texture = ExtResource("5_bv6il")
-modifiers = Array[ExtResource("3_8svsw")]([SubResource("Resource_x2uco")])
+modifiers = Array[ExtResource("3_8svsw")]([SubResource("Resource_c7s3e")])
 apply_per_card = false
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://fmplghwbdyop"
 [resource]
 script = ExtResource("4_cb4ol")
 title = "Undifferentiable chip"
-description = "All card values are converted to positive values"
+description = "All card values are changed to their absolute values"
 texture = ExtResource("5_2yb7x")
 modifiers = Array[ExtResource("3_joaco")]([SubResource("Resource_mt30d")])
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

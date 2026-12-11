@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 [resource]
 script = ExtResource("5_8gtde")
 title = "Pride Lucky Chip"
-description = "If each suit is in the hand, multiply SCORE by 4"
+description = "If each suit is in your hand, multiply SCORE by 4"
 texture = ExtResource("6_8amau")
 conditions = Array[ExtResource("1_aj88u")]([SubResource("Resource_d2klf")])
 modifiers = Array[ExtResource("3_57en3")]([SubResource("Resource_qg71y")])
