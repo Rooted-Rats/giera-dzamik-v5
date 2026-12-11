@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://b2jjkgnyqct0r"]
+
+[ext_resource type="Script" uid="uid://dt87fq2dnesj5" path="res://scripts/settings_screen.gd" id="1_sp281"]
+[ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="2_01dps"]
+
+[node name="SettingsScreen" type="Control" unique_id=1946273959 node_paths=PackedStringArray("click_slider", "card_click_slider", "hover_slider", "hit_slider", "fullscreen_toggle")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sp281")
+click_slider = NodePath("VBoxContainer/ClickSlider")
+card_click_slider = NodePath("VBoxContainer/CardClickSlider")
+hover_slider = NodePath("VBoxContainer/HoverSlider")
+hit_slider = NodePath("VBoxContainer/HitSlider")
+fullscreen_toggle = NodePath("VBoxContainer/FullscreenLabel/CheckButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1448612927]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -100.0
+offset_right = 250.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="SettingsLabel" type="Label" parent="VBoxContainer" unique_id=1105360504]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="ClickLabel" type="Label" parent="VBoxContainer" unique_id=639093054]
+layout_mode = 2
+text = "Click Volume"
+
+[node name="ClickSlider" type="HSlider" parent="VBoxContainer" unique_id=33981931]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="CardClickLabel" type="Label" parent="VBoxContainer" unique_id=1353667049]
+layout_mode = 2
+text = "Card Click Volume"
+
+[node name="CardClickSlider" type="HSlider" parent="VBoxContainer" unique_id=2017729132]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="HoverLabel" type="Label" parent="VBoxContainer" unique_id=553916943]
+layout_mode = 2
+text = "Hover Volume"
+
+[node name="HoverSlider" type="HSlider" parent="VBoxContainer" unique_id=1907158498]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="HitLabel" type="Label" parent="VBoxContainer" unique_id=1408507743]
+layout_mode = 2
+text = "Hit Volume"
+
+[node name="HitSlider" type="HSlider" parent="VBoxContainer" unique_id=1687543859]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="FullscreenLabel" type="Label" parent="VBoxContainer" unique_id=1806547684]
+visible = false
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer/FullscreenLabel" unique_id=817050202]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -44.0
+offset_bottom = 24.0
+grow_horizontal = 0
+
+[node name="BackButton" parent="VBoxContainer" unique_id=236914884 instance=ExtResource("2_01dps")]
+layout_mode = 2
+text = "Return to Menu"
+transition_type = 5
+special_action = 5

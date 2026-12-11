@@ -36,6 +36,7 @@ special_action = 2
 [node name="SettingsButton" parent="VBoxContainer" unique_id=703770845 instance=ExtResource("1_0ad5b")]
 layout_mode = 2
 text = "Settings"
+special_action = 4
 
 [node name="QuitButton3" parent="VBoxContainer" unique_id=1586902624 instance=ExtResource("1_0ad5b")]
 layout_mode = 2

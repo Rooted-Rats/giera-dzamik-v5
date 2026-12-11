@@ -14,3 +14,27 @@ func play_ui_hover():
 func play_hit():
 	$Hit.pitch_scale = randf_range(1.9, 2.1)
 	$Hit.play()
+
+func set_sound_volume(sound_name: String, linear_value: float, preview := false) -> void:
+	var player := _get_player(sound_name)
+	if player == null:
+		return
+
+	var clamped := clampf(linear_value, 0.0, 1.0)
+	player.volume_db = linear_to_db(maxf(clamped, 0.0001)) if clamped > 0.0 else -80.0
+
+	if preview and not player.playing:
+		match sound_name:
+			"click": play_ui_click()
+			"card_click": play_card_click()
+			"hover": play_ui_hover()
+			"hit": play_hit()
+
+
+func _get_player(sound_name: String) -> AudioStreamPlayer:
+	match sound_name:
+		"click": return $Click
+		"card_click": return $CardClick
+		"hover": return $Hover
+		"hit": return $Hit
+	return null
