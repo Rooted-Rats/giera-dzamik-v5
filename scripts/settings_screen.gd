@@ -7,13 +7,12 @@ extends Control
 @export var fullscreen_toggle: CheckButton
 
 func _ready() -> void:
-	click_slider.value = SettingsManager.click_volume
-	card_click_slider.value = SettingsManager.card_click_volume
-	hover_slider.value = SettingsManager.hover_volume
-	hit_slider.value = SettingsManager.hit_volume
-	fullscreen_toggle.button_pressed = SettingsManager.fullscreen
-	fullscreen_toggle.button_pressed = SettingsManager.fullscreen
-	
+	click_slider.set_value_no_signal(SettingsManager.click_volume)
+	card_click_slider.set_value_no_signal(SettingsManager.card_click_volume)
+	hover_slider.set_value_no_signal(SettingsManager.hover_volume)
+	hit_slider.set_value_no_signal(SettingsManager.hit_volume)
+	fullscreen_toggle.set_pressed_no_signal(SettingsManager.fullscreen)
+
 func _on_click_changed(val: float) -> void:
 	SettingsManager.set_sound_volume("click", val, true)
 
@@ -33,3 +32,7 @@ func _on_fullscreen_toggled(enabled: bool) -> void:
 func _save_settings(was_changed: bool) -> void:
 	if was_changed:
 		SettingsManager.save_settings()
+
+func _exit_tree() -> void:
+	SettingsManager.save_settings()
+	
