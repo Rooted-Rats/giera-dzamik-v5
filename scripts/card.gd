@@ -31,6 +31,7 @@ var _cross_tween: Tween
 @export var selected := false:
 	set(val):
 		selected = val
+		#cross.visible = selected
 		_update_cross_visual()
 
 func _ready():
@@ -96,18 +97,16 @@ func _update_cross_visual() -> void:
 	if selected:
 		cross.visible = true
 		cross.modulate.a = 0.0
-		cross.scale = Vector2(1.65, 1.65)
 		await get_tree().process_frame
 		if not is_instance_valid(cross) or not selected:
 			return
 
 		cross.pivot_offset = cross.size * 0.5
 		_cross_tween = create_tween().set_parallel(true)
-		_cross_tween.tween_property(cross, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
-		_cross_tween.tween_property(cross, "modulate:a", 1.0, 0.08)
+		_cross_tween.tween_property(cross, "modulate:a", 1.0, 0.08).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	elif cross.visible:
 		_cross_tween = create_tween()
-		_cross_tween.tween_property(cross, "modulate:a", 0.0, 0.11).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+		_cross_tween.tween_property(cross, "modulate:a", 0.0, 0.11).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 		_cross_tween.finished.connect(func():
 			if is_instance_valid(cross) and not selected:
 				cross.visible = false
