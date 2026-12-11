@@ -2,10 +2,10 @@ extends Node
 
 const SAVE_PATH := "user://settings.cfg"
 
-var click_volume := 0.4
-var card_click_volume := 0.4
+var click_volume := 0.55
+var card_click_volume := 1.0
 var hover_volume := 0.4
-var hit_volume := 0.4
+var hit_volume := 0.79
 var fullscreen := false
 
 func _ready() -> void:
@@ -23,10 +23,11 @@ func set_sound_volume(sound_name: String, linear_value: float, preview := false)
 	AudioPlayer.set_sound_volume(sound_name, clamped, preview)
 
 func set_fullscreen(enabled: bool) -> void:
-	var mode := DisplayServer.window_get_mode()
-	var is_window: bool = mode != DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if is_window else DisplayServer.WINDOW_MODE_WINDOWED)
-
+	fullscreen = enabled
+	if DisplayServer.get_name() == "headless" or OS.has_feature("web"):
+		return
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_WINDOWED)
+	
 func apply_all() -> void:
 	AudioPlayer.set_sound_volume("click", click_volume, false)
 	AudioPlayer.set_sound_volume("card_click", card_click_volume, false)

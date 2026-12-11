@@ -75,7 +75,6 @@ max_value = 1.0
 step = 0.05
 
 [node name="FullscreenLabel" type="Label" parent="VBoxContainer" unique_id=1806547684]
-visible = false
 layout_mode = 2
 text = "Fullscreen"
 
@@ -93,3 +92,13 @@ layout_mode = 2
 text = "Return to Menu"
 transition_type = 5
 special_action = 5
+
+[connection signal="drag_ended" from="VBoxContainer/ClickSlider" to="." method="_save_settings"]
+[connection signal="value_changed" from="VBoxContainer/ClickSlider" to="." method="_on_click_changed"]
+[connection signal="drag_ended" from="VBoxContainer/CardClickSlider" to="." method="_save_settings"]
+[connection signal="value_changed" from="VBoxContainer/CardClickSlider" to="." method="_on_card_click_changed"]
+[connection signal="drag_ended" from="VBoxContainer/HoverSlider" to="." method="_save_settings"]
+[connection signal="value_changed" from="VBoxContainer/HoverSlider" to="." method="_on_hover_changed"]
+[connection signal="drag_ended" from="VBoxContainer/HitSlider" to="." method="_save_settings"]
+[connection signal="value_changed" from="VBoxContainer/HitSlider" to="." method="_on_hit_changed"]
+[connection signal="toggled" from="VBoxContainer/FullscreenLabel/CheckButton" to="." method="_on_fullscreen_toggled"]

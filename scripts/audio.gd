@@ -21,7 +21,7 @@ func set_sound_volume(sound_name: String, linear_value: float, preview := false)
 		return
 
 	var clamped := clampf(linear_value, 0.0, 1.0)
-	player.volume_db = linear_to_db(maxf(clamped, 0.0001)) if clamped > 0.0 else -80.0
+	player.volume_db = linear_to_db(maxf(clamped, 0.0001))
 
 	if preview and not player.playing:
 		match sound_name:
