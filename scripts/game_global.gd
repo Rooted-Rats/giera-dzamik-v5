@@ -49,7 +49,7 @@ func round_end(state: RoundState, score_from_round: float):
 		current_duel_idx += 1
 		if current_duel_idx == DUEL_GOALS.size():
 			target = SCREENS["win"]
-		else :
+		else:
 			for chip in PlayerData.player_chips.duplicate():
 				for callback in chip.callbacks:
 					callback.after_duel(chip)
