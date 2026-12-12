@@ -2,11 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dgcunskm25qra" path="res://assets/card/normal/emptycard.png" id="1_c7s3e"]
 [ext_resource type="Script" uid="uid://cew3moplw6nex" path="res://scripts/card.gd" id="2_6u4wf"]
+[ext_resource type="Texture2D" uid="uid://bxv1jwy2i25nr" path="res://assets/card_value_marker.png" id="2_c7wqm"]
 [ext_resource type="Texture2D" uid="uid://vwitn6eoni" path="res://assets/card/card_cross.png" id="3_c7wqm"]
 
-[node name="Card" type="BoxContainer" unique_id=30858488 node_paths=PackedStringArray("price_label", "cross", "main_texture")]
+[node name="Card" type="BoxContainer" unique_id=30858488 node_paths=PackedStringArray("price_label", "cross", "main_texture", "value_marker_texture", "value_label", "value_marker", "bounce_root")]
 custom_minimum_size = Vector2(100, 170)
-custom_maximum_size = Vector2(100, 170)
+custom_maximum_size = Vector2(100, 300)
 offset_right = 100.0
 offset_bottom = 170.0
 size_flags_horizontal = 4
@@ -16,28 +17,50 @@ script = ExtResource("2_6u4wf")
 price_label = NodePath("PriceLabel")
 cross = NodePath("CenterContainer/Cross")
 main_texture = NodePath("CenterContainer/Card")
+value_marker_texture = NodePath("ValueMarker/Texture")
+value_label = NodePath("ValueMarker/Label")
+value_marker = NodePath("ValueMarker")
+bounce_root = NodePath("CenterContainer")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=28931086]
-custom_minimum_size = Vector2(100, 150)
-custom_maximum_size = Vector2(100, 150)
+[node name="ValueMarker" type="CenterContainer" parent="." unique_id=1594956571]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Texture" type="TextureRect" parent="ValueMarker" unique_id=1549955379]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_c7wqm")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="ValueMarker" unique_id=337359740]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "67"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=216590115]
 layout_mode = 2
 
-[node name="Card" type="TextureRect" parent="CenterContainer" unique_id=216590115]
+[node name="Card" type="TextureRect" parent="CenterContainer" unique_id=1520811216]
 custom_minimum_size = Vector2(100, 150)
 layout_mode = 2
 texture = ExtResource("1_c7s3e")
+expand_mode = 1
 
-[node name="Cross" type="TextureRect" parent="CenterContainer" unique_id=1520811216]
+[node name="Cross" type="TextureRect" parent="CenterContainer" unique_id=1113911956]
 custom_minimum_size = Vector2(100, 150)
 layout_mode = 2
 texture = ExtResource("3_c7wqm")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PriceLabel" type="Label" parent="." unique_id=1113911956]
+[node name="PriceLabel" type="Label" parent="." unique_id=995120254]
 visible = false
-custom_minimum_size = Vector2(100, 0)
-custom_maximum_size = Vector2(100, -1)
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "BUY FOR €0"

@@ -72,7 +72,6 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	cards.shuffle()
 	cards.sort_custom(card_comparator)
 	var card: Card = cards[0]
-
 	player_set.erase(card)
 
 	var drawn_card: Card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE)
@@ -93,7 +92,7 @@ func stand():
 	if score > max_cap():
 		RoundEndScreen.create(GameGlobal.RoundState.LOST, score, true, max_cap(), self)
 		return
-	_update_score(true)
+	await _update_score(true)
 	score_display.text = "SCORE: " + str(score)
 	RoundEndScreen.create(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score, false, max_cap() ,self)
 
@@ -103,20 +102,21 @@ func end_round(roundstate: GameGlobal.RoundState):
 func max_cap() -> int:
 	return PlayerData.max_cap + max_cap_bonus
 
-func _update_score(is_stand := false):
+func _update_score(is_stand := false) -> void:
 	if is_stand:
-		score = _calculate_score()
+		score = await _calculate_score()
 	else:
 		score = placed_cards.reduce(func(accum: float, card: Card): return accum + card.get_value(), hand_value_bonus)
 	var score_str := str(int(score)) if score == int(score) else str(score)
-	score_display.text = "SCORE: " + score_str + " / " + str(max_cap()) + "(" + str(_calculate_score()) + ")"
+	score_display.text = "SCORE: " + score_str + " / " + str(max_cap())
 
 func _calculate_score() -> float:
 	var total: float = hand_value_bonus
-	for card in placed_cards:
+	for card: Card in placed_cards:
 		var card_score := card.get_value()
 		for chip in PlayerData.player_chips:
 			card_score = chip.modified_score(card_score, card, self)
+		await card.bounce_show_value(card_score)
 		total += card_score
 	for chip in PlayerData.player_chips:
 		total = chip.modified_score(total, null, self)
