@@ -45,7 +45,7 @@ const val_to_name := { - 5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "n
 var temporary_round_bonus := 0.0
 var description: String
 
-var tooltip: Popup
+var tooltip: Tooltip
 
 @export var selectable := false
 
@@ -53,8 +53,6 @@ var tooltip: Popup
 	set(val):
 		selected = val
 		cross.visible = selected
-
-@onready var tooltip_scene := preload("res://scenes/component/tooltip.tscn")
 
 func _ready():
 	cross.hide()
@@ -156,31 +154,15 @@ func _on_gui_input(event: InputEvent):
 func _on_mouse_exited() -> void:
 	if tooltip == null:
 		return
-	var control: Control = tooltip.find_child("Control")
-	var label = control.find_child("Label")
-	var rect = control.find_child("NinePatchRect")
-
-	var tween := create_tween().set_trans(Tween.TRANS_CIRC)
-	tween.tween_property(rect, "modulate:a", 0, 0.2)
-	tween.parallel().tween_property(label, "modulate:a", 0, 0.2)
-	var t = tooltip
+	tooltip.hide_tooltip()
 	tooltip = null
-	await tween.finished
-	remove_child(t)
 
 func _on_mouse_entered() -> void:
 	if description.length() == 0:
 		return
-	tooltip = tooltip_scene.instantiate()
-	tooltip.position.x = int(self.global_position.x - self.size.x / 2)
-	tooltip.position.y = int(self.global_position.y + self.size.y - 10)
-	var control: Control = tooltip.find_child("Control")
-	var label = control.find_child("Label")
-	label.text = description
-	control.modulate.a = 0
-	var tween := create_tween().set_trans(Tween.TRANS_CIRC)
-	tween.tween_property(control, "modulate:a", 1, 0.2)
+	tooltip = Tooltip.create(description, self)
 	add_child(tooltip)
+	tooltip.show_tooltip()
 
 
 func show_value(value: float) -> void:
