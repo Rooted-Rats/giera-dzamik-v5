@@ -1,26 +1,21 @@
 [gd_scene format=3 uid="uid://st0a4ua3q6v4"]
 
 [ext_resource type="Script" uid="uid://cyn8hyqptii86" path="res://scripts/component/item_shelf.gd" id="1_0s458"]
-[ext_resource type="Texture2D" uid="uid://bn1djqtrfgely" path="res://assets/shelf.png" id="2_7ah3f"]
+[ext_resource type="Texture2D" uid="uid://bn1djqtrfgely" path="res://assets/gui/shelf.png" id="2_7ah3f"]
 
 [node name="ItemsDisp" type="Control" unique_id=1491350216 node_paths=PackedStringArray("item_container")]
 layout_mode = 3
-anchors_preset = 0
-offset_top = -170.0
-offset_right = 122.0
-offset_bottom = 170.0
+offset_top = -302.0
+offset_right = 219.0
+offset_bottom = 302.0
 script = ExtResource("1_0s458")
 item_container = NodePath("ItemContainer")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1391487208]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 219.0
+offset_bottom = 604.0
 texture = ExtResource("2_7ah3f")
-expand_mode = 5
 
 [node name="ItemContainer" type="VBoxContainer" parent="." unique_id=35015614]
 layout_mode = 1

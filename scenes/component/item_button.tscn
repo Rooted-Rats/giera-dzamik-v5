@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://ds8v2dnsvmjc2"]
 
 [ext_resource type="Script" uid="uid://cgoxgua5adhxk" path="res://scripts/component/item_button.gd" id="1_h6t5l"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://assets/godot.svg" id="2_4o8tx"]
+[ext_resource type="Texture2D" uid="uid://dgdfteontx8o4" path="res://assets/one_time_item/golden_yapple.png" id="2_4o8tx"]
 [ext_resource type="Script" uid="uid://dgudleo6phnqu" path="res://scripts/component/hover_shaker.gd" id="3_4o8tx"]
 
 [node name="ItemButton" type="Control" unique_id=1382833648 node_paths=PackedStringArray("button", "texture", "shaker")]
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 3
 anchor_right = 0.095000006
-offset_right = 0.5599899
+offset_right = 0.5599823
 offset_bottom = 110.0
 script = ExtResource("1_h6t5l")
 button = NodePath("Button")
@@ -36,7 +36,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 mouse_filter = 1
-theme_type_variation = &"FlatButton"
+theme_type_variation = &"ItemButton"
 autowrap_mode = 3
 
 [node name="HoverShaker" type="Node" parent="." unique_id=100975949]

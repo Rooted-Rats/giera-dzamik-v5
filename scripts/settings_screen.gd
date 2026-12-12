@@ -35,4 +35,7 @@ func _save_settings(was_changed: bool) -> void:
 
 func _exit_tree() -> void:
 	SettingsManager.save_settings()
-	
+
+func _input(event):
+	if event.is_action_pressed("ui_cancel"):
+		GameGlobal.transition.change_screen("res://scenes/screen/main_menu_screen.tscn")
