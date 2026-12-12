@@ -14,6 +14,8 @@ func _ready():
 	all_cards.append(Card.create(18, Card.Suit.Special, Card.Type.Moon, "Decreases its value by 4 for each heart in deck"))
 	all_cards.append(Card.create(-15, Card.Suit.Special, Card.Type.Devil, "Increases its value by 4 for each diamond in deck"))
 	all_cards.append(Card.create(2, Card.Suit.Special, Card.Type.Bird, "Counts as every suit"))
+	all_cards.append(Card.create(PI, Card.Suit.Special, Card.Type.Pi))
+	all_cards.append(Card.create(PI+2.71828182846, Card.Suit.Special, Card.Type.Pie))
 
 func load_shop() -> Array[Card]:
 	var copied = all_cards.duplicate()

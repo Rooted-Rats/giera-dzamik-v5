@@ -16,7 +16,8 @@ enum Type {
 	## Value is decreased by 4 for each diamond in SET
 	Moon,
 	## Value is increased by 4 for each diamond in SET
-	Devil
+	Devil,
+	Pi, Pie
 }
 
 enum Suit {
@@ -77,6 +78,8 @@ func _get_texture() -> Texture2D:
 		Type.Air: return preload("res://assets/card/air.png")
 		Type.Moon: return preload("res://assets/card/moon.png")
 		Type.Devil: return preload("res://assets/card/devil.png")
+		Type.Pi: return preload("res://assets/card/pi.png")
+		Type.Pie: return preload("res://assets/card/pie.png")
 		Type.Normal:
 			if default_value >= -5 and default_value <= 5:
 				return load("res://assets/card/normal/" + val_to_name[default_value] + Suit.find_key(suit).to_lower() + ".png")
