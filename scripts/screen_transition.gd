@@ -38,7 +38,6 @@ func change_screen(
 		return
 
 	_is_transitioning = true
-
 	match transition:
 		Type.NONE: get_tree().change_scene_to_file(scene_path)
 		Type.FADE: await _play_fade(scene_path, duration, accent_color)
