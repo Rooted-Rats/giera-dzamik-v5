@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://bfot37vfj3ffc"]
+
+[ext_resource type="Script" uid="uid://dxec350aovhe8" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_j8gxb"]
+[ext_resource type="Script" uid="uid://b3m6wcihckqlj" path="res://scripts/tutorial/conditions/duel_is.gd" id="2_wx4hh"]
+[ext_resource type="Script" uid="uid://d7ce1tqb75y2" path="res://scripts/tutorial/conditions/duel_won.gd" id="3_fjgvq"]
+[ext_resource type="Script" uid="uid://beic5b5o5dbdq" path="res://scripts/tutorial/steps/forgive_duel_loss_step.gd" id="4_7xj8b"]
+[ext_resource type="Script" uid="uid://daunfmmrqh5pw" path="res://scripts/tutorial/steps/line_step.gd" id="5_xkwo8"]
+[ext_resource type="Script" uid="uid://cwhfga8j27qn5" path="res://scripts/tutorial/tutorial_condition.gd" id="6_pzom7"]
+[ext_resource type="Script" uid="uid://xjxat4lwuwx7" path="res://scripts/tutorial/tutorial_step.gd" id="7_5wbbr"]
+
+[sub_resource type="Resource" id="Resource_enyjq"]
+script = ExtResource("2_wx4hh")
+metadata/_custom_type_script = "uid://b3m6wcihckqlj"
+
+[sub_resource type="Resource" id="Resource_5344t"]
+script = ExtResource("3_fjgvq")
+won = false
+metadata/_custom_type_script = "uid://d7ce1tqb75y2"
+
+[sub_resource type="Resource" id="Resource_4k7bn"]
+script = ExtResource("4_7xj8b")
+metadata/_custom_type_script = "uid://beic5b5o5dbdq"
+
+[sub_resource type="Resource" id="Resource_7tfq7"]
+script = ExtResource("5_xkwo8")
+id = &"l1t9"
+text = "[shake rate=24.0 level=10]YOU LOST?! REALLY!?[/shake] Hang on, let me talk to the casino."
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_86vom"]
+script = ExtResource("5_xkwo8")
+id = &"l1t10"
+text = "Ok. I bribed them and we can go further, so let's go to the shop."
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[resource]
+script = ExtResource("1_j8gxb")
+id = &"l1_duel_lost"
+trigger = "duel_ended"
+conditions = Array[ExtResource("6_pzom7")]([SubResource("Resource_enyjq"), SubResource("Resource_5344t")])
+steps = Array[ExtResource("7_5wbbr")]([SubResource("Resource_4k7bn"), SubResource("Resource_7tfq7"), SubResource("Resource_86vom")])
+metadata/_custom_type_script = "uid://dxec350aovhe8"

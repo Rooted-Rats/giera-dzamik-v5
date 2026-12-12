@@ -58,6 +58,7 @@ func _ready() -> void:
 		chips_container.add_child(node)
 	
 	info_bar.update()
+	Tutorial.notify(&"shop_opened", self)
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel") and cards_preview.view_mode != cards_preview.Mode.SELECT_TWO:

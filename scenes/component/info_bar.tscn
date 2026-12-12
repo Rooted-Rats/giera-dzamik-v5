@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bpbjlqaecxwnb" path="res://assets/round_marker/unknown.png" id="1_mph6p"]
 [ext_resource type="Script" uid="uid://h66vrywtwccw" path="res://scripts/info_bar.gd" id="1_yb4rc"]
 [ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="2_ydu4u"]
+[ext_resource type="Script" uid="uid://den0cdv0ujnbe" path="res://scripts/tutorial/tutorial_anchor.gd" id="3_tanch"]
 
 [node name="InfoBar" type="ColorRect" unique_id=212230576 node_paths=PackedStringArray("round_score_markers", "money_display_label")]
 anchors_preset = 5
@@ -64,5 +65,14 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "CASH: X"
 
+[node name="TutorialAnchor" type="Node" parent="RoundScoreMarkers" unique_id=1099975904]
+script = ExtResource("3_tanch")
+id = &"round_markers"
+
+[node name="TutorialAnchor" type="Node" parent="MoneyDisplay" unique_id=1070302523]
+script = ExtResource("3_tanch")
+id = &"money"
+
 [connection signal="pressed" from="ViewAllCardsBtn" to="." method="_on_view_all_cards_btn_pressed"]
+
 [connection signal="pressed" from="ViewAllCardsBtn" to="ViewAllCardsBtn" method="_on_pressed"]

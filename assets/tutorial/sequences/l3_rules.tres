@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://cr5y48vr8suop"]
+
+[ext_resource type="Script" uid="uid://dxec350aovhe8" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_4g9dp"]
+[ext_resource type="Script" uid="uid://b3m6wcihckqlj" path="res://scripts/tutorial/conditions/duel_is.gd" id="2_29be2"]
+[ext_resource type="Script" uid="uid://4v11g5wcldoo" path="res://scripts/tutorial/conditions/round_is.gd" id="3_26846"]
+[ext_resource type="Script" uid="uid://daunfmmrqh5pw" path="res://scripts/tutorial/steps/line_step.gd" id="4_2i0hz"]
+[ext_resource type="Script" uid="uid://cwhfga8j27qn5" path="res://scripts/tutorial/tutorial_condition.gd" id="5_enthj"]
+[ext_resource type="Script" uid="uid://xjxat4lwuwx7" path="res://scripts/tutorial/tutorial_step.gd" id="6_xjqi3"]
+
+[sub_resource type="Resource" id="Resource_mrcg6"]
+script = ExtResource("2_29be2")
+number = 3
+metadata/_custom_type_script = "uid://b3m6wcihckqlj"
+
+[sub_resource type="Resource" id="Resource_u66mr"]
+script = ExtResource("3_26846")
+metadata/_custom_type_script = "uid://4v11g5wcldoo"
+
+[sub_resource type="Resource" id="Resource_p7q9m"]
+script = ExtResource("4_2i0hz")
+id = &"l3t1"
+text = "Oh yeah, forgot to mention."
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_2uep1"]
+script = ExtResource("4_2i0hz")
+id = &"l3t2"
+text = "The casino likes to cheat and apply some additional DUEL conditions. You know, I guess they have the right considering what you've been doing with those chips."
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[resource]
+script = ExtResource("1_4g9dp")
+id = &"l3_rules"
+conditions = Array[ExtResource("5_enthj")]([SubResource("Resource_mrcg6"), SubResource("Resource_u66mr")])
+steps = Array[ExtResource("6_xjqi3")]([SubResource("Resource_p7q9m"), SubResource("Resource_2uep1")])
+metadata/_custom_type_script = "uid://dxec350aovhe8"

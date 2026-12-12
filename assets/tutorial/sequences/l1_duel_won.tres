@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://bu4vwvufh8djb"]
+
+[ext_resource type="Script" uid="uid://dxec350aovhe8" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_4qmw2"]
+[ext_resource type="Script" uid="uid://b3m6wcihckqlj" path="res://scripts/tutorial/conditions/duel_is.gd" id="2_o4mvn"]
+[ext_resource type="Script" uid="uid://d7ce1tqb75y2" path="res://scripts/tutorial/conditions/duel_won.gd" id="3_hym4l"]
+[ext_resource type="Script" uid="uid://daunfmmrqh5pw" path="res://scripts/tutorial/steps/line_step.gd" id="4_zfkki"]
+[ext_resource type="Script" uid="uid://cwhfga8j27qn5" path="res://scripts/tutorial/tutorial_condition.gd" id="5_bj3j4"]
+[ext_resource type="Script" uid="uid://xjxat4lwuwx7" path="res://scripts/tutorial/tutorial_step.gd" id="6_wj99i"]
+
+[sub_resource type="Resource" id="Resource_wxfog"]
+script = ExtResource("2_o4mvn")
+metadata/_custom_type_script = "uid://b3m6wcihckqlj"
+
+[sub_resource type="Resource" id="Resource_4a4wf"]
+script = ExtResource("3_hym4l")
+metadata/_custom_type_script = "uid://d7ce1tqb75y2"
+
+[sub_resource type="Resource" id="Resource_1vfz3"]
+script = ExtResource("4_zfkki")
+id = &"l1t11"
+text = "Congrats! Your first win I presume. Now, let me take you to the best part about being here. Shopping!"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[resource]
+script = ExtResource("1_4qmw2")
+id = &"l1_duel_won"
+trigger = "duel_ended"
+conditions = Array[ExtResource("5_bj3j4")]([SubResource("Resource_wxfog"), SubResource("Resource_4a4wf")])
+steps = Array[ExtResource("6_wj99i")]([SubResource("Resource_1vfz3")])
+metadata/_custom_type_script = "uid://dxec350aovhe8"

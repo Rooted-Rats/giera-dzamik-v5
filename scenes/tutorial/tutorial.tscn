@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://cr46b4v7el6cb"]
+
+[ext_resource type="Script" uid="uid://bigvxd0eeo6gk" path="res://scripts/tutorial/tutorial_runner.gd" id="1_runr8"]
+[ext_resource type="Resource" uid="uid://ddf1cm2a4lov7" path="res://assets/tutorial/tutorial_config.tres" id="2_cfg4t"]
+[ext_resource type="Script" uid="uid://4gb7e1xjo2mk" path="res://scripts/tutorial/ui/tutorial_overlay.gd" id="3_ovl2k"]
+[ext_resource type="Shader" uid="uid://o50m13rc7n3l" path="res://assets/shader/tutorial_spotlight.gdshader" id="4_shd7q"]
+[ext_resource type="Script" uid="uid://dkd0h8w3fds6t" path="res://scripts/tutorial/ui/tutorial_spotlight.gd" id="5_spt3m"]
+[ext_resource type="Script" uid="uid://bt3fx8d7nne28" path="res://scripts/tutorial/ui/tutorial_dialogue_box.gd" id="6_dlg9x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spt3m"]
+shader = ExtResource("4_shd7q")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box01"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.1, 0.1, 0.12, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Tutorial" type="Node" unique_id=1846203917 node_paths=PackedStringArray("overlay")]
+script = ExtResource("1_runr8")
+config = ExtResource("2_cfg4t")
+overlay = NodePath("Overlay")
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=402785119 node_paths=PackedStringArray("spotlight", "dialogue_box")]
+layer = 50
+script = ExtResource("3_ovl2k")
+spotlight = NodePath("Spotlight")
+dialogue_box = NodePath("DialogueBox")
+
+[node name="Spotlight" type="ColorRect" parent="Overlay" unique_id=1559310208]
+material = SubResource("ShaderMaterial_spt3m")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_spt3m")
+
+[node name="DialogueBox" type="Control" parent="Overlay" unique_id=977315642 node_paths=PackedStringArray("panel", "text_label", "name_label", "portrait", "continue_hint", "skip_button")]
+offset_right = 900.0
+offset_bottom = 150.0
+script = ExtResource("6_dlg9x")
+panel = NodePath("Panel")
+text_label = NodePath("Panel/Row/Body/Text")
+name_label = NodePath("Panel/Row/Body/Name")
+portrait = NodePath("Panel/Row/Portrait")
+continue_hint = NodePath("Panel/Row/Body/Footer/ContinueHint")
+skip_button = NodePath("Panel/Row/Body/Footer/SkipButton")
+
+[node name="Panel" type="PanelContainer" parent="Overlay/DialogueBox" unique_id=1203398361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_box01")
+
+[node name="Row" type="HBoxContainer" parent="Overlay/DialogueBox/Panel" unique_id=1418806227]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Portrait" type="TextureRect" parent="Overlay/DialogueBox/Panel/Row" unique_id=1980254577]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Body" type="VBoxContainer" parent="Overlay/DialogueBox/Panel/Row" unique_id=736301935]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Overlay/DialogueBox/Panel/Row/Body" unique_id=607392451]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "???"
+
+[node name="Text" type="RichTextLabel" parent="Overlay/DialogueBox/Panel/Row/Body" unique_id=1655187340]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="Footer" type="HBoxContainer" parent="Overlay/DialogueBox/Panel/Row/Body" unique_id=1655902114]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SkipButton" type="Button" parent="Overlay/DialogueBox/Panel/Row/Body/Footer" unique_id=1092455776]
+layout_mode = 2
+focus_mode = 0
+text = "Skip tutorial"
+flat = true
+
+[node name="ContinueHint" type="Label" parent="Overlay/DialogueBox/Panel/Row/Body/Footer" unique_id=1330717702]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "click to continue"
+horizontal_alignment = 2

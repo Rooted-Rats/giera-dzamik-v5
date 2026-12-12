@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://dk2mrbi8gsyl7"]
+
+[ext_resource type="Script" uid="uid://dxec350aovhe8" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_9ri19"]
+[ext_resource type="Script" uid="uid://b3m6wcihckqlj" path="res://scripts/tutorial/conditions/duel_is.gd" id="2_jfljo"]
+[ext_resource type="Script" uid="uid://4v11g5wcldoo" path="res://scripts/tutorial/conditions/round_is.gd" id="3_saj08"]
+[ext_resource type="Script" uid="uid://daunfmmrqh5pw" path="res://scripts/tutorial/steps/line_step.gd" id="4_39zzz"]
+[ext_resource type="Script" uid="uid://cwhfga8j27qn5" path="res://scripts/tutorial/tutorial_condition.gd" id="5_men2k"]
+[ext_resource type="Script" uid="uid://xjxat4lwuwx7" path="res://scripts/tutorial/tutorial_step.gd" id="6_hvdga"]
+
+[sub_resource type="Resource" id="Resource_r0wyo"]
+script = ExtResource("2_jfljo")
+metadata/_custom_type_script = "uid://b3m6wcihckqlj"
+
+[sub_resource type="Resource" id="Resource_oa5lq"]
+script = ExtResource("3_saj08")
+number = 2
+metadata/_custom_type_script = "uid://4v11g5wcldoo"
+
+[sub_resource type="Resource" id="Resource_xui6d"]
+script = ExtResource("4_39zzz")
+id = &"l1t7"
+text = "At the beginning of each round you make yourself a SET. A smaller deck made of 11 cards from your main deck that you use only during this round. If your SET runs out you cannot draw cards anymore."
+highlight = &"set_preview"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[sub_resource type="Resource" id="Resource_zg4zd"]
+script = ExtResource("4_39zzz")
+id = &"l1t8"
+text = "The cards you see will make your new SET, but you can re-roll them by clicking on them and clicking \"continue\"."
+highlight = &"set_preview"
+metadata/_custom_type_script = "uid://daunfmmrqh5pw"
+
+[resource]
+script = ExtResource("1_9ri19")
+id = &"l1_set"
+conditions = Array[ExtResource("5_men2k")]([SubResource("Resource_r0wyo"), SubResource("Resource_oa5lq")])
+steps = Array[ExtResource("6_hvdga")]([SubResource("Resource_xui6d"), SubResource("Resource_zg4zd")])
+metadata/_custom_type_script = "uid://dxec350aovhe8"

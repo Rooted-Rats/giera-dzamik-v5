@@ -10,6 +10,8 @@ var max_cap_bonus := 0
 var hand_value_bonus := 0
 var _choosing_hand_card := false
 var _standing := false
+var _actions_enabled := false
+var _forced_draws: Array[Card] = []
 var min_score: int
 var chips_activated_this_round := 0.0
 
@@ -43,6 +45,30 @@ func _ready():
 	cards_preview.show_cards(player_set, CardsPreview.Mode.REROLL)
 	_update_score()
 	_set_actions_enabled(false)
+	Tutorial.gates_changed.connect(_refresh_actions)
+	Tutorial.notify(&"round_started", self)
+
+func skip_reroll() -> void:
+	_reroll_cards_pressed()
+
+func force_draws(values: Array[int]) -> void:
+	for value in values:
+		var card := _bring_into_set(value)
+		if card != null:
+			_forced_draws.append(card)
+
+func _bring_into_set(value: int) -> Card:
+	var is_free := func(c: Card) -> bool:
+		return c.special_type == Card.Type.Normal and c.get_value() == value and c not in _forced_draws
+	var in_set := player_set.filter(is_free)
+	if not in_set.is_empty():
+		return in_set[0]
+	var in_deck := PlayerData.player_deck.filter(func(c: Card) -> bool: return c not in player_set and is_free.call(c))
+	if in_deck.is_empty():
+		return null
+	player_set.erase(player_set.filter(func(c: Card) -> bool: return c not in _forced_draws).pick_random())
+	player_set.append(in_deck[0])
+	return in_deck[0]
 
 func _reroll_cards_pressed():
 	early_reroll_view.visible = false
@@ -73,9 +99,9 @@ func hit(card_comparator: Callable = Callable()):
 	cards.shuffle()
 	if card_comparator.is_valid():
 		cards.sort_custom(card_comparator)
-	var card: Card = cards[0]
+	var card: Card = _forced_draws.pop_front() if not _forced_draws.is_empty() else cards[0]
 	player_set.erase(card)
-	hit_button.disabled = player_set.is_empty()
+	_refresh_actions()
 
 	# Let the hand lay out the card without copying its internal preview offsets.
 	var drawn_card: Card = card.duplicate()
@@ -85,6 +111,7 @@ func hit(card_comparator: Callable = Callable()):
 	drawn_card.show_value(drawn_card.get_value())
 	drawn_card.shaker.shake(-2)
 	_update_score()
+	Tutorial.notify(&"card_drawn", self, {"score": score})
 	await drawn_card.hit(self)
 
 func stand():
@@ -226,10 +253,16 @@ func _cancel_hand_choice() -> void:
 		hand_card_chosen.emit(null)
 
 func _set_actions_enabled(enabled: bool) -> void:
-	hit_button.disabled = not enabled or player_set.is_empty()
-	stand_button.disabled = not enabled
-	item_shelf.set_enabled(enabled)
-	
+	_actions_enabled = enabled
+	_refresh_actions()
+
+func _refresh_actions() -> void:
+	hit_button.disabled = not _allowed(TutorialRunner.GameAction.HIT) or player_set.is_empty()
+	stand_button.disabled = not _allowed(TutorialRunner.GameAction.STAND)
+	item_shelf.set_enabled(_allowed(TutorialRunner.GameAction.ITEMS))
+
+func _allowed(action: TutorialRunner.GameAction) -> bool:
+	return _actions_enabled and Tutorial.allows(action)
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):

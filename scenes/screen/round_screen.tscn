@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://djqcintoumwyg" path="res://assets/main_theme.tres" id="4_m83j4"]
 [ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="5_anx5q"]
 [ext_resource type="PackedScene" uid="uid://st0a4ua3q6v4" path="res://scenes/component/item_shelf.tscn" id="6_l6d64"]
+[ext_resource type="Script" uid="uid://den0cdv0ujnbe" path="res://scripts/tutorial/tutorial_anchor.gd" id="5_tanch"]
 
 [sub_resource type="Gradient" id="Gradient_34yy6"]
 offsets = PackedFloat32Array(0, 0.0882353, 0.34162897, 0.45022625, 0.61312217, 0.7760181, 0.84841627)
@@ -278,6 +279,30 @@ transition_type = 0
 
 [node name="CardsPreview" parent="." unique_id=1504670242 instance=ExtResource("3_34yy6")]
 layout_mode = 1
+
+[node name="TutorialAnchor" type="Node" parent="CasinoSideDisp" unique_id=1071477686]
+script = ExtResource("5_tanch")
+id = &"casino_target"
+
+[node name="TutorialAnchor" type="Node" parent="ScoreDisp" unique_id=1959167398]
+script = ExtResource("5_tanch")
+id = &"score"
+
+[node name="TutorialAnchor" type="Node" parent="HitButton" unique_id=1302102035]
+script = ExtResource("5_tanch")
+id = &"hit"
+
+[node name="TutorialAnchor" type="Node" parent="StandBtn" unique_id=1940099285]
+script = ExtResource("5_tanch")
+id = &"stand"
+
+[node name="TutorialAnchor" type="Node" parent="EarlyRerollView/ContinueToGameBtn" unique_id=2084727110]
+script = ExtResource("5_tanch")
+id = &"reroll_continue"
+
+[node name="TutorialAnchor" type="Node" parent="CardsPreview" unique_id=1777652994]
+script = ExtResource("5_tanch")
+id = &"set_preview"
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HandChoicePrompt/FinishBtn" to="." method="_cancel_hand_choice"]
