@@ -104,7 +104,7 @@ func get_value() -> float:
 
 func _suit_cnt_in_deck(card_suit: Suit) -> int:
 	return PlayerData.player_deck.reduce(
-		func(total: int, card: Card) -> int: return total + 1 if card.has_suit(card_suit) else 0,
+		func(total: int, card: Card) -> int: return total + 1 if card.has_suit(card_suit) else total,
 		0
 	)
 
