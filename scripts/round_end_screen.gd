@@ -12,6 +12,10 @@ var busted: bool
 signal on_round_screen_finished(roundstate: GameGlobal.RoundState)
 
 const ROUNDENDSCREENSCENE = preload("res://scenes/screen/round_end_screen.tscn")
+const WIN_GOLD := Color("#ffd447")
+const WIN_PINK := Color("#ff63ce")
+const LOST_LAVENDER := Color("#baa1ff")
+const BUST_ORANGE := Color("#ff7540")
 
 static func create(temp_roundstate: GameGlobal.RoundState, temp_score: float, temp_busted: bool, round_screen: RoundScreen):
 	var screen := ROUNDENDSCREENSCENE.instantiate() as RoundEndScreen
@@ -25,48 +29,64 @@ static func create(temp_roundstate: GameGlobal.RoundState, temp_score: float, te
 func _run() -> void:
 	var goal = GameGlobal.DUEL_GOALS[GameGlobal.current_duel_idx]
 	if score == int(score): score = int(score)
+	score_label.hide()
 	if not busted:
 		score_label.text = str(score) + " VS " + str(goal)
 		match roundstate:
 			GameGlobal.RoundState.WON:
 				main_label.text = "WIN!"
-				_shake_won(main_label)
+				_animate_win()
 			GameGlobal.RoundState.LOST:
 				main_label.text = "LOST!"
-				_shake_lost(main_label, false)
+				_animate_loss()
 	else:
 		main_label.text = "BUST!"
-		_shake_lost(main_label, true)
 		score_label.text = str(score) + " > " + str(goal)
+		_animate_bust()
 
 func _on_timer_timeout() -> void:
 	on_round_screen_finished.emit(roundstate)
 	queue_free()
 
-func _start_shake(object: Node, animation_step: float = 0.05, animation_angle: float = deg_to_rad(4.0)) -> void:
-	object.pivot_offset = object.size * 0.25
-	
-	var shake_tween = create_tween()
-	shake_tween.tween_property(object, "global_position", object.global_position + Vector2(-10, 0), animation_step).set_trans(Tween.TRANS_SINE)
-	shake_tween.tween_property(object, "rotation", -animation_angle, animation_step)
-	shake_tween.tween_property(object, "rotation", -animation_angle * 0.5, animation_step)
-	shake_tween.tween_property(object, "rotation", 0.0, animation_step)
+func _animate_win() -> void:
+	var animation := create_tween()
+	_set_text_pose(main_label, Vector2(1.65, 1.35), -12.0, WIN_GOLD)
+	_queue_text_pose(animation, 0.06, main_label, Vector2(0.94, 1.24), 8.0, WIN_PINK)
+	_queue_text_pose(animation, 0.06, main_label, Vector2(1.30, 1.04), -5.0, WIN_GOLD)
+	_queue_text_pose(animation, 0.07, main_label, Vector2(1.15, 1.15), -3.0, WIN_GOLD)
+	_queue_text_pose(animation, 0.06, score_label, Vector2(1.16, 1.16), 0.0, Color.WHITE)
+	animation.tween_callback(score_label.show)
+	_queue_text_pose(animation, 0.05, score_label, Vector2.ONE, 0.0, Color.WHITE)
 
-func _shake_won(object: Node) -> void:
-	object.global_position -= Vector2(0, 20)
-	object.pivot_offset = object.size * 0.25
-	object.modulate = Color(1.0, 1.0, 1.0, 0.196)
-	
-	var shake_tween = create_tween()
-	shake_tween.tween_property(object, "global_position", object.global_position - Vector2(0, -20), 0.05).set_trans(Tween.TRANS_QUAD)
-	shake_tween.tween_property(object, "rotation", -deg_to_rad(3.0) * 0.5, 0.05)
-	shake_tween.tween_property(object, "modulate:a", 1, 0.02).set_trans(Tween.TRANS_EXPO)
+func _animate_loss() -> void:
+	var animation := create_tween()
+	_set_text_pose(main_label, Vector2(1.08, 1.20), -6.0, LOST_LAVENDER)
+	_queue_text_pose(animation, 0.07, main_label, Vector2(1.32, 0.65), 14.0, LOST_LAVENDER)
+	_queue_text_pose(animation, 0.07, main_label, Vector2(0.92, 0.98), -8.0, LOST_LAVENDER)
+	_queue_text_pose(animation, 0.06, main_label, Vector2.ONE, 6.0, LOST_LAVENDER)
+	_queue_text_pose(animation, 0.06, score_label, Vector2(1.16, 1.16), 0.0, Color.WHITE)
+	animation.tween_callback(score_label.show)
+	_queue_text_pose(animation, 0.05, score_label, Vector2.ONE, 0.0, Color.WHITE)
 
-func _shake_lost(object: Node, explosion: bool) -> void:
-	if explosion:
-		explosion_scene.play()
-	object.pivot_offset = object.size * 0.25
-	
-	var shake_tween = create_tween()
-	shake_tween.tween_property(object, "rotation", deg_to_rad(15.0), 1).set_trans(Tween.TRANS_EXPO)
- 
+func _animate_bust() -> void:
+	var animation := create_tween()
+	explosion_scene.play()
+	_set_text_pose(main_label, Vector2(0.78, 0.86), 0.0, BUST_ORANGE)
+	var impact_delay := 1.0 / explosion_scene.sprite_frames.get_animation_speed(explosion_scene.animation)
+	_queue_text_pose(animation, impact_delay, main_label, Vector2(1.75, 1.40), 13.0, Color.WHITE)
+	_queue_text_pose(animation, 0.06, main_label, Vector2(1.34, 0.76), -12.0, BUST_ORANGE)
+	_queue_text_pose(animation, 0.06, main_label, Vector2(1.05, 1.20), 7.0, BUST_ORANGE)
+	_queue_text_pose(animation, 0.06, main_label, Vector2(1.12, 1.12), -4.0, BUST_ORANGE)
+	_queue_text_pose(animation, 0.06, score_label, Vector2(1.16, 1.16), 0.0, Color.WHITE)
+	animation.tween_callback(score_label.show)
+	_queue_text_pose(animation, 0.05, score_label, Vector2.ONE, 0.0, Color.WHITE)
+
+func _queue_text_pose(animation: Tween, delay: float, label: Label, label_scale: Vector2, angle: float, label_color: Color) -> void:
+	animation.tween_interval(delay)
+	animation.tween_callback(_set_text_pose.bind(label, label_scale, angle, label_color))
+
+func _set_text_pose(label: Label, label_scale: Vector2, angle: float, label_color: Color) -> void:
+	label.pivot_offset = label.size * 0.5
+	label.scale = label_scale
+	label.rotation_degrees = angle
+	label.self_modulate = label_color
