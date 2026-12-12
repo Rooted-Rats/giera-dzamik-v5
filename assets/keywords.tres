@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="KeywordList" format=3 uid="uid://c5omyuxfdgj0v"]
+
+[ext_resource type="Script" uid="uid://ddbh12ibk4853" path="res://scripts/hover/keyword.gd" id="1_ujzde"]
+[ext_resource type="Script" uid="uid://dmx51a7gq27w5" path="res://scripts/hover/keyword_list.gd" id="2_8gxd6"]
+
+[sub_resource type="Resource" id="Resource_ncf10"]
+script = ExtResource("1_ujzde")
+title = "SCORE"
+color = Color(1, 0.65, 0.3, 1)
+metadata/_custom_type_script = "uid://ddbh12ibk4853"
+
+[sub_resource type="Resource" id="Resource_epf91"]
+script = ExtResource("1_ujzde")
+title = "CAP"
+aliases = PackedStringArray("MAX CAP")
+color = Color(1, 0.45, 0.45, 1)
+metadata/_custom_type_script = "uid://ddbh12ibk4853"
+
+[sub_resource type="Resource" id="Resource_dhodz"]
+script = ExtResource("1_ujzde")
+title = "HAND VALUE"
+color = Color(1, 0.88, 0.4, 1)
+metadata/_custom_type_script = "uid://ddbh12ibk4853"
+
+[sub_resource type="Resource" id="Resource_doc9i"]
+script = ExtResource("1_ujzde")
+title = "SET"
+color = Color(0.45, 0.75, 1, 1)
+metadata/_custom_type_script = "uid://ddbh12ibk4853"
+
+[sub_resource type="Resource" id="Resource_s0j8h"]
+script = ExtResource("1_ujzde")
+title = "SET SIZE"
+color = Color(0.45, 0.75, 1, 1)
+metadata/_custom_type_script = "uid://ddbh12ibk4853"
+
+[sub_resource type="Resource" id="Resource_t9lgm"]
+script = ExtResource("1_ujzde")
+title = "DUEL"
+color = Color(0.8, 0.6, 1, 1)
+metadata/_custom_type_script = "uid://ddbh12ibk4853"
+
+[sub_resource type="Resource" id="Resource_xg9ed"]
+script = ExtResource("1_ujzde")
+title = "HIT"
+color = Color(0.45, 0.9, 0.5, 1)
+metadata/_custom_type_script = "uid://ddbh12ibk4853"
+
+[sub_resource type="Resource" id="Resource_n581u"]
+script = ExtResource("1_ujzde")
+title = "STAND"
+color = Color(1, 0.55, 0.8, 1)
+metadata/_custom_type_script = "uid://ddbh12ibk4853"
+
+[sub_resource type="Resource" id="Resource_33xtp"]
+script = ExtResource("1_ujzde")
+title = "THROW OUT"
+color = Color(1, 0.6, 0.35, 1)
+metadata/_custom_type_script = "uid://ddbh12ibk4853"
+
+[resource]
+script = ExtResource("2_8gxd6")
+entries = Array[ExtResource("1_ujzde")]([SubResource("Resource_ncf10"), SubResource("Resource_epf91"), SubResource("Resource_dhodz"), SubResource("Resource_doc9i"), SubResource("Resource_s0j8h"), SubResource("Resource_t9lgm"), SubResource("Resource_xg9ed"), SubResource("Resource_n581u"), SubResource("Resource_33xtp")])
+metadata/_custom_type_script = "uid://dmx51a7gq27w5"

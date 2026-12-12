@@ -11,7 +11,7 @@ signal clicked(chip_node: LuckyChipNode)
 func _ready():
 	texture_button.texture_normal = chip.texture
 	price_label.text = "BUY FOR €" + str(chip.price)
-	texture_button.tooltip_text = chip.title + "\n" + chip.description
+	Hover.attach(texture_button, func() -> HoverInfo: return chip.hover_info())
 
 func _on_pressed():
 	clicked.emit(self)

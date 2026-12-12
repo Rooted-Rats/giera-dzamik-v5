@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://daljv144myvt5"]
+
+[ext_resource type="Script" uid="uid://hf6a6gwv61ia" path="res://scripts/hover/hover_layer.gd" id="1_hlay3"]
+[ext_resource type="Resource" uid="uid://c5omyuxfdgj0v" path="res://assets/keywords.tres" id="2_gls0r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.11, 0.14, 0.18, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.46, 0.55, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+content_margin_left = 5.0
+content_margin_right = 5.0
+bg_color = Color(0.95, 0.8, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sep"]
+color = Color(0.38, 0.46, 0.55, 1)
+thickness = 1
+
+[sub_resource type="Theme" id="Theme_hover"]
+HSeparator/styles/separator = SubResource("StyleBoxLine_sep")
+HoverBadge/base_type = &"PanelContainer"
+HoverBadge/styles/panel = SubResource("StyleBoxFlat_badge")
+HoverBadgeValue/base_type = &"Label"
+HoverBadgeValue/colors/font_color = Color(0.11, 0.14, 0.18, 1)
+HoverBadgeValue/font_sizes/font_size = 15
+HoverFlavor/base_type = &"Label"
+HoverFlavor/colors/font_color = Color(0.6, 0.64, 0.7, 1)
+HoverFlavor/font_sizes/font_size = 11
+HoverPanel/base_type = &"PanelContainer"
+HoverPanel/styles/panel = SubResource("StyleBoxFlat_panel")
+HoverText/base_type = &"RichTextLabel"
+HoverText/colors/default_color = Color(0.92, 0.93, 0.95, 1)
+HoverText/font_sizes/normal_font_size = 13
+HoverTitle/base_type = &"Label"
+HoverTitle/colors/font_color = Color(0.95, 0.8, 0.4, 1)
+HoverTitle/font_sizes/font_size = 15
+
+[node name="Hover" type="CanvasLayer" unique_id=1590432861 node_paths=PackedStringArray("panel", "badge", "badge_label", "title_label", "header_line", "description_label", "flavor_box", "flavor_label")]
+layer = 40
+script = ExtResource("1_hlay3")
+keyword_list = ExtResource("2_gls0r")
+panel = NodePath("Panel")
+badge = NodePath("Panel/Content/Header/Badge")
+badge_label = NodePath("Panel/Content/Header/Badge/Value")
+title_label = NodePath("Panel/Content/Header/Title")
+header_line = NodePath("Panel/Content/HeaderLine")
+description_label = NodePath("Panel/Content/Description")
+flavor_box = NodePath("Panel/Content/Flavor")
+flavor_label = NodePath("Panel/Content/Flavor/Text")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=310298457]
+custom_minimum_size = Vector2(220, 0)
+offset_right = 220.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme = SubResource("Theme_hover")
+theme_type_variation = &"HoverPanel"
+
+[node name="Content" type="VBoxContainer" parent="Panel" unique_id=1922634790]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Panel/Content" unique_id=702159334]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Badge" type="PanelContainer" parent="Panel/Content/Header" unique_id=1478859021]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HoverBadge"
+
+[node name="Value" type="Label" parent="Panel/Content/Header/Badge" unique_id=95231870]
+layout_mode = 2
+theme_type_variation = &"HoverBadgeValue"
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Panel/Content/Header" unique_id=1665170283]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HoverTitle"
+text = "Title"
+autowrap_mode = 3
+
+[node name="HeaderLine" type="HSeparator" parent="Panel/Content" unique_id=1236607548]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Description" type="RichTextLabel" parent="Panel/Content" unique_id=2010478221]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HoverText"
+bbcode_enabled = true
+text = "Description"
+fit_content = true
+scroll_active = false
+
+[node name="Flavor" type="VBoxContainer" parent="Panel/Content" unique_id=1186045390]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="FlavorLine" type="HSeparator" parent="Panel/Content/Flavor" unique_id=455839916]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Panel/Content/Flavor" unique_id=1910386925]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_type_variation = &"HoverFlavor"
+text = "Flavor"
+autowrap_mode = 3

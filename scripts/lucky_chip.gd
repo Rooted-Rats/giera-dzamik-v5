@@ -3,6 +3,7 @@ extends Resource
 
 @export var title: String = "the chippest chip of all chips"
 @export var description: String = "Chipi chipi chapa chapa Dubi dubi daba daba Mágico mi dubi dubi Boom boom boom boom boom!"
+@export_multiline var flavor: String
 @export var texture: Texture2D = preload("res://assets/chip/chip_placeholder.png")
 @export var conditions: Array[LuckyChipCondition]
 @export var modifiers: Array[LuckyChipModifier]
@@ -29,6 +30,9 @@ func modified_score(score: float, card: Card, round_data: RoundScreen, card_scor
 		for callback in chip.callbacks:
 			callback.other_chip_post_score(self)
 	return result
+
+func hover_info() -> HoverInfo:
+	return HoverInfo.new(title, description, flavor)
 
 func on_buy():
 	for callback in callbacks:

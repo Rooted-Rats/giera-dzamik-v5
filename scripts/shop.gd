@@ -38,6 +38,8 @@ func _ready() -> void:
 	
 	upgrade_option_button_1.text = upgrade_option_1.title
 	upgrade_option_button_2.text = upgrade_option_2.title
+	Hover.attach(upgrade_option_button_1, upgrade_option_1.hover_info)
+	Hover.attach(upgrade_option_button_2, upgrade_option_2.hover_info)
 	
 	available_cards.append_array(CardsRegistry.load_shop().map(func(card): return card.duplicate()))
 	for card in available_cards:

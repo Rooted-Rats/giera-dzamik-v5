@@ -9,7 +9,6 @@ const SCENE: PackedScene = preload("uid://ds8v2dnsvmjc2")
 
 var item: OneTimeItem
 var round_screen: RoundScreen
-var tooltip: Tooltip
 
 static func create(for_item: OneTimeItem, for_round_screen: RoundScreen) -> ItemButton:
 	var instance: ItemButton = SCENE.instantiate()
@@ -21,18 +20,9 @@ func _ready() -> void:
 	if item.texture != null:
 		texture.texture = item.texture
 	else:
-		button.text = item.title	
+		button.text = item.title
+	Hover.attach(button, item.hover_info)
 	
-func _on_mouse_entered() -> void:
-	tooltip = Tooltip.create("%s\n%s" % [item.title, item.description], self)
-	add_child(tooltip)
-	tooltip.show_tooltip()
-
-func _on_mouse_exited() -> void:
-	if tooltip == null:
-		return
-	tooltip.hide_tooltip()
-	tooltip = null
 
 func _on_pressed() -> void:
 	if round_screen._standing or round_screen._choosing_hand_card:

@@ -43,9 +43,8 @@ const val_to_name := { - 5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "n
 @export var suit: Suit
 ## Round-local value modifier used by cards such as Air and Earth.
 var temporary_round_bonus := 0.0
-var description: String
-
-var tooltip: Tooltip
+@export_multiline var description: String
+@export_multiline var flavor: String
 
 @export var selectable := false
 
@@ -59,6 +58,7 @@ func _ready():
 	main_texture.texture = _get_texture()
 	price_label.text = "BUY FOR €" + str(get_price())
 	value_marker.hide()
+	Hover.attach(self, hover_info)
 
 func _enter_tree() -> void:
 	if get_parent().get_parent() is CardsPreview:
@@ -80,6 +80,20 @@ func _get_texture() -> Texture2D:
 			if default_value >= -5 and default_value <= 5:
 				return load("res://assets/card/normal/" + val_to_name[default_value] + Suit.find_key(suit).to_lower() + ".png")
 	return preload("res://assets/godot.svg")
+
+func hover_info() -> HoverInfo:
+	if description.is_empty() and flavor.is_empty():
+		return null
+	return HoverInfo.new(display_name(), description, flavor, _format_value(get_value()))
+
+func display_name() -> String:
+	match special_type:
+		Type.Normal: return "%s of %ss" % [_format_value(default_value), Suit.find_key(suit)]
+		Type.UnoPlus2: return "Uno +2"
+		_: return Type.find_key(special_type)
+
+static func _format_value(value: float) -> String:
+	return str(round(value * 100) / 100).trim_suffix(".0")
 
 func get_value() -> float:
 	var value := default_value
@@ -139,9 +153,7 @@ static func create(card_value: float, card_suit: Suit, card_type: Type = Type.No
 	card.default_value = card_value
 	card.special_type = card_type
 	card.suit = card_suit
-	if desc.length() > 0:
-		card.description = "Base value: " + str(card_value) + "\n" + desc
-
+	card.description = desc
 	return card
 
 func _on_gui_input(event: InputEvent):
@@ -151,22 +163,8 @@ func _on_gui_input(event: InputEvent):
 		AudioPlayer.play_card_click()
 		clicked.emit(self)
 
-func _on_mouse_exited() -> void:
-	if tooltip == null:
-		return
-	tooltip.hide_tooltip()
-	tooltip = null
-
-func _on_mouse_entered() -> void:
-	if description.length() == 0:
-		return
-	tooltip = Tooltip.create(description, self)
-	add_child(tooltip)
-	tooltip.show_tooltip()
-
-
 func show_value(value: float) -> void:
-	value_label.text = str(round(value * 100) / 100).trim_suffix(".0")
+	value_label.text = _format_value(value)
 	value_marker.show()
 
 func play_chip_impact(value: float) -> void:
