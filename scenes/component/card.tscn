@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://cew3moplw6nex" path="res://scripts/card.gd" id="2_6u4wf"]
 [ext_resource type="Texture2D" uid="uid://bxv1jwy2i25nr" path="res://assets/card_value_marker.png" id="2_c7wqm"]
 [ext_resource type="Texture2D" uid="uid://vwitn6eoni" path="res://assets/card/card_cross.png" id="3_c7wqm"]
+[ext_resource type="Script" uid="uid://dgudleo6phnqu" path="res://scripts/component/hover_shaker.gd" id="4_c7wqm"]
 
-[node name="Card" type="BoxContainer" unique_id=30858488 node_paths=PackedStringArray("price_label", "cross", "main_texture", "value_label", "value_marker", "artwork")]
+[node name="Card" type="BoxContainer" unique_id=30858488 node_paths=PackedStringArray("price_label", "cross", "main_texture", "value_label", "value_marker", "shaker")]
 custom_minimum_size = Vector2(100, 170)
 custom_maximum_size = Vector2(100, 300)
 offset_right = 100.0
@@ -19,7 +20,12 @@ cross = NodePath("ArtworkSlot/Artwork/Cross")
 main_texture = NodePath("ArtworkSlot/Artwork/Card")
 value_label = NodePath("ValueMarker/Label")
 value_marker = NodePath("ValueMarker")
-artwork = NodePath("ArtworkSlot/Artwork")
+shaker = NodePath("HoverShaker")
+
+[node name="HoverShaker" type="Node" parent="." unique_id=2147478547 node_paths=PackedStringArray("_target")]
+script = ExtResource("4_c7wqm")
+_target = NodePath("../ArtworkSlot/Artwork")
+metadata/_custom_type_script = "uid://dgudleo6phnqu"
 
 [node name="ValueMarker" type="CenterContainer" parent="." unique_id=1594956571]
 layout_mode = 2

@@ -26,19 +26,17 @@ enum Suit {
 }
 
 signal clicked(card: Card)
-const animation_angle := deg_to_rad(4.0)
-const animation_step := 0.05
 
-const val_to_name := {-5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "negtwo", -1.: "negace", 1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five", 6.: "six", 7.: "seven", 8.: "eight", 0.25: "fourth", 0.33: "third", 0.5: "half"}
+const val_to_name := { - 5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "negtwo", -1.: "negace", 1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five", 6.: "six", 7.: "seven", 8.: "eight", 0.25: "fourth", 0.33: "third", 0.5: "half"}
 
-var _shake_tween: Tween
+
 
 @export var price_label: Label
 @export var cross: TextureRect
 @export var main_texture: TextureRect
 @export var value_label: Label
 @export var value_marker: Container
-@export var artwork: Control
+@export var shaker: HoverShaker
 
 @export var default_value: float
 @export var special_type: Type
@@ -151,7 +149,7 @@ static func create(card_value: float, card_suit: Suit, card_type: Type = Type.No
 func _on_gui_input(event: InputEvent):
 	if selectable and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		selected = not selected
-		_start_shake()
+		shaker.shake()
 		AudioPlayer.play_card_click()
 		clicked.emit(self)
 
@@ -171,8 +169,6 @@ func _on_mouse_exited() -> void:
 	remove_child(t)
 
 func _on_mouse_entered() -> void:
-	AudioPlayer.play_ui_hover()
-	_start_shake()
 	if description.length() == 0:
 		return
 	tooltip = tooltip_scene.instantiate()
@@ -186,20 +182,11 @@ func _on_mouse_entered() -> void:
 	tween.tween_property(control, "modulate:a", 1, 0.2)
 	add_child(tooltip)
 
-func _start_shake(amp: float = 1.0) -> void:
-	if _shake_tween and _shake_tween.is_running():
-		_shake_tween.kill()
-	artwork.pivot_offset = size * 0.5
-	_shake_tween = create_tween()
-	_shake_tween.tween_property(artwork, "rotation", animation_angle * amp, animation_step)
-	_shake_tween.tween_property(artwork, "rotation", -animation_angle * amp, animation_step)
-	_shake_tween.tween_property(artwork, "rotation", -animation_angle * 0.5 * amp, animation_step)
-	_shake_tween.tween_property(artwork, "rotation", 0.0, animation_step)
 
 func show_value(value: float) -> void:
-	value_label.text = str(round(value*100)/100).trim_suffix(".0")
+	value_label.text = str(round(value * 100) / 100).trim_suffix(".0")
 	value_marker.show()
 
 func play_chip_impact(value: float) -> void:
 	show_value(value)
-	_start_shake(1.5)
+	shaker.shake(1.5)

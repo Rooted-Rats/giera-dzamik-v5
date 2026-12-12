@@ -1,23 +1,38 @@
 class_name ItemButton
-extends Button
+extends Control
+
+const SCENE: PackedScene = preload("uid://ds8v2dnsvmjc2")
+
+@export var button: Button
+@export var shaker: HoverShaker
 
 var item: OneTimeItem
+var round_screen: RoundScreen
 
-static func create(for_item: OneTimeItem) -> ItemButton:
-	var button := ItemButton.new()
-	button.item = for_item
-	button.text = for_item.title
-	button.icon = for_item.texture
-	button.tooltip_text = "%s\n%s" % [for_item.title, for_item.description]
-	button.custom_minimum_size = Vector2(64, 64)
-	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-	button.expand_icon = true
-	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	return button
-
-func _enter_tree() -> void:
-	pressed.connect(_on_pressed)
-
+static func create(for_item: OneTimeItem, for_round_screen: RoundScreen) -> ItemButton:
+	var instance: ItemButton = SCENE.instantiate()
+	instance.item = for_item
+	instance.round_screen = for_round_screen
+	return instance
+	
+func _ready() -> void:
+	if item.texture != null:
+		button.icon = item.texture
+	else:
+		button.text = item.title	
+	tooltip_text = "%s\n%s" % [item.title, item.description]
+	
 func _on_pressed() -> void:
+	if round_screen._standing or round_screen._choosing_hand_card:
+		return
+
 	AudioPlayer.play_card_click()
+	shaker.shake()
+	
+	@warning_ignore("redundant_await")
+	var used: bool = await item.use(round_screen)
+	if used:
+		PlayerData.player_items.erase(item)
+		queue_free()
+		round_screen._update_score()
+	

@@ -24,7 +24,7 @@ var chips_activated_this_round := 0.0
 @export var view_all_cards_button_darkened: Button
 @export var view_cards_button: Button
 @export var early_reroll_view: Control
-@export var items_display: Container
+@export var item_shelf: ItemShelf
 @export var hit_button: Button
 @export var stand_button: Button
 @export var hand_choice_prompt: Control
@@ -41,7 +41,6 @@ func _ready():
 	shuffled.shuffle()
 	player_set = shuffled.slice(0, PlayerData.player_set_size)
 	cards_preview.show_cards(player_set, CardsPreview.Mode.REROLL)
-	_show_items()
 	_update_score()
 	_set_actions_enabled(false)
 
@@ -84,7 +83,7 @@ func hit(card_comparator: Callable = Callable()):
 	drawn_card.clicked.connect(_on_hand_card_clicked)
 	cards_display.add_child(drawn_card)
 	drawn_card.show_value(drawn_card.get_value())
-	drawn_card._start_shake(-2)
+	drawn_card.shaker.shake(-2)
 	_update_score()
 	await drawn_card.hit(self)
 
@@ -226,27 +225,11 @@ func _cancel_hand_choice() -> void:
 		_choosing_hand_card = false
 		hand_card_chosen.emit(null)
 
-func _show_items() -> void:
-	for item in PlayerData.player_items:
-		var button := ItemButton.create(item)
-		button.pressed.connect(_use_item.bind(button))
-		items_display.add_child(button)
-
-func _use_item(button: ItemButton) -> void:
-	if _standing or _choosing_hand_card:
-		return
-	@warning_ignore("redundant_await")
-	var used: bool = await button.item.use(self)
-	if used:
-		PlayerData.player_items.erase(button.item)
-		button.queue_free()
-		_update_score()
-
 func _set_actions_enabled(enabled: bool) -> void:
 	hit_button.disabled = not enabled or player_set.is_empty()
 	stand_button.disabled = not enabled
-	for button in items_display.get_children():
-		(button as ItemButton).disabled = not enabled
+	item_shelf.set_enabled(enabled)
+	
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):

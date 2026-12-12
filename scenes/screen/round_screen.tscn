@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="3_34yy6"]
 [ext_resource type="Theme" uid="uid://djqcintoumwyg" path="res://assets/main_theme.tres" id="4_m83j4"]
 [ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="5_anx5q"]
+[ext_resource type="PackedScene" uid="uid://st0a4ua3q6v4" path="res://scenes/component/item_shelf.tscn" id="6_l6d64"]
 
 [sub_resource type="Gradient" id="Gradient_34yy6"]
 offsets = PackedFloat32Array(0, 0.0882353, 0.34162897, 0.45022625, 0.61312217, 0.7760181, 0.84841627)
@@ -32,7 +33,7 @@ shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
 shader_parameter/noise_magnitude = 0.106000005035
 shader_parameter/rotation_speed = 0.0050000002375
 
-[node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("info_bar", "cards_display", "chips_display", "score_display", "cards_preview", "darken_overlay", "casino_side_display", "view_all_cards_button_darkened", "view_cards_button", "early_reroll_view", "items_display", "hit_button", "stand_button", "hand_choice_prompt", "hand_choice_label", "hand_choice_finish")]
+[node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("info_bar", "cards_display", "chips_display", "score_display", "cards_preview", "darken_overlay", "casino_side_display", "view_all_cards_button_darkened", "view_cards_button", "early_reroll_view", "item_shelf", "hit_button", "stand_button", "hand_choice_prompt", "hand_choice_label", "hand_choice_finish")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,7 +54,7 @@ casino_side_display = NodePath("CasinoSideDisp")
 view_all_cards_button_darkened = NodePath("DarkenOverlay/ViewAllCardsBtn")
 view_cards_button = NodePath("ViewCardsBtn")
 early_reroll_view = NodePath("EarlyRerollView")
-items_display = NodePath("ItemsDisp")
+item_shelf = NodePath("ItemsShelf")
 hit_button = NodePath("HitButton")
 stand_button = NodePath("StandBtn")
 hand_choice_prompt = NodePath("HandChoicePrompt")
@@ -124,18 +125,16 @@ text = "Cancel"
 script = ExtResource("5_anx5q")
 transition_type = 0
 
-[node name="ItemsDisp" type="VBoxContainer" parent="." unique_id=306719738]
+[node name="ItemsShelf" parent="." unique_id=35015614 node_paths=PackedStringArray("round_screen") instance=ExtResource("6_l6d64")]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.051000003
+anchors_preset = 4
 anchor_top = 0.5
-anchor_right = 0.051000003
 anchor_bottom = 0.5
-offset_left = -58.752003
-offset_top = -165.0
-offset_right = 58.247997
-offset_bottom = 165.0
+offset_top = -170.0
+offset_right = 130.0
+offset_bottom = 170.0
 grow_vertical = 2
+round_screen = NodePath("..")
 
 [node name="ChipsDisp" type="VBoxContainer" parent="." unique_id=1703345416]
 layout_mode = 1

@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="ThrowOutCard" format=3 uid="uid://d3aqdequti8hd"]
 
-[ext_resource type="Script" uid="uid://cwo05gqk48qpt" path="res://scripts/one_time_item/throw_out_card.gd" id="1_item"]
+[ext_resource type="Script" uid="uid://cwo05gqk48qpt" path="res://scripts/one_time_item/throw_out_card.gd" id="1_ps3dq"]
+[ext_resource type="Texture2D" uid="uid://c6ucrf1s2fpqh" path="res://assets/one_time_item/king_of_hearts.png" id="2_yrn3t"]
 
 [resource]
-script = ExtResource("1_item")
+script = ExtResource("1_ps3dq")
 title = "King of Hearts"
 description = "THROW OUT a chosen card from hand"
+texture = ExtResource("2_yrn3t")
 metadata/_custom_type_script = "uid://cwo05gqk48qpt"

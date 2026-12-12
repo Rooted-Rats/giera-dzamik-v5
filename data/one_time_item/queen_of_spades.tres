@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="HandValueBonus" format=3 uid="uid://bfb1ytjv45cnd"]
 
-[ext_resource type="Script" uid="uid://cx1gglm3pbxmv" path="res://scripts/one_time_item/hand_value_bonus.gd" id="1_item"]
+[ext_resource type="Script" uid="uid://cx1gglm3pbxmv" path="res://scripts/one_time_item/hand_value_bonus.gd" id="1_viymr"]
+[ext_resource type="Texture2D" uid="uid://cdomyehkj8uok" path="res://assets/one_time_item/queen_of_spades.png" id="2_rva73"]
 
 [resource]
-script = ExtResource("1_item")
+script = ExtResource("1_viymr")
 title = "Queen of Spades"
 description = "Decrease HAND VALUE by 2 this round"
+texture = ExtResource("2_rva73")
 metadata/_custom_type_script = "uid://cx1gglm3pbxmv"
