@@ -33,13 +33,19 @@ const val_to_name := {-5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "neg
 @export var price_label: Label
 @export var cross: TextureRect
 @export var main_texture: TextureRect
+@export var value_marker_texture: TextureRect
+@export var value_label: Label
+@export var value_marker: Container
+@export var bounce_root: Control
 
 @export var default_value: float
 @export var special_type: Type
 @export var suit: Suit
 ## Round-local value modifier used by cards such as Air and Earth.
 var temporary_round_bonus := 0.0
+
 @export var selectable := false
+
 @export var selected := false:
 	set(val):
 		selected = val
@@ -149,3 +155,47 @@ func _start_shake(amp: float = 1.0) -> void:
 	shake_tween.tween_property(self, "rotation", -animation_angle * amp, animation_step)
 	shake_tween.tween_property(self, "rotation", -animation_angle * 0.5 * amp, animation_step)
 	shake_tween.tween_property(self, "rotation", 0.0, animation_step)
+
+func bounce_show_value(value: float = 0) -> void:
+	AudioPlayer.play_card_click()
+	value_label.text = str(value)
+
+	var start_y := self.position.y
+
+	var tween := create_tween()
+	tween.tween_property(
+		self,
+		"position:y",
+		start_y - 20,
+		0.12
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(
+		self,
+		"position:y",
+		start_y,
+		0.28
+	).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(
+		self,
+		"position:y",
+		start_y - 32,
+		0.05
+	).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+
+	await tween.step_finished
+	await tween.step_finished
+
+	value_marker.pivot_offset = value_marker.size * 0.5
+	value_marker.scale = Vector2(0.6, 0.6)
+	value_marker.show()
+	await tween.step_finished
+
+	var pop := create_tween()
+	pop.tween_property(
+		value_marker,
+		"scale",
+		Vector2.ONE,
+		0.18
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	await pop.finished
