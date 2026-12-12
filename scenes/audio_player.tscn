@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://d1p4utca4qn8c" path="res://assets/sound/hit.mp3" id="5_mfaxx"]
 [ext_resource type="AudioStream" uid="uid://d1g1vyopa7qc5" path="res://assets/sound/DeathSound.mp3" id="6_tk4cp"]
 [ext_resource type="AudioStream" uid="uid://0w3euktnr4lp" path="res://assets/sound/chip_sound.mp3" id="7_y6xvh"]
+[ext_resource type="AudioStream" uid="uid://dy0i5iw71u1wh" path="res://assets/sound/buy.mp3" id="8_50w30"]
 
 [node name="AudioPlayer" type="Node" unique_id=884134414]
 script = ExtResource("1_bwtr5")
@@ -37,4 +38,10 @@ stream = ExtResource("6_tk4cp")
 
 [node name="ChipSound" type="AudioStreamPlayer" parent="." unique_id=252805545]
 stream = ExtResource("7_y6xvh")
+volume_db = -5.0
+max_polyphony = 99
+
+[node name="Buy" type="AudioStreamPlayer" parent="." unique_id=522113245]
+stream = ExtResource("8_50w30")
+volume_db = -8.0
 max_polyphony = 99

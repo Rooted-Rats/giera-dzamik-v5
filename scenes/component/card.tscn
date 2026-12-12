@@ -25,6 +25,7 @@ shaker = NodePath("HoverShaker")
 [node name="HoverShaker" type="Node" parent="." unique_id=2147478547 node_paths=PackedStringArray("_target")]
 script = ExtResource("4_c7wqm")
 _target = NodePath("../ArtworkSlot/Artwork")
+enabled = true
 metadata/_custom_type_script = "uid://dgudleo6phnqu"
 
 [node name="ValueMarker" type="CenterContainer" parent="." unique_id=1594956571]

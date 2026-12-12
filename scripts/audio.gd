@@ -21,6 +21,9 @@ func play_chip_sound():
 	$ChipSound.pitch_scale = randf_range(0.9, 1.1)
 	$ChipSound.play()
 
+func play_buy():
+	$Buy.play()
+
 func set_sound_volume(sound_name: String, linear_value: float, preview := false) -> void:
 	var player := _get_player(sound_name)
 	if player == null:

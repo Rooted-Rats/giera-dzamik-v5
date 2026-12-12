@@ -94,6 +94,7 @@ func _buy_upgrade(is_option_one: bool) -> void:
 			cards_preview.show_cards(PlayerData.player_deck, CardsPreview.Mode.SELECT_TWO)
 		else:
 			action.apply_upgrade_action([])
+	AudioPlayer.play_buy()
 
 func _on_continue_btn_pressed() -> void:
 	var selected_cards = cards_preview.get_cards().filter(func(c: Card): return c.selected)
@@ -137,6 +138,7 @@ func _card_bought(card: Card):
 			c.modulate = Color.GRAY
 			c.selectable = false
 	info_bar.update()
+	AudioPlayer.play_buy()
 
 func _chip_bought(node: LuckyChipNode):
 	var chip = node.chip
@@ -147,9 +149,11 @@ func _chip_bought(node: LuckyChipNode):
 	node.price_label.text = " "
 	node.texture_button.disabled = true
 	node.texture_button.texture_normal = null
+	node.just_bought = true
 	PlayerData.player_chips.append(node.chip)
 	chip.on_buy()
 	for c: LuckyChipNode in chips_container.get_children():
 		if PlayerData.player_money < c.chip.price:
 			c.texture_button.modulate = Color.GRAY
 	info_bar.update()
+	AudioPlayer.play_buy()
