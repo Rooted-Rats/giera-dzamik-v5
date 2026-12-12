@@ -2,6 +2,7 @@ class_name Tooltip
 extends PopupPanel
 
 const SCENE: PackedScene = preload("res://scenes/component/tooltip.tscn")
+const SCREEN_PADDING := 16.0
 
 @export var control: Control
 @export var label: Label
@@ -9,8 +10,16 @@ const SCENE: PackedScene = preload("res://scenes/component/tooltip.tscn")
 static func create(text: String, anchor: Control) -> Tooltip:
 	var tooltip: Tooltip = SCENE.instantiate()
 	tooltip.label.text = text
-	tooltip.position.x = int(anchor.global_position.x - anchor.size.x / 2)
-	tooltip.position.y = int(anchor.global_position.y + anchor.size.y - 10)
+
+	var viewport_size := anchor.get_viewport_rect().size
+	var tooltip_size := Vector2(tooltip.size)
+	var x := anchor.global_position.x - anchor.size.x / 2.0
+	var y := anchor.global_position.y + anchor.size.y - 10.0
+
+	x = clampf(x, SCREEN_PADDING, viewport_size.x - tooltip_size.x - SCREEN_PADDING)
+	y = clampf(y, SCREEN_PADDING, viewport_size.y - tooltip_size.y - SCREEN_PADDING)
+
+	tooltip.position = Vector2i(int(x), int(y))
 	return tooltip
 
 func show_tooltip() -> void:
