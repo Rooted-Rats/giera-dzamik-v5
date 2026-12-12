@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c21nldfai33as" path="res://scripts/shop.gd" id="1_g34ai"]
 [ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://assets/shader/rotating_background.gdshader" id="1_ueblv"]
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="3_3j83b"]
+[ext_resource type="Texture2D" uid="uid://d3uswy7wbhure" path="res://assets/background.png" id="3_mt30d"]
 [ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="4_ui8q5"]
 [ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="5_ui8q5"]
 [ext_resource type="Theme" uid="uid://djqcintoumwyg" path="res://assets/main_theme.tres" id="6_1g4db"]
@@ -54,15 +55,17 @@ upgrade_option_button_2 = NodePath("HBoxContainer/UpgradesContainer/OptionButton
 continue_button = NodePath("CardPreviewControl/CardSelectControl/ContinueBtn")
 info_bar = NodePath("InfoBar")
 
-[node name="BG" type="ColorRect" parent="." unique_id=1628361838]
+[node name="BG" type="TextureRect" parent="." unique_id=90165782]
 material = SubResource("ShaderMaterial_uplk5")
+use_parent_material = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.44965288, 0.15208475, 0.5402171, 1)
+texture = ExtResource("3_mt30d")
+expand_mode = 1
 
 [node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("3_3j83b")]
 layout_mode = 0
@@ -70,7 +73,7 @@ anchors_preset = 0
 anchor_left = 0.0
 anchor_right = 0.0
 offset_left = 0.0
-offset_right = 1152.0
+offset_right = 1873.1709
 grow_horizontal = 1
 hide_round_score_markers = true
 

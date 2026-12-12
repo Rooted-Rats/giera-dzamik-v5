@@ -1,36 +1,51 @@
 [gd_scene format=3 uid="uid://lynwuds8xbcp"]
 
+[ext_resource type="Texture2D" uid="uid://xruvs1bchbry" path="res://assets/info_bar.png" id="1_l6hft"]
 [ext_resource type="Texture2D" uid="uid://bpbjlqaecxwnb" path="res://assets/round_marker/unknown.png" id="1_mph6p"]
 [ext_resource type="Script" uid="uid://h66vrywtwccw" path="res://scripts/info_bar.gd" id="1_yb4rc"]
 [ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="2_ydu4u"]
 
-[node name="InfoBar" type="ColorRect" unique_id=212230576 node_paths=PackedStringArray("round_score_markers", "money_display_label")]
+[node name="InfoBar" type="TextureRect" unique_id=1364468712 node_paths=PackedStringArray("round_score_markers", "money_display_label")]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -576.0
-offset_right = 576.0
-offset_bottom = 69.0
+offset_right = 1295.5448
+offset_bottom = 1048.7805
 grow_horizontal = 2
+scale = Vector2(0.615, 0.615)
+texture = ExtResource("1_l6hft")
+expand_mode = 1
 script = ExtResource("1_yb4rc")
 round_score_markers = NodePath("RoundScoreMarkers")
 money_display_label = NodePath("MoneyDisplay")
 
 [node name="ViewAllCardsBtn" type="Button" parent="." unique_id=1322457681]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 20.0
-offset_right = 130.0
-offset_bottom = 51.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.056
+anchor_top = 0.082
+anchor_right = 0.056
+anchor_bottom = 0.082
+offset_left = -88.80651
+offset_top = -66.00001
+offset_right = 77.19349
+offset_bottom = 65.21952
+theme_override_font_sizes/font_size = 24
 text = "View all cards"
 script = ExtResource("2_ydu4u")
 
 [node name="RoundScoreMarkers" type="HBoxContainer" parent="." unique_id=1930488945]
-layout_mode = 0
-offset_left = 524.0
-offset_top = 19.0
-offset_right = 628.0
-offset_bottom = 51.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -104.03241
+offset_top = 24.390247
+offset_right = -0.032409668
+offset_bottom = 56.390247
+grow_horizontal = 2
+scale = Vector2(2, 2)
 
 [node name="R1" type="TextureRect" parent="RoundScoreMarkers" unique_id=1340857364]
 layout_mode = 2
@@ -49,20 +64,17 @@ stretch_mode = 5
 
 [node name="MoneyDisplay" type="Label" parent="." unique_id=1031521494]
 layout_mode = 1
-anchors_preset = 6
+anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -141.0
-offset_top = -17.5
-offset_right = -17.0
-offset_bottom = 17.5
+offset_left = -204.8783
+offset_top = 16.260164
+offset_right = -17.886353
+offset_bottom = 97.560974
 grow_horizontal = 0
-grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 50
 text = "CASH: X"
 
-[connection signal="pressed" from="ViewAllCardsBtn" to="." method="_on_view_all_cards_btn_pressed"]
 [connection signal="pressed" from="ViewAllCardsBtn" to="ViewAllCardsBtn" method="_on_pressed"]
+[connection signal="pressed" from="ViewAllCardsBtn" to="." method="_on_view_all_cards_btn_pressed"]

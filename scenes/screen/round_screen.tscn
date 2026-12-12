@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://assets/shader/rotating_background.gdshader" id="2_kuf61"]
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="2_ps72f"]
 [ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="3_34yy6"]
+[ext_resource type="Texture2D" uid="uid://d3uswy7wbhure" path="res://assets/background.png" id="4_l6d64"]
 [ext_resource type="Theme" uid="uid://djqcintoumwyg" path="res://assets/main_theme.tres" id="4_m83j4"]
 [ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="5_anx5q"]
 [ext_resource type="PackedScene" uid="uid://st0a4ua3q6v4" path="res://scenes/component/item_shelf.tscn" id="6_l6d64"]
@@ -61,15 +62,17 @@ hand_choice_prompt = NodePath("HandChoicePrompt")
 hand_choice_label = NodePath("HandChoicePrompt/Label")
 hand_choice_finish = NodePath("HandChoicePrompt/FinishBtn")
 
-[node name="BG" type="ColorRect" parent="." unique_id=959162540]
+[node name="BG" type="TextureRect" parent="." unique_id=1566821234]
 material = SubResource("ShaderMaterial_ps72f")
+use_parent_material = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.25490198, 0.06666667, 0.023529412, 1)
+texture = ExtResource("4_l6d64")
+expand_mode = 1
 
 [node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("2_ps72f")]
 layout_mode = 0
@@ -77,7 +80,7 @@ anchors_preset = 0
 anchor_left = 0.0
 anchor_right = 0.0
 offset_left = 0.0
-offset_right = 1152.0
+offset_right = 1876.4229
 grow_horizontal = 1
 
 [node name="CardsDisp" type="FlowContainer" parent="." unique_id=768892002]
@@ -155,11 +158,12 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -35.5
-offset_top = 74.0
-offset_right = 35.5
-offset_bottom = 97.0
+offset_left = -35.0
+offset_top = 106.0
+offset_right = 36.0
+offset_bottom = 129.0
 grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
 text = "TO HIT: 9"
 
 [node name="ScoreDisp" type="Label" parent="." unique_id=1451688499]

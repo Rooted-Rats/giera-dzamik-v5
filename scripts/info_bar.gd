@@ -1,4 +1,4 @@
-class_name InfoBar extends ColorRect
+class_name InfoBar extends TextureRect
 
 @export var round_score_markers: HBoxContainer
 @export var money_display_label: Label
