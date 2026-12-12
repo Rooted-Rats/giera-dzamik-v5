@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dt87fq2dnesj5" path="res://scripts/settings_screen.gd" id="1_sp281"]
 [ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="2_01dps"]
-[ext_resource type="PackedScene" uid="uid://flooiln4wb54" path="res://scenes/screen/main_menu_screen.tscn" id="3_01dps"]
 
 [node name="SettingsScreen" type="Control" unique_id=1946273959 node_paths=PackedStringArray("click_slider", "card_click_slider", "hover_slider", "hit_slider", "fullscreen_toggle")]
 layout_mode = 3
@@ -91,7 +90,6 @@ grow_horizontal = 0
 [node name="BackButton" parent="VBoxContainer" unique_id=236914884 instance=ExtResource("2_01dps")]
 layout_mode = 2
 text = "Return to Menu"
-transfer = ExtResource("3_01dps")
 use_transition = true
 transition_type = 5
 special_action = 4

@@ -20,8 +20,6 @@ const animation_step := 0.05
 
 const val_to_name := {1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five"}
 
-var _cross_tween: Tween
-
 @export var cross: TextureRect
 
 @export var default_value: float
