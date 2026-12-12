@@ -4,6 +4,7 @@ extends Control
 const SCENE: PackedScene = preload("uid://ds8v2dnsvmjc2")
 
 @export var button: Button
+@export var texture: TextureRect
 @export var shaker: HoverShaker
 
 var item: OneTimeItem
@@ -18,7 +19,7 @@ static func create(for_item: OneTimeItem, for_round_screen: RoundScreen) -> Item
 	
 func _ready() -> void:
 	if item.texture != null:
-		button.icon = item.texture
+		texture.texture = item.texture
 	else:
 		button.text = item.title	
 	

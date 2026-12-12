@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://ds8v2dnsvmjc2"]
 
 [ext_resource type="Script" uid="uid://cgoxgua5adhxk" path="res://scripts/component/item_button.gd" id="1_h6t5l"]
-[ext_resource type="Texture2D" uid="uid://dgdfteontx8o4" path="res://assets/one_time_item/golden_yapple.png" id="2_h6t5l"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://assets/godot.svg" id="2_4o8tx"]
 [ext_resource type="Script" uid="uid://dgudleo6phnqu" path="res://scripts/component/hover_shaker.gd" id="3_4o8tx"]
 
-[node name="ItemButton" type="Control" unique_id=1382833648 node_paths=PackedStringArray("button", "shaker")]
+[node name="ItemButton" type="Control" unique_id=1382833648 node_paths=PackedStringArray("button", "texture", "shaker")]
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 3
 anchor_right = 0.095000006
@@ -12,29 +12,37 @@ offset_right = 0.5599899
 offset_bottom = 110.0
 script = ExtResource("1_h6t5l")
 button = NodePath("Button")
+texture = NodePath("Texture")
 shaker = NodePath("HoverShaker")
+
+[node name="Texture" type="TextureRect" parent="." unique_id=1215323937]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+texture = ExtResource("2_4o8tx")
+expand_mode = 3
+stretch_mode = 4
 
 [node name="Button" type="Button" parent="." unique_id=1897977471]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -67.0
-offset_top = -12.0
-offset_right = 67.0
-offset_bottom = 122.0
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 mouse_filter = 1
 theme_type_variation = &"FlatButton"
-icon = ExtResource("2_h6t5l")
 autowrap_mode = 3
-icon_alignment = 1
-expand_icon = true
 
 [node name="HoverShaker" type="Node" parent="." unique_id=100975949]
 script = ExtResource("3_4o8tx")
 metadata/_custom_type_script = "uid://dgudleo6phnqu"
 
-[connection signal="pressed" from="Button" to="." method="_on_pressed"]
 [connection signal="mouse_entered" from="Button" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Button" to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_pressed"]
