@@ -86,11 +86,11 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 
 func stand():
 	if score > max_cap():
-		RoundEndScreen.create(GameGlobal.RoundState.LOST, score, true, self)
+		RoundEndScreen.create(GameGlobal.RoundState.LOST, score, true, max_cap(), self)
 		return
 	_update_score()
 	score_display.text = "SCORE: " + str(score)
-	RoundEndScreen.create(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score, false, self)
+	RoundEndScreen.create(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score, false, max_cap() ,self)
 
 func end_round(roundstate: GameGlobal.RoundState):
 	GameGlobal.round_end(roundstate, score)
