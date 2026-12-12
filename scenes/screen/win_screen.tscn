@@ -1,30 +1,27 @@
 [gd_scene format=3 uid="uid://ul8k1e7w2drh"]
 
-[ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="1_bx0hy"]
-[ext_resource type="PackedScene" uid="uid://flooiln4wb54" path="res://scenes/screen/main_menu_screen.tscn" id="2_hr4um"]
+[ext_resource type="Script" uid="uid://djvxs63hw2357" path="res://scenes/screen/win_screen.gd" id="1_bx0hy"]
+[ext_resource type="VideoStream" uid="uid://qqfuqqxwrtq" path="res://assets/rickroll.ogv" id="2_bx0hy"]
 
 [node name="WinScreen" type="Control" unique_id=167934390]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -7.0
 offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_bx0hy")
 
-[node name="TransferButton2" parent="." unique_id=236914884 instance=ExtResource("1_bx0hy")]
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=542311871]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -304.5
-offset_top = -15.5
-offset_right = 304.5
-offset_bottom = 15.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Yay you won, now go tell everyone"
-transfer = ExtResource("2_hr4um")
+stream = ExtResource("2_bx0hy")
+autoplay = true
+expand = true
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
