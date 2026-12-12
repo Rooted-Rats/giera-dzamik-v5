@@ -156,7 +156,7 @@ func _calculate_score() -> void:
 func _animate_chip(index: int) -> void:
 	var chip := chips_display.get_child(index) as LuckyChipNode
 	chips_activated_this_round += 1
-	var delay: float = min(((4*chips_activated_this_round**2)/chips_activated_this_round**3), 1)
+	var delay: float = min(((4*chips_activated_this_round)/chips_activated_this_round**2), 1)
 	await chip.play_activation(delay)
 
 func change_hand_card_value(card: Card, delta: float) -> void:
