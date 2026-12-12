@@ -41,7 +41,7 @@ transfer = ExtResource("3_3753v")
 use_transition = true
 transition_type = 5
 
-[node name="QuitButton3" parent="VBoxContainer" unique_id=1586902624 instance=ExtResource("1_0ad5b")]
+[node name="QuitButton" parent="VBoxContainer" unique_id=1586902624 instance=ExtResource("1_0ad5b")]
 layout_mode = 2
 text = "Quit"
 special_action = 1

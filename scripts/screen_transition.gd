@@ -39,7 +39,9 @@ func change_screen(
 
 	_is_transitioning = true
 	match transition:
-		Type.NONE: get_tree().change_scene_to_file(scene_path)
+		Type.NONE:
+			_reset_transition_visuals()
+			get_tree().change_scene_to_file(scene_path)
 		Type.FADE: await _play_fade(scene_path, duration, accent_color)
 		Type.SLIDE_LEFT: await _play_slide_horizontal(scene_path, duration, -1.0, accent_color)
 		Type.SLIDE_RIGHT: await _play_slide_horizontal(scene_path, duration, 1.0, accent_color)
@@ -81,6 +83,25 @@ func _setup_overlay() -> void:
 	_paper_plane.visible = false
 	_paper_plane.z_index = 10
 	_layer.add_child(_paper_plane)
+
+
+func _reset_transition_visuals() -> void:
+	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay.position = Vector2.ZERO
+	_overlay.scale = Vector2.ONE
+	_overlay.rotation = 0.0
+	_overlay.modulate.a = 0.0
+	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	_overlay_b.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay_b.position = Vector2.ZERO
+	_overlay_b.scale = Vector2.ONE
+	_overlay_b.rotation = 0.0
+	_overlay_b.modulate.a = 0.0
+	_overlay_b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	_paper_plane.visible = false
+
 
 func _play_fade(scene_path: String, duration: float, tint: Color) -> void:
 	var prev_color := _overlay.color
