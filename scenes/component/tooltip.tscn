@@ -10,8 +10,10 @@ visible = true
 [node name="Control" type="Control" parent="." unique_id=1869285290]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 172.0
-offset_bottom = 82.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 176.0
+offset_bottom = 86.0
 
 [node name="NinePatchRect" type="NinePatchRect" parent="Control" unique_id=1255892511]
 texture_filter = 1
