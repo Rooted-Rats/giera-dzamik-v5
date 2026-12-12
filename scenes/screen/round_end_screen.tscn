@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://pf04b6cmvyee"]
+
+[ext_resource type="Script" uid="uid://clg2jlp72nav3" path="res://scripts/round_end_screen.gd" id="1_cqvrp"]
+[ext_resource type="Texture2D" uid="uid://bjyhldgsl5dx5" path="res://assets/kboom.png" id="2_kboom"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kboom_1"]
+atlas = ExtResource("2_kboom")
+region = Rect2(186, 218, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kboom_2"]
+atlas = ExtResource("2_kboom")
+region = Rect2(378, 218, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kboom_3"]
+atlas = ExtResource("2_kboom")
+region = Rect2(570, 218, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kboom_4"]
+atlas = ExtResource("2_kboom")
+region = Rect2(762, 218, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kboom_5"]
+atlas = ExtResource("2_kboom")
+region = Rect2(186, 410, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kboom_6"]
+atlas = ExtResource("2_kboom")
+region = Rect2(378, 410, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kboom_7"]
+atlas = ExtResource("2_kboom")
+region = Rect2(570, 410, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kboom"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kboom_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kboom_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kboom_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kboom_4")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_kboom_5")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_kboom_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kboom_7")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"explosion",
+"speed": 12.0
+}]
+
+[node name="RoundEndScreen" type="ColorRect" unique_id=1309734059 node_paths=PackedStringArray("main_label", "score_label", "timer", "explosion_scene")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14901961, 0.1764706, 0.20784314, 0.94509804)
+script = ExtResource("1_cqvrp")
+main_label = NodePath("MainLabel")
+score_label = NodePath("ScoreLabel")
+timer = NodePath("Timer")
+explosion_scene = NodePath("ExplosionAnchor/Explosion")
+
+[node name="ExplosionAnchor" type="Control" parent="." unique_id=399853974]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.24800001
+anchor_right = 0.5
+anchor_bottom = 0.24800001
+offset_top = 260.49597
+offset_bottom = 260.49597
+mouse_filter = 2
+
+[node name="Explosion" type="AnimatedSprite2D" parent="ExplosionAnchor" unique_id=2005327517]
+texture_filter = 1
+position = Vector2(-1, -263.19998)
+sprite_frames = SubResource("SpriteFrames_kboom")
+animation = &"explosion"
+
+[node name="MainLabel" type="Label" parent="." unique_id=1097889724]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.246
+anchor_right = 0.5
+anchor_bottom = 0.246
+offset_left = -155.5
+offset_top = -31.408005
+offset_right = 155.5
+offset_bottom = 31.591995
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.12, 0.06, 0.2, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 45
+text = "ARE YOU WINNING SON?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1590043856]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.365
+anchor_right = 0.5
+anchor_bottom = 0.365
+offset_left = -50.0
+offset_top = -13.520004
+offset_right = 50.0
+offset_bottom = 13.479996
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 19
+text = "X VS X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=852258399]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

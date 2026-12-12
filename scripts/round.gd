@@ -91,11 +91,14 @@ func stand():
 		for callback in chip.callbacks:
 			callback.after_round(self)
 	if score > max_cap():
-		GameGlobal.round_end(GameGlobal.RoundState.LOST, score)
+		RoundEndScreen.create(GameGlobal.RoundState.LOST, score, true, max_cap(), self)
 		return
 	_update_score(true)
 	score_display.text = "SCORE: " + str(score)
-	GameGlobal.round_end(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score)
+	RoundEndScreen.create(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score, false, max_cap() ,self)
+
+func end_round(roundstate: GameGlobal.RoundState):
+	GameGlobal.round_end(roundstate, score)
 
 func max_cap() -> int:
 	return PlayerData.max_cap + max_cap_bonus
