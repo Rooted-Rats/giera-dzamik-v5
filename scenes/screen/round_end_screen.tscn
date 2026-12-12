@@ -8,7 +8,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.39536718, 0.3953672, 0.39536706, 0.35686275)
+color = Color(0.14901961, 0.1764706, 0.20784314, 0.94509804)
 script = ExtResource("1_cqvrp")
 main_label = NodePath("MainLabel")
 score_label = NodePath("ScoreLabel")
@@ -30,6 +30,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 45
 text = "ARE YOU WINNING SON?"
+horizontal_alignment = 1
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=1590043856]
 custom_minimum_size = Vector2(100, 25)

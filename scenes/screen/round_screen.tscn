@@ -212,7 +212,7 @@ visible = false
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 648.0
-color = Color(0.15050223, 0.17617397, 0.20698006, 0.94509804)
+color = Color(0.14901961, 0.1764706, 0.20784314, 0.94509804)
 
 [node name="ViewAllCardsBtn" type="Button" parent="DarkenOverlay" unique_id=794486750]
 visible = false

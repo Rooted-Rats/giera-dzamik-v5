@@ -92,9 +92,8 @@ func stand():
 	score_display.text = "SCORE: " + str(score)
 	RoundEndScreen.create(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score, false, self)
 
-func end_round(recived_roundstate: GameGlobal.RoundState):
-	print("test")
-	GameGlobal.round_end(recived_roundstate, score)
+func end_round(roundstate: GameGlobal.RoundState):
+	GameGlobal.round_end(roundstate, score)
 
 func max_cap() -> int:
 	return PlayerData.max_cap + max_cap_bonus
