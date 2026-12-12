@@ -2,8 +2,8 @@ class_name ThrowOutCard
 extends OneTimeItem
 
 func use(round_screen: RoundScreen) -> bool:
-	var chosen: Card = await round_screen.choose_card_from_hand("Choose a card to THROW OUT")
-	if chosen == null:
+	var chosen: Array[Card] = await round_screen.choose_cards_from_hand("to throw out", 1, true)
+	if chosen.size() == 0:
 		return false
-	round_screen.throw_out(chosen)
+	round_screen.throw_out(chosen[0])
 	return true

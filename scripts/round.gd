@@ -8,9 +8,7 @@ var placed_cards: Array[Card] = []
 var score := 0.0
 var max_cap_bonus := 0
 var hand_value_bonus := 0
-var _hand_views: Dictionary[Card, Card] = {}
 var _choosing_hand_card := false
-var _hand_choice_cancelable := true
 var min_score: int
 
 @export var info_bar: InfoBar
@@ -29,7 +27,7 @@ var min_score: int
 @export var stand_button: Button
 @export var hand_choice_prompt: Control
 @export var hand_choice_label: Label
-@export var hand_choice_cancel: Button
+@export var hand_choice_finish: Button
 
 func _ready():
 	min_score = GameGlobal.DUEL_GOALS[GameGlobal.current_duel_idx]
@@ -76,10 +74,9 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	var card: Card = cards[0]
 
 	player_set.erase(card)
-	placed_cards.append(card)
 
 	var drawn_card: Card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE)
-	_hand_views[drawn_card] = card
+	placed_cards.append(drawn_card)
 	drawn_card.clicked.connect(_on_hand_card_clicked)
 	cards_display.add_child(drawn_card)
 	drawn_card._start_shake(-2)
@@ -87,7 +84,7 @@ func hit(card_comparator: Callable = func(_c1, _c2): return true):
 	await get_tree().process_frame
 
 	_update_score()
-	await card.hit(self)
+	await drawn_card.hit(self)
 
 func stand():
 	for chip in PlayerData.player_chips:
@@ -122,78 +119,70 @@ func _calculate_score() -> float:
 		total = chip.modified_score(total, null, self)
 	return total
 
-func change_hand_card_value(view: Card, delta: float) -> void:
-	var card: Card = _hand_views.get(view)
+func change_hand_card_value(card: Card, delta: float) -> void:
 	if card == null:
 		return
 	card.temporary_round_bonus += delta
 	_update_score()
 
-func choose_cards_from_hand(action: String) -> Array[Card]:
-	var amount := mini(2, _hand_views.size())
+func choose_cards_from_hand(action: String, count := 2, cancellable := false) -> Array[Card]:
+	var amount := mini(count, placed_cards.size())
 	var chosen: Array[Card] = []
 	if amount == 0:
 		return chosen
 	var prompt := "Choose %d card%s %s" % [amount, "" if amount == 1 else "s", action]
-	_hand_choice_cancelable = false
-	hand_choice_cancel.visible = false
+	hand_choice_finish.visible = true
+	hand_choice_finish.disabled = not cancellable
 	_choosing_hand_card = true
 	_set_actions_enabled(false)
 	hand_choice_label.text = prompt
 	hand_choice_prompt.visible = true
 
-	for view: Card in _hand_views:
-		view.selectable = true
+	for card: Card in placed_cards:
+		card.selectable = true
 
-	while chosen.size() < amount:
+	while _choosing_hand_card:
 		var card: Card = await hand_card_chosen
 		if card == null:
 			break
+		if card.selected:
+			chosen.append(card)
+		else:
+			chosen.erase(card)
+
+		if chosen.size() > 0:
+			hand_choice_finish.text = "Confirm"
+		else:
+			hand_choice_finish.text = "Cancel"
+		
+		if chosen.size() > amount or (chosen.size() < amount and not cancellable):
+			hand_choice_finish.disabled = true
+		else:
+			hand_choice_finish.disabled = false
+
+	for card: Card in placed_cards:
 		card.selectable = false
-		chosen.append(card)
-
-	for view: Card in _hand_views:
-		view.selectable = false
-		view.selected = false
+		card.selected = false
 
 	hand_choice_prompt.visible = false
-	_choosing_hand_card = false
-	_hand_choice_cancelable = true
-	hand_choice_cancel.visible = true
+	hand_choice_finish.visible = true
 	_set_actions_enabled(true)
 	return chosen
 
-func choose_card_from_hand(prompt: String) -> Card:
-	_choosing_hand_card = true
-	_set_actions_enabled(false)
-	hand_choice_label.text = prompt
-	hand_choice_prompt.visible = true
-	for view in _hand_views:
-		view.selectable = true
-	var chosen: Card = await hand_card_chosen
-	for view in _hand_views:
-		view.selectable = false
-		view.selected = false
-	hand_choice_prompt.visible = false
-	_choosing_hand_card = false
-	_set_actions_enabled(true)
-	return chosen
-
-func throw_out(view: Card) -> void:
-	var card: Card = _hand_views.get(view)
+func throw_out(card: Card) -> void:
 	if card == null:
 		return
 	placed_cards.erase(card)
-	_hand_views.erase(view)
-	view.queue_free()
+	card.queue_free()
 	_update_score()
 
-func _on_hand_card_clicked(view: Card) -> void:
+func _on_hand_card_clicked(card: Card) -> void:
 	if _choosing_hand_card:
-		hand_card_chosen.emit(view)
+		hand_card_chosen.emit(card)
 
 func _cancel_hand_choice() -> void:
-	if _choosing_hand_card and _hand_choice_cancelable:
+	if _choosing_hand_card:
+		_choosing_hand_card = false
 		hand_card_chosen.emit(null)
 
 func _show_items() -> void:
@@ -219,7 +208,8 @@ func _set_actions_enabled(enabled: bool) -> void:
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
 		if _choosing_hand_card:
-			_cancel_hand_choice()
+			if not hand_choice_finish.disabled:
+				_cancel_hand_choice()
 		else:
 			cards_preview.hide_cards()
 	if event.is_action_pressed("cheat_win_round"):
