@@ -36,3 +36,5 @@ script = ExtResource("3_4o8tx")
 metadata/_custom_type_script = "uid://dgudleo6phnqu"
 
 [connection signal="pressed" from="Button" to="." method="_on_pressed"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_mouse_exited"]
