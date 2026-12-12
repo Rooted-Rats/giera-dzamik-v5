@@ -104,13 +104,13 @@ SHOP UI
 
 - 8. Companion lucky chip: Multiply SCORE by 5. It is removed after one DUEL (PORTAL)
 
-- 9. Gamblers lucky chip: Transform into a random chip (missing reference)
+- 9. Gamblers lucky chip: Transforms into a random chip (missing reference)
 
 - 10. Minä lucky chip: Swap additive and multiplicative modifiers of other chips (NOITA)
 
 - 11. Keke lucky chip: Each chip affecting suits now affects all cards (BABA IS YOU) 
 
-- 12. Unusual lucky chip: For each special card in the hand, gain 1 SCORE
+- 12. Unusual lucky chip: For each special card in the hand, gain 1 SCORE ##!!CHANGEDINGAME!!##
 
 - 13. Robot lucky chip: If you match the HAND VALUE with MAX CAP, gain +5 SCORE (dicy dungeons)
 
@@ -164,9 +164,9 @@ SHOP UI
 
 - Jimbo: A random chip is triggered twice this round (wartość 0) (balatro)
 
-- The Moon -> 18 : Decreases its value by 4 for each diamond in SET (tarrot)
+- The Moon -> 18 : Decreases its value by 4 for each heart in DECK (tarrot)
 
-- The Devil-> -15 : Increases its value by 4 for each diamond in SET (tarrot)
+- The Devil-> -15 : Increases its value by 4 for each diamond in DECK (tarrot)
 
 - Bird Card -> 2 : Counts as every suit (Root)
 
