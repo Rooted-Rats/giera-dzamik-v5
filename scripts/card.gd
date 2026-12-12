@@ -46,6 +46,9 @@ var _value_tween: Tween
 @export var suit: Suit
 ## Round-local value modifier used by cards such as Air and Earth.
 var temporary_round_bonus := 0.0
+var description: String
+
+var tooltip: Popup
 
 @export var selectable := false
 
@@ -53,6 +56,8 @@ var temporary_round_bonus := 0.0
 	set(val):
 		selected = val
 		cross.visible = selected
+
+@onready var tooltip_scene := preload("res://scenes/component/tooltip.tscn")
 
 func _ready():
 	cross.hide()
@@ -132,11 +137,13 @@ func _throw_out_hand_cards(round_data: RoundScreen) -> int:
 		round_data.throw_out(view)
 	return cards.size()
 
-static func create(card_value: float, card_suit: Suit, card_type: Type = Type.Normal) -> Card:
+static func create(card_value: float, card_suit: Suit, card_type: Type = Type.Normal, desc := "") -> Card:
 	var card: Card = load("res://scenes/component/card.tscn").instantiate()
 	card.default_value = card_value
 	card.special_type = card_type
 	card.suit = card_suit
+	if desc.length() > 0:
+		card.description = "Base value: " + str(card_value) + "\n" + desc
 
 	return card
 
@@ -147,9 +154,36 @@ func _on_gui_input(event: InputEvent):
 		AudioPlayer.play_card_click()
 		clicked.emit(self)
 
+func _on_mouse_exited() -> void:
+	if tooltip == null:
+		return
+	var control: Control = tooltip.find_child("Control")
+	var label = control.find_child("Label")
+	var rect = control.find_child("NinePatchRect")
+
+	var tween := create_tween().set_trans(Tween.TRANS_CIRC)
+	tween.tween_property(rect, "modulate:a", 0, 0.2)
+	tween.parallel().tween_property(label, "modulate:a", 0, 0.2)
+	var t = tooltip
+	tooltip = null
+	await tween.finished
+	remove_child(t)
+
 func _on_mouse_entered() -> void:
 	AudioPlayer.play_ui_hover()
 	_start_shake()
+	if description.length() == 0:
+		return
+	tooltip = tooltip_scene.instantiate()
+	tooltip.position.x = int(self.global_position.x - self.size.x / 2)
+	tooltip.position.y = int(self.global_position.y + self.size.y - 10)
+	var control: Control = tooltip.find_child("Control")
+	var label = control.find_child("Label")
+	label.text = description
+	control.modulate.a = 0
+	var tween := create_tween().set_trans(Tween.TRANS_CIRC)
+	tween.tween_property(control, "modulate:a", 1, 0.2)
+	add_child(tooltip)
 
 func _start_shake(amp: float = 1.0) -> void:
 	self.pivot_offset = self.size * 0.5
@@ -220,7 +254,6 @@ func play_chip_impact(value: float, height: float = 24.0) -> void:
 	if is_instance_valid(target):
 		target.position = start_position
 
-
 func bounce_show_value(value: float) -> void:
 	var value_str := str(int(value)) if value == int(value) else str(value)
 	value_label.text = value_str
@@ -254,8 +287,6 @@ func bounce_show_value(value: float) -> void:
 	)
 
 	await _value_tween.finished
-
-
 
 var _hop_tween: Tween
 var _hop_target: Control

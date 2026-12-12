@@ -14,10 +14,10 @@ func init_data() -> void:
 	max_cap = 11
 	player_set_size = 11
 	player_deck = []
-	for value in [1, 2, 3, 4, 5]:
-		for color in [Card.Suit.Heart, Card.Suit.Diamond, Card.Suit.Spade, Card.Suit.Club]:
-			player_deck.append(Card.create(value, color))
-
+	#for value in [1, 2, 3, 4, 5]:
+		#for color in [Card.Suit.Heart, Card.Suit.Diamond, Card.Suit.Spade, Card.Suit.Club]:
+			#player_deck.append(Card.create(value, color))
+	player_deck.append_array(CardsRegistry.all_cards)
 	for path in ["golden_yapple", "queen_of_spades", "king_of_hearts"]:
 		player_items.append(load("res://data/one_time_item/%s.tres" % path))
 

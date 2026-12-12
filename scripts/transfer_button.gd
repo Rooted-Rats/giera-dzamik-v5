@@ -28,7 +28,7 @@ func _on_pressed():
 		SpecialButtonAction.NEXT_DUEL:
 			GameGlobal.init_duel_state()
 		SpecialButtonAction.MAIN_MENU:
-			GameGlobal.change_screen("res://scenes/screen/main_menu_screen.tscn", 0.35)
+			GameGlobal.transition.change_screen("res://scenes/screen/main_menu_screen.tscn")
 	if transfer == null:
 		return
 
