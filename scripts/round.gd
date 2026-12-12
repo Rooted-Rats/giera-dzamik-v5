@@ -21,15 +21,16 @@ var chips_activated_this_round := 0.0
 @export var darken_overlay: Control
 @export var casino_side_display: Label
 
-@export var view_all_cards_button_darkened: Button
-@export var view_cards_button: Button
+@export var view_all_cards_button_darkened: BaseButton
+@export var view_cards_button_darkened: BaseButton
+@export var view_cards_button: BaseButton
 @export var early_reroll_view: Control
 @export var item_shelf: ItemShelf
-@export var hit_button: Button
-@export var stand_button: Button
+@export var hit_button: BaseButton
+@export var stand_button: BaseButton
 @export var hand_choice_prompt: Control
 @export var hand_choice_label: Label
-@export var hand_choice_finish: Button
+@export var hand_choice_finish: BaseButton
 
 func _ready():
 	min_score = GameGlobal.DUEL_GOALS[GameGlobal.current_duel_idx]
@@ -61,7 +62,7 @@ func _reroll_cards_pressed():
 		chips_display.add_child(ChipsRegistry.create_node(chip))
 	var chip_cnt = PlayerData.player_chips.size()
 	if chip_cnt > 0:
-		chips_display.add_theme_constant_override("separation", int((500.0 - 100.0 * chip_cnt) / chip_cnt))
+		chips_display.add_theme_constant_override("separation", int((800.0 - 170.0 * chip_cnt) / chip_cnt))
 	info_bar.update()
 	_update_score()
 	_set_actions_enabled(true)
@@ -113,7 +114,10 @@ func _update_score() -> void:
 
 func _set_score(value: float) -> void:
 	score = value
-	score_display.text = "SCORE: %s / %d" % [str(score).trim_suffix(".0"), max_cap()]
+	if _standing:
+		score_display.text = str(score).trim_suffix(".0")
+	else:
+		score_display.text = "%s/%d" % [str(score).trim_suffix(".0"), max_cap()]
 
 func _calculate_score() -> void:
 	var card_scores: Array[float] = []
@@ -229,13 +233,14 @@ func _set_actions_enabled(enabled: bool) -> void:
 	hit_button.disabled = not enabled or player_set.is_empty()
 	stand_button.disabled = not enabled
 	item_shelf.set_enabled(enabled)
-	
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
 		if _choosing_hand_card:
 			if not hand_choice_finish.disabled:
 				_cancel_hand_choice()
+		elif early_reroll_view.visible:
+			_reroll_cards_pressed()
 		else:
 			cards_preview.hide_cards()
 	if not _standing and event.is_action_pressed("cheat_win_round"):
@@ -252,7 +257,7 @@ func _view_cards_pressed():
 		return
 	cards_preview.show_cards(player_set, CardsPreview.Mode.VIEW_AVAILABLE)
 	view_all_cards_button_darkened.visible = false
-	view_cards_button.visible = true
+	view_cards_button_darkened.visible = true
 
 func _on_view_all_cards_pressed():
 	if cards_preview.visible:
@@ -260,7 +265,7 @@ func _on_view_all_cards_pressed():
 		return
 	cards_preview.show_cards(PlayerData.player_deck, CardsPreview.Mode.VIEW_AVAILABLE)
 	view_all_cards_button_darkened.visible = true
-	view_cards_button.visible = false
+	view_cards_button_darkened.visible = false
 
 func _darken_overlay_click(event):
 	if event is InputEventMouseButton:

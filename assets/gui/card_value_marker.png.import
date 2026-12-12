@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdyo6ciqo8ual"
-path="res://.godot/imported/tooltip.png-9e6556a177a2323d07b41738e7cfb1d7.ctex"
+uid="uid://bxv1jwy2i25nr"
+path="res://.godot/imported/card_value_marker.png-4578f1aeff707621fb7ee4d11e641b41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tooltip.png"
-dest_files=["res://.godot/imported/tooltip.png-9e6556a177a2323d07b41738e7cfb1d7.ctex"]
+source_file="res://assets/gui/card_value_marker.png"
+dest_files=["res://.godot/imported/card_value_marker.png-4578f1aeff707621fb7ee4d11e641b41.ctex"]
 
 [params]
 

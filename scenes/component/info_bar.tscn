@@ -1,26 +1,25 @@
 [gd_scene format=3 uid="uid://lynwuds8xbcp"]
 
-[ext_resource type="Texture2D" uid="uid://xruvs1bchbry" path="res://assets/info_bar.png" id="1_l6hft"]
+[ext_resource type="Texture2D" uid="uid://xruvs1bchbry" path="res://assets/gui/info_bar.png" id="1_l6hft"]
 [ext_resource type="Texture2D" uid="uid://bpbjlqaecxwnb" path="res://assets/round_marker/unknown.png" id="1_mph6p"]
 [ext_resource type="Script" uid="uid://h66vrywtwccw" path="res://scripts/info_bar.gd" id="1_yb4rc"]
 [ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="2_ydu4u"]
+[ext_resource type="Texture2D" uid="uid://f0c8yx3v55tq" path="res://assets/gui/deck.png" id="3_sjucl"]
+[ext_resource type="Texture2D" uid="uid://b3qhovlt48s2a" path="res://assets/gui/deck_click.png" id="4_02y36"]
+[ext_resource type="Texture2D" uid="uid://bbch1dbc7tdb" path="res://assets/gui/deck_hover.png" id="5_umx8r"]
 
 [node name="InfoBar" type="TextureRect" unique_id=1364468712 node_paths=PackedStringArray("round_score_markers", "money_display_label")]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -576.0
-offset_right = 1295.5448
-offset_bottom = 1048.7805
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-scale = Vector2(0.615, 0.615)
+grow_vertical = 2
 texture = ExtResource("1_l6hft")
-expand_mode = 1
 script = ExtResource("1_yb4rc")
 round_score_markers = NodePath("RoundScoreMarkers")
 money_display_label = NodePath("MoneyDisplay")
 
-[node name="ViewAllCardsBtn" type="Button" parent="." unique_id=1322457681]
+[node name="ViewAllCardsBtn" type="TextureButton" parent="." unique_id=439610652]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.056
@@ -29,10 +28,11 @@ anchor_right = 0.056
 anchor_bottom = 0.082
 offset_left = -88.80651
 offset_top = -66.00001
-offset_right = 77.19349
+offset_right = 77.1935
 offset_bottom = 65.21952
-theme_override_font_sizes/font_size = 24
-text = "View all cards"
+texture_normal = ExtResource("3_sjucl")
+texture_pressed = ExtResource("4_02y36")
+texture_hover = ExtResource("5_umx8r")
 script = ExtResource("2_ydu4u")
 
 [node name="RoundScoreMarkers" type="HBoxContainer" parent="." unique_id=1930488945]
@@ -67,14 +67,15 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -204.8783
-offset_top = 16.260164
-offset_right = -17.886353
-offset_bottom = 97.560974
+offset_left = -340.0
+offset_top = 19.0
+offset_right = -42.0
+offset_bottom = 102.73984
 grow_horizontal = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 50
-text = "CASH: X"
+theme_override_font_sizes/font_size = 64
+text = "WALLET: €0"
+horizontal_alignment = 2
 
-[connection signal="pressed" from="ViewAllCardsBtn" to="ViewAllCardsBtn" method="_on_pressed"]
 [connection signal="pressed" from="ViewAllCardsBtn" to="." method="_on_view_all_cards_btn_pressed"]
+[connection signal="pressed" from="ViewAllCardsBtn" to="ViewAllCardsBtn" method="_on_pressed"]

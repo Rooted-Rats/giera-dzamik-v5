@@ -24,6 +24,7 @@ static func create(text: String, anchor: Control) -> Tooltip:
 
 func show_tooltip() -> void:
 	control.modulate.a = 0.0
+	self.position.x += (size.x - get_parent().size.x) / 2
 	var tween := create_tween().set_trans(Tween.TRANS_CIRC)
 	tween.tween_property(control, "modulate:a", 1.0, 0.2)
 

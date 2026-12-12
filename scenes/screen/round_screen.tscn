@@ -1,41 +1,19 @@
 [gd_scene format=3 uid="uid://dvlkcj8figec4"]
 
 [ext_resource type="Script" uid="uid://bhb0wtja85qkj" path="res://scripts/round.gd" id="1_84nwy"]
-[ext_resource type="Shader" uid="uid://b1j4jtc3r8d43" path="res://assets/shader/rotating_background.gdshader" id="2_kuf61"]
 [ext_resource type="PackedScene" uid="uid://lynwuds8xbcp" path="res://scenes/component/info_bar.tscn" id="2_ps72f"]
 [ext_resource type="PackedScene" uid="uid://dg3unppixqkfs" path="res://scenes/component/cards_preview.tscn" id="3_34yy6"]
-[ext_resource type="Texture2D" uid="uid://d3uswy7wbhure" path="res://assets/background.png" id="4_l6d64"]
 [ext_resource type="Theme" uid="uid://djqcintoumwyg" path="res://assets/main_theme.tres" id="4_m83j4"]
 [ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="5_anx5q"]
+[ext_resource type="Texture2D" uid="uid://civ4mkj4o2apr" path="res://assets/gui/score_disp.png" id="5_l6d64"]
+[ext_resource type="Texture2D" uid="uid://f8sv2pxhw66n" path="res://assets/gui/set.png" id="6_fs6rp"]
 [ext_resource type="PackedScene" uid="uid://st0a4ua3q6v4" path="res://scenes/component/item_shelf.tscn" id="6_l6d64"]
+[ext_resource type="Texture2D" uid="uid://cb3iooqy1ec2t" path="res://assets/gui/set_click.png" id="7_wlrjd"]
+[ext_resource type="Texture2D" uid="uid://ygdtsdr2fphg" path="res://assets/gui/set_hover.png" id="8_fs6rp"]
+[ext_resource type="Texture2D" uid="uid://b3qhovlt48s2a" path="res://assets/gui/deck_click.png" id="8_wlrjd"]
+[ext_resource type="Texture2D" uid="uid://bbch1dbc7tdb" path="res://assets/gui/deck_hover.png" id="9_fs6rp"]
 
-[sub_resource type="Gradient" id="Gradient_34yy6"]
-offsets = PackedFloat32Array(0, 0.0882353, 0.34162897, 0.45022625, 0.61312217, 0.7760181, 0.84841627)
-colors = PackedColorArray(0.07591114, 0.35415116, 0.43106464, 1, 0.28588635, 0.38567868, 0.7280254, 1, 0.22653759, 0.6261766, 0.45787627, 1, 0.10045271, 0.6866881, 0.6296185, 1, 0.051371157, 0.524417, 0.6181007, 1, 0.043137256, 0.30980393, 0.5568628, 1, 0.28627452, 0.38431373, 0.7294118, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_34yy6"]
-gradient = SubResource("Gradient_34yy6")
-width = 100
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_jqshn"]
-noise_type = 0
-seed = 3
-frequency = 0.0303
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kuf61"]
-generate_mipmaps = false
-noise = SubResource("FastNoiseLite_jqshn")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ps72f"]
-shader = ExtResource("2_kuf61")
-shader_parameter/image_color = SubResource("GradientTexture1D_34yy6")
-shader_parameter/noise_color = SubResource("NoiseTexture2D_kuf61")
-shader_parameter/noise_magnitude = 0.106000005035
-shader_parameter/rotation_speed = 0.0050000002375
-
-[node name="RoundScreen" type="Control" unique_id=1971175001 node_paths=PackedStringArray("info_bar", "cards_display", "chips_display", "score_display", "cards_preview", "darken_overlay", "casino_side_display", "view_all_cards_button_darkened", "view_cards_button", "early_reroll_view", "item_shelf", "hit_button", "stand_button", "hand_choice_prompt", "hand_choice_label", "hand_choice_finish")]
-layout_mode = 3
+[node name="RoundScreen" type="ColorRect" unique_id=1477100718 node_paths=PackedStringArray("info_bar", "cards_display", "chips_display", "score_display", "cards_preview", "darken_overlay", "casino_side_display", "view_all_cards_button_darkened", "view_cards_button_darkened", "view_cards_button", "early_reroll_view", "item_shelf", "hit_button", "stand_button", "hand_choice_prompt", "hand_choice_label", "hand_choice_finish")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -44,59 +22,49 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("4_m83j4")
+color = Color(0.19215687, 0.22352941, 0.20784314, 1)
 script = ExtResource("1_84nwy")
 info_bar = NodePath("InfoBar")
 cards_display = NodePath("CardsDisp")
 chips_display = NodePath("ChipsDisp")
-score_display = NodePath("ScoreDisp")
+score_display = NodePath("ButtonsBar/Right/ScoreTexture/ScoreDisp")
 cards_preview = NodePath("CardsPreview")
 darken_overlay = NodePath("DarkenOverlay")
 casino_side_display = NodePath("CasinoSideDisp")
 view_all_cards_button_darkened = NodePath("DarkenOverlay/ViewAllCardsBtn")
-view_cards_button = NodePath("ViewCardsBtn")
+view_cards_button_darkened = NodePath("DarkenOverlay/ViewCardsBtn")
+view_cards_button = NodePath("ButtonsBar/Left/ViewCardsBtn")
 early_reroll_view = NodePath("EarlyRerollView")
 item_shelf = NodePath("ItemsShelf")
-hit_button = NodePath("HitButton")
-stand_button = NodePath("StandBtn")
+hit_button = NodePath("ButtonsBar/Left/HitButton")
+stand_button = NodePath("ButtonsBar/Right/StandBtn")
 hand_choice_prompt = NodePath("HandChoicePrompt")
 hand_choice_label = NodePath("HandChoicePrompt/Label")
 hand_choice_finish = NodePath("HandChoicePrompt/FinishBtn")
-
-[node name="BG" type="TextureRect" parent="." unique_id=1566821234]
-material = SubResource("ShaderMaterial_ps72f")
-use_parent_material = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("4_l6d64")
-expand_mode = 1
+metadata/_edit_lock_ = true
 
 [node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("2_ps72f")]
-layout_mode = 0
-anchors_preset = 0
-anchor_left = 0.0
-anchor_right = 0.0
-offset_left = 0.0
-offset_right = 1876.4229
-grow_horizontal = 1
+layout_mode = 1
+metadata/_edit_lock_ = true
 
 [node name="CardsDisp" type="FlowContainer" parent="." unique_id=768892002]
-custom_minimum_size = Vector2(0, 250)
-custom_maximum_size = Vector2(1152, -1)
+custom_minimum_size = Vector2(1600, 670)
+custom_maximum_size = Vector2(1600, 670)
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.523
-anchor_right = 1.0
-anchor_bottom = 0.79200006
-offset_left = 50.0
-offset_right = -50.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = -292.0
+offset_right = 800.0
+offset_bottom = 408.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 alignment = 1
 last_wrap_alignment = 2
+reverse_fill = true
 
 [node name="HandChoicePrompt" type="VBoxContainer" parent="." unique_id=1392867589]
 visible = false
@@ -121,9 +89,10 @@ theme_type_variation = &"HeaderLarge"
 horizontal_alignment = 1
 
 [node name="FinishBtn" type="Button" parent="HandChoicePrompt" unique_id=995120254]
-custom_minimum_size = Vector2(120, 0)
+custom_minimum_size = Vector2(170, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_type_variation = &"MainMenuButton"
 text = "Cancel"
 script = ExtResource("5_anx5q")
 transition_type = 0
@@ -133,21 +102,19 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_right = 130.0
 grow_vertical = 2
 round_screen = NodePath("..")
 
 [node name="ChipsDisp" type="VBoxContainer" parent="." unique_id=1703345416]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.94900006
+anchors_preset = 6
+anchor_left = 1.0
 anchor_top = 0.5
-anchor_right = 0.94900006
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -58.248047
-offset_top = -228.0
-offset_right = 58.751953
-offset_bottom = 272.0
+offset_left = -156.0
+offset_top = -400.0
+offset_bottom = 400.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = -5
@@ -158,97 +125,129 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -35.0
-offset_top = 106.0
-offset_right = 36.0
-offset_bottom = 129.0
+offset_left = -139.0
+offset_top = 150.0
+offset_right = 140.0
+offset_bottom = 259.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"HeaderLarge"
 text = "TO HIT: 9"
 
-[node name="ScoreDisp" type="Label" parent="." unique_id=1451688499]
+[node name="ButtonsBar" type="HBoxContainer" parent="." unique_id=379239186]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = -1
+anchor_top = 0.873
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -187.0
-offset_top = -58.0
-offset_right = -58.0
-offset_bottom = -35.0
-grow_horizontal = 0
-grow_vertical = 0
+anchor_bottom = 0.975
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 1000
+alignment = 1
 
-[node name="HitButton" type="Button" parent="." unique_id=53505636]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 154.0
-offset_top = -100.0
-offset_right = 301.0
-offset_bottom = -29.0
-grow_vertical = 0
+[node name="Left" type="HBoxContainer" parent="ButtonsBar" unique_id=1523080079]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="ViewCardsBtn" type="TextureButton" parent="ButtonsBar/Left" unique_id=102946662]
+custom_maximum_size = Vector2(120, 110)
+layout_mode = 2
+texture_normal = ExtResource("6_fs6rp")
+texture_pressed = ExtResource("7_wlrjd")
+texture_hover = ExtResource("8_fs6rp")
+stretch_mode = 5
+script = ExtResource("5_anx5q")
+transition_type = 0
+
+[node name="HitButton" type="Button" parent="ButtonsBar/Left" unique_id=53505636]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_type_variation = &"MainMenuButton"
 text = "HIT"
 script = ExtResource("5_anx5q")
 transition_type = 0
 click_sound = 1
 
-[node name="StandBtn" type="Button" parent="." unique_id=1087515086]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -347.0
-offset_top = -108.0
-offset_right = -200.0
-offset_bottom = -37.0
-grow_horizontal = 0
-grow_vertical = 0
+[node name="Right" type="HBoxContainer" parent="ButtonsBar" unique_id=1262078170]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="StandBtn" type="Button" parent="ButtonsBar/Right" unique_id=1087515086]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_type_variation = &"MainMenuButton"
 text = "STAND"
 script = ExtResource("5_anx5q")
 transition_type = 0
 
+[node name="ScoreTexture" type="TextureRect" parent="ButtonsBar/Right" unique_id=941797423]
+layout_mode = 2
+texture = ExtResource("5_l6d64")
+
+[node name="ScoreDisp" type="Label" parent="ButtonsBar/Right/ScoreTexture" unique_id=1451688499]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.75
+offset_top = -31.5
+offset_right = 53.75
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"HeaderMedium"
+text = "X/11"
+horizontal_alignment = 1
+
 [node name="DarkenOverlay" type="ColorRect" parent="." unique_id=1483355938]
-visible = false
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.14901961, 0.1764706, 0.20784314, 0.94509804)
 
-[node name="ViewAllCardsBtn" type="Button" parent="DarkenOverlay" unique_id=794486750]
+[node name="ViewCardsBtn" type="TextureButton" parent="DarkenOverlay" unique_id=1045467539]
 visible = false
+custom_maximum_size = Vector2(120, 110)
 layout_mode = 0
-offset_left = 16.0
-offset_top = 20.0
-offset_right = 130.0
-offset_bottom = 51.0
-text = "View all cards"
+offset_left = 90.0
+offset_top = 935.0
+offset_right = 210.0
+offset_bottom = 1055.0
+texture_normal = ExtResource("7_wlrjd")
+texture_hover = ExtResource("8_fs6rp")
+stretch_mode = 0
 script = ExtResource("5_anx5q")
 transition_type = 0
 
-[node name="ViewCardsBtn" type="Button" parent="." unique_id=1398361981]
+[node name="ViewAllCardsBtn" type="TextureButton" parent="DarkenOverlay" unique_id=53268936]
 visible = false
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = -108.0
-offset_right = 134.0
-offset_bottom = -11.0
-grow_vertical = 0
-text = "preview cards"
+layout_mode = 0
+offset_left = 27.0
+offset_top = 20.0
+offset_right = 168.0
+offset_bottom = 148.0
+texture_normal = ExtResource("8_wlrjd")
+texture_hover = ExtResource("9_fs6rp")
 script = ExtResource("5_anx5q")
 transition_type = 0
 
 [node name="EarlyRerollView" type="Control" parent="." unique_id=1745617384]
-anchors_preset = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -921.0
+offset_top = -487.0
+offset_right = 921.0
+offset_bottom = 487.0
+grow_horizontal = 2
+grow_vertical = 2
 metadata/_edit_lock_ = true
 
 [node name="Title" type="Label" parent="EarlyRerollView" unique_id=835465493]
@@ -267,15 +266,17 @@ vertical_alignment = 2
 
 [node name="ContinueToGameBtn" type="Button" parent="EarlyRerollView" unique_id=117789408]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -60.0
-offset_top = 200.0
-offset_right = 60.0
+anchor_bottom = 1.0
+offset_left = -94.25
+offset_top = -72.0
+offset_right = 94.25
 grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"MainMenuButton"
 text = "Continue"
 script = ExtResource("5_anx5q")
 transition_type = 0
@@ -286,15 +287,17 @@ layout_mode = 1
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HandChoicePrompt/FinishBtn" to="." method="_cancel_hand_choice"]
 [connection signal="pressed" from="HandChoicePrompt/FinishBtn" to="HandChoicePrompt/FinishBtn" method="_on_pressed"]
-[connection signal="pressed" from="HitButton" to="." method="hit"]
-[connection signal="pressed" from="HitButton" to="HitButton" method="_on_pressed"]
-[connection signal="pressed" from="StandBtn" to="." method="stand"]
-[connection signal="pressed" from="StandBtn" to="StandBtn" method="_on_pressed"]
+[connection signal="pressed" from="ButtonsBar/Left/ViewCardsBtn" to="." method="_view_cards_pressed"]
+[connection signal="pressed" from="ButtonsBar/Left/ViewCardsBtn" to="ButtonsBar/Left/ViewCardsBtn" method="_on_pressed"]
+[connection signal="pressed" from="ButtonsBar/Left/HitButton" to="." method="hit"]
+[connection signal="pressed" from="ButtonsBar/Left/HitButton" to="ButtonsBar/Left/HitButton" method="_on_pressed"]
+[connection signal="pressed" from="ButtonsBar/Right/StandBtn" to="." method="stand"]
+[connection signal="pressed" from="ButtonsBar/Right/StandBtn" to="ButtonsBar/Right/StandBtn" method="_on_pressed"]
 [connection signal="gui_input" from="DarkenOverlay" to="." method="_darken_overlay_click"]
+[connection signal="pressed" from="DarkenOverlay/ViewCardsBtn" to="." method="_view_cards_pressed"]
+[connection signal="pressed" from="DarkenOverlay/ViewCardsBtn" to="DarkenOverlay/ViewCardsBtn" method="_on_pressed"]
 [connection signal="pressed" from="DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="DarkenOverlay/ViewAllCardsBtn" to="DarkenOverlay/ViewAllCardsBtn" method="_on_pressed"]
-[connection signal="pressed" from="ViewCardsBtn" to="." method="_view_cards_pressed"]
-[connection signal="pressed" from="ViewCardsBtn" to="ViewCardsBtn" method="_on_pressed"]
 [connection signal="pressed" from="EarlyRerollView/ContinueToGameBtn" to="." method="_reroll_cards_pressed"]
 [connection signal="pressed" from="EarlyRerollView/ContinueToGameBtn" to="EarlyRerollView/ContinueToGameBtn" method="_on_pressed"]
 [connection signal="visibility_changed" from="CardsPreview" to="." method="_on_cards_preview_visibility_changed"]

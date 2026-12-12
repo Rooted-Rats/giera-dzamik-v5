@@ -5,7 +5,7 @@ class_name Shop extends Control
 
 @export var cards_preview: CardsPreview
 @export var darken_overlay: ColorRect
-@export var view_cards_button: Button
+@export var view_cards_button: BaseButton
 @export var card_preview_control: Control
 @export var card_select_control: Control
 @export var upgrade_option_button_1: Button

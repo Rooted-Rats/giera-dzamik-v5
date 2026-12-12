@@ -10,11 +10,11 @@ config_version=5
 
 [application]
 
-config/name="Drużyna Pierścienia z Lumpeksu poszła na gamejama"
+config/name="Misdeal"
 config/description="Drużyna Pierścienia z Lumpeksu poszła na gamejama o robieniu hazardu"
 run/main_scene="uid://flooiln4wb54"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="uid://dr6vtnlty0wmf"
+config/icon="uid://dcpfr1pwww485"
 
 [autoload]
 
@@ -27,8 +27,9 @@ ChipsRegistry="*uid://b43slrjodrgpo"
 
 [display]
 
-window/size/window_width_override=1280
-window/size/window_height_override=720
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

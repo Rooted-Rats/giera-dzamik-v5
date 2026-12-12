@@ -11,7 +11,7 @@ var won_marker := preload("res://assets/round_marker/won.png")
 func update():
 	if hide_round_score_markers:
 		round_score_markers.visible = false
-	money_display_label.text = "CASH: " + str(PlayerData.player_money)
+	money_display_label.text = "WALLET: €" + str(PlayerData.player_money)
 	for i in 3:
 		var state = GameGlobal.rounds_state[i]
 		match state:
