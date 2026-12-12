@@ -9,7 +9,9 @@ var score := 0.0
 var max_cap_bonus := 0
 var hand_value_bonus := 0
 var _choosing_hand_card := false
+var _standing := false
 var min_score: int
+var chips_activated_this_round := 0.0
 
 @export var info_bar: InfoBar
 @export var cards_display: Control
@@ -40,6 +42,7 @@ func _ready():
 	player_set = shuffled.slice(0, PlayerData.player_set_size)
 	cards_preview.show_cards(player_set, CardsPreview.Mode.REROLL)
 	_show_items()
+	_update_score()
 	_set_actions_enabled(false)
 
 func _reroll_cards_pressed():
@@ -58,43 +61,47 @@ func _reroll_cards_pressed():
 	for chip in PlayerData.player_chips:
 		chips_display.add_child(ChipsRegistry.create_node(chip))
 	var chip_cnt = PlayerData.player_chips.size()
-	chips_display.add_theme_constant_override("separation", (500.-100. * chip_cnt)/chip_cnt)
+	if chip_cnt > 0:
+		chips_display.add_theme_constant_override("separation", int((500.0 - 100.0 * chip_cnt) / chip_cnt))
 	info_bar.update()
 	_update_score()
 	_set_actions_enabled(true)
 
-func hit(card_comparator: Callable = func(_c1, _c2): return true):
-	if player_set.size() <= 1:
-		hit_button.disabled = true
-	if player_set.size() == 0:
+func hit(card_comparator: Callable = Callable()):
+	if _standing or _choosing_hand_card or player_set.is_empty():
 		return
 	var cards = player_set.duplicate()
 	cards.shuffle()
-	cards.sort_custom(card_comparator)
+	if card_comparator.is_valid():
+		cards.sort_custom(card_comparator)
 	var card: Card = cards[0]
 	player_set.erase(card)
+	hit_button.disabled = player_set.is_empty()
 
-	var drawn_card: Card = card.duplicate(DUPLICATE_DEFAULT | DUPLICATE_INTERNAL_STATE)
+	# Let the hand lay out the card without copying its internal preview offsets.
+	var drawn_card: Card = card.duplicate()
 	placed_cards.append(drawn_card)
 	drawn_card.clicked.connect(_on_hand_card_clicked)
 	cards_display.add_child(drawn_card)
+	drawn_card.show_value(drawn_card.get_value())
 	drawn_card._start_shake(-2)
-
-	await get_tree().process_frame
-
 	_update_score()
 	await drawn_card.hit(self)
 
 func stand():
+	if _standing or _choosing_hand_card or early_reroll_view.visible:
+		return
+	_standing = true
+	_set_actions_enabled(false)
+	cards_preview.hide_cards()
 	for chip in PlayerData.player_chips:
 		for callback in chip.callbacks:
 			callback.after_round(self)
 	if score > max_cap():
 		RoundEndScreen.create(GameGlobal.RoundState.LOST, score, true, max_cap(), self)
 		return
-	await _update_score(true)
-	score_display.text = "SCORE: " + str(score)
-	RoundEndScreen.create(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score, false, max_cap() ,self)
+	await _calculate_score()
+	RoundEndScreen.create(GameGlobal.RoundState.WON if score >= min_score else GameGlobal.RoundState.LOST, score, false, max_cap(), self)
 
 func end_round(roundstate: GameGlobal.RoundState):
 	GameGlobal.round_end(roundstate, score)
@@ -102,100 +109,62 @@ func end_round(roundstate: GameGlobal.RoundState):
 func max_cap() -> int:
 	return PlayerData.max_cap + max_cap_bonus
 
-func _update_score(is_stand := false) -> void:
-	if is_stand:
-		score = await _calculate_score()
-	else:
-		score = placed_cards.reduce(func(accum: float, card: Card): return accum + card.get_value(), hand_value_bonus)
-	var score_str := str(int(score)) if score == int(score) else str(score)
-	score_display.text = "SCORE: " + score_str + " / " + str(max_cap())
+func _update_score() -> void:
+	_set_score(placed_cards.reduce(func(total: float, card: Card): return total + card.get_value(), float(hand_value_bonus)))
 
-func _calculate_score() -> float:
-	var card_scores: Dictionary = {}
-	var changed_cards: Dictionary = {}
-	var blinked_chips: Dictionary = {}
+func _set_score(value: float) -> void:
+	score = value
+	score_display.text = "SCORE: %s / %d" % [str(score).trim_suffix(".0"), max_cap()]
 
+func _calculate_score() -> void:
+	var card_scores: Array[float] = []
 	for card: Card in placed_cards:
-		if not is_instance_valid(card):
-			continue
+		card_scores.append(card.get_value())
 
-		var card_score: float = card.get_value()
-
-		for i in range(PlayerData.player_chips.size()):
+	for card_index in placed_cards.size():
+		var card := placed_cards[card_index]
+		for i in PlayerData.player_chips.size():
 			var chip: LuckyChip = PlayerData.player_chips[i]
-
 			if not chip.apply_per_card:
 				continue
 
-			var old_value: float = card_score
-			var new_value: float = chip.modified_score(
-				old_value, card, self
-			)
+			var old_value := card_scores[card_index]
+			var new_value := chip.modified_score(old_value, card, self)
+			if old_value == new_value:
+				continue
+			card_scores[card_index] = new_value
+			_set_score(card_scores.reduce(func(total: float, value: float): return total + value, float(hand_value_bonus)))
+			AudioPlayer.play_card_click()
+			card.play_chip_impact(new_value)
+			await _animate_chip(i)
 
-			card_score = new_value
-
-			if not is_equal_approx(old_value, new_value):
-				if not blinked_chips.has(i):
-					var chip_node := _get_chip_node(i)
-					if is_instance_valid(chip_node):
-						await _blink_chip(chip_node)
-
-					blinked_chips[i] = true
-
-				changed_cards[card] = true
-
-				await card.hop_up()
-				await card.bounce_show_value(card_score)
-
-				await get_tree().create_timer(0.12).timeout
-
-		card_scores[card] = card_score
-
-	for card: Card in placed_cards:
-		if not is_instance_valid(card):
-			continue
-
-		if not changed_cards.has(card):
-			await card.bounce_show_value(card_scores[card])
-
-	var total: float = hand_value_bonus
-
-	for card: Card in placed_cards:
-		if is_instance_valid(card):
-			total += card_scores[card]
-
-	for i in range(PlayerData.player_chips.size()):
+	for i in PlayerData.player_chips.size():
 		var chip: LuckyChip = PlayerData.player_chips[i]
-
 		if chip.apply_per_card:
 			continue
 
-		var old_total: float = total
-		total = chip.modified_score(total, null, self)
+		var previous_values := card_scores.duplicate()
+		var new_score := chip.modified_score(score, null, self, card_scores)
+		if new_score == score and previous_values == card_scores:
+			continue
+		_set_score(new_score)
+		AudioPlayer.play_card_click()
+		for card_index in placed_cards.size():
+			if previous_values[card_index] != card_scores[card_index]:
+				placed_cards[card_index].play_chip_impact(card_scores[card_index])
+		await _animate_chip(i)
 
-		if not is_equal_approx(old_total, total):
-			var chip_node := _get_chip_node(i)
-
-			if is_instance_valid(chip_node):
-				await _blink_chip(chip_node)
-
-	await get_tree().create_timer(0.8).timeout
-
-	return total
-
-func _get_chip_node(idx: int) -> Control:
-	if not is_instance_valid(chips_display):
-		return null
-
-	if idx < 0 or idx >= chips_display.get_child_count():
-		return null
-
-	return chips_display.get_child(idx) as Control
+func _animate_chip(index: int) -> void:
+	var chip := chips_display.get_child(index) as LuckyChipNode
+	chips_activated_this_round += 1
+	var delay: float = min(((4*chips_activated_this_round**2)/chips_activated_this_round**3), 1)
+	await chip.play_activation(delay)
 
 func change_hand_card_value(card: Card, delta: float) -> void:
 	if card == null:
 		return
 	card.temporary_round_bonus += delta
+	card.show_value(card.get_value())
 	_update_score()
 
 func choose_cards_from_hand(action: String, count := 2, cancellable := false) -> Array[Card]:
@@ -204,7 +173,7 @@ func choose_cards_from_hand(action: String, count := 2, cancellable := false) ->
 	if amount == 0:
 		return chosen
 	var prompt := "Choose %d card%s %s" % [amount, "" if amount == 1 else "s", action]
-	hand_choice_finish.visible = true
+	hand_choice_finish.text = "Cancel" if cancellable else "Confirm"
 	hand_choice_finish.disabled = not cancellable
 	_choosing_hand_card = true
 	_set_actions_enabled(false)
@@ -238,7 +207,6 @@ func choose_cards_from_hand(action: String, count := 2, cancellable := false) ->
 		card.selected = false
 
 	hand_choice_prompt.visible = false
-	hand_choice_finish.visible = true
 	_set_actions_enabled(true)
 	return chosen
 
@@ -265,6 +233,8 @@ func _show_items() -> void:
 		items_display.add_child(button)
 
 func _use_item(button: ItemButton) -> void:
+	if _standing or _choosing_hand_card:
+		return
 	@warning_ignore("redundant_await")
 	var used: bool = await button.item.use(self)
 	if used:
@@ -273,7 +243,7 @@ func _use_item(button: ItemButton) -> void:
 		_update_score()
 
 func _set_actions_enabled(enabled: bool) -> void:
-	hit_button.disabled = not enabled
+	hit_button.disabled = not enabled or player_set.is_empty()
 	stand_button.disabled = not enabled
 	for button in items_display.get_children():
 		(button as ItemButton).disabled = not enabled
@@ -285,7 +255,7 @@ func _input(event):
 				_cancel_hand_choice()
 		else:
 			cards_preview.hide_cards()
-	if event.is_action_pressed("cheat_win_round"):
+	if not _standing and event.is_action_pressed("cheat_win_round"):
 		if early_reroll_view.visible:
 			_reroll_cards_pressed()
 		for chip in PlayerData.player_chips:
@@ -318,104 +288,3 @@ func _on_cards_preview_visibility_changed():
 	darken_overlay.visible = cards_preview.visible
 	if not cards_preview.visible:
 		view_cards_button.visible = true
-
-func _animate_chips_bottom_to_top() -> void:
-	if not is_instance_valid(chips_display):
-		return
-
-	var chip_nodes := chips_display.get_children()
-	for i in range(chip_nodes.size() - 1, -1, -1):
-		var chip_node := chip_nodes[i] as Control
-		if not is_instance_valid(chip_node):
-			continue
-
-		await _blink_chip(chip_node)
-
-		var chip := _get_chip_from_node(chip_node, i)
-		for card: Card in placed_cards:
-			if not is_instance_valid(card):
-				continue
-			if _chip_affects_card(chip, card):
-				card.hop_up()
-
-		await get_tree().create_timer(0.16).timeout
-
-
-
-func _blink_chip(chip_node: Control) -> void:
-	if not is_instance_valid(chip_node):
-		return
-
-	var original_scale := chip_node.scale
-	var original_alpha := chip_node.modulate.a
-
-	var tween := create_tween()
-
-	tween.tween_property(
-		chip_node,
-		"modulate:a",
-		0.25,
-		0.12
-	)
-
-	tween.parallel().tween_property(
-		chip_node,
-		"scale",
-		original_scale * 1.12,
-		0.12
-	)
-
-	tween.tween_property(
-		chip_node,
-		"modulate:a",
-		original_alpha,
-		0.12
-	)
-
-	tween.parallel().tween_property(
-		chip_node,
-		"scale",
-		original_scale,
-		0.12
-	)
-
-	await tween.finished
-
-
-
-func _get_chip_from_node(chip_node: Node, idx: int) -> LuckyChip:
-	if "chip" in chip_node and chip_node.chip is LuckyChip:
-		return chip_node.chip
-	if idx >= 0 and idx < PlayerData.player_chips.size():
-		return PlayerData.player_chips[idx]
-	return null
-
-
-func _chip_affects_card(chip: LuckyChip, card: Card) -> bool:
-	if chip == null or card == null:
-		return false
-
-	if not chip.apply_per_card:
-		return false
-
-	if chip.conditions_disabled:
-		return true
-
-	for condition in chip.conditions:
-		if condition != null and not condition.check(card, self):
-			return false
-
-	return true
-
-func _chip_affects_total(chip: LuckyChip) -> bool:
-	if chip == null or chip.apply_per_card:
-		return false
-
-	if chip.conditions_disabled:
-		return true
-
-	for condition in chip.conditions:
-		if condition != null and not condition.check(null, self):
-			return false
-
-	return true
