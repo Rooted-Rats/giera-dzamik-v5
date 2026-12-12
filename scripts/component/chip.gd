@@ -3,7 +3,6 @@ class_name LuckyChipNode extends Control
 var chip: LuckyChip
 var just_bought: bool = false:
 	set(value):
-		print("test")
 		shaker.enabled = not value
 		texture_button.tooltip_text = ""
 		just_bought = value
