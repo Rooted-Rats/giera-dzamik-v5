@@ -32,5 +32,4 @@ description = "Value of the card with the highest absolute value is doubled"
 texture = ExtResource("5_fvsuf")
 conditions = Array[ExtResource("2_x2uco")]([SubResource("Resource_c7s3e")])
 modifiers = Array[ExtResource("3_wj00j")]([SubResource("Resource_wj00j")])
-apply_per_card = false
 metadata/_custom_type_script = "uid://c41s8aaitchoa"
