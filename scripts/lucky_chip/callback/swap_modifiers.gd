@@ -3,10 +3,8 @@ extends LuckyChipCallback
 
 func other_chip_pre_score(chip: LuckyChip) -> void:
 	for modifier in chip.modifiers:
-		if modifier is MathOperation:
+		if modifier is MathOperation and modifier.operation != MathOperation.Operation.Exponent:
 			modifier.operation = MathOperation.Operation.Add if modifier.operation == MathOperation.Operation.Multiply else MathOperation.Operation.Multiply
 
 func other_chip_post_score(chip: LuckyChip) -> void:
-	for modifier in chip.modifiers:
-		if modifier is MathOperation:
-			modifier.operation = MathOperation.Operation.Add if modifier.operation == MathOperation.Operation.Multiply else MathOperation.Operation.Multiply
+	other_chip_pre_score(chip)

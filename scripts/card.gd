@@ -30,16 +30,14 @@ const animation_step := 0.05
 
 const val_to_name := {-5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "negtwo", -1.: "negace", 1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five", 6.: "six", 7.: "seven", 8.: "eight", 0.25: "fourth", 0.33: "third", 0.5: "half"}
 
-var _impact_tween: Tween
-var _value_tween: Tween
+var _shake_tween: Tween
 
 @export var price_label: Label
 @export var cross: TextureRect
 @export var main_texture: TextureRect
-@export var value_marker_texture: TextureRect
 @export var value_label: Label
 @export var value_marker: Container
-@export var bounce_root: Control
+@export var artwork: Control
 
 @export var default_value: float
 @export var special_type: Type
@@ -110,7 +108,7 @@ func get_price() -> int:
 func hit(round_data: RoundScreen) -> void:
 	AudioPlayer.play_hit()
 	match special_type:
-		Type.UnoPlus2: _hit_most_common_suit(round_data)
+		Type.UnoPlus2: await _hit_most_common_suit(round_data)
 		Type.Water:
 			var removed := await _throw_out_hand_cards(round_data)
 			for i in removed:
@@ -123,7 +121,7 @@ func _hit_most_common_suit(round_data: RoundScreen) -> void:
 	var counts := {}
 	for card: Card in round_data.player_set:
 		counts[card.suit] = counts.get(card.suit, 0) + 1
-	round_data.hit(func(c1: Card, c2: Card) -> bool: return counts[c1.suit] < counts[c2.suit])
+	await round_data.hit(func(c1: Card, c2: Card) -> bool: return counts[c1.suit] > counts[c2.suit])
 
 func _change_hand_card_values(round_data: RoundScreen, delta: float) -> void:
 	var action := "INCREASE" if delta > 0 else "DECREASE"
@@ -186,146 +184,19 @@ func _on_mouse_entered() -> void:
 	add_child(tooltip)
 
 func _start_shake(amp: float = 1.0) -> void:
-	self.pivot_offset = self.size * 0.5
-
-	var shake_tween = create_tween()
-	shake_tween.tween_property(self, "rotation", animation_angle * amp, animation_step)
-	shake_tween.tween_property(self, "rotation", -animation_angle * amp, animation_step)
-	shake_tween.tween_property(self, "rotation", -animation_angle * 0.5 * amp, animation_step)
-	shake_tween.tween_property(self, "rotation", 0.0, animation_step)
-
-func _format_value(value: float) -> String:
-	return str(value)
+	if _shake_tween and _shake_tween.is_running():
+		_shake_tween.kill()
+	artwork.pivot_offset = size * 0.5
+	_shake_tween = create_tween()
+	_shake_tween.tween_property(artwork, "rotation", animation_angle * amp, animation_step)
+	_shake_tween.tween_property(artwork, "rotation", -animation_angle * amp, animation_step)
+	_shake_tween.tween_property(artwork, "rotation", -animation_angle * 0.5 * amp, animation_step)
+	_shake_tween.tween_property(artwork, "rotation", 0.0, animation_step)
 
 func show_value(value: float) -> void:
-	value_label.text = str(value)
+	value_label.text = str(round(value*100)/100).trim_suffix(".0")
 	value_marker.show()
 
-func play_chip_impact(value: float, height: float = 24.0) -> void:
-	var target: Control = bounce_root if is_instance_valid(bounce_root) else self
-
-	if _impact_tween and _impact_tween.is_running():
-		_impact_tween.kill()
-
-	if _value_tween and _value_tween.is_running():
-		_value_tween.kill()
-
-	value_label.text = _format_value(value)
-
-	value_marker.show()
-	value_marker.pivot_offset = value_marker.size * 0.5
-	value_marker.scale = Vector2.ONE
-
-	var start_position := target.position
-	var up_position := start_position + Vector2(0, -height)
-
-	_impact_tween = create_tween()
-
-	_impact_tween.tween_property(
-		target,
-		"position",
-		up_position,
-		0.13
-	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-
-	_impact_tween.parallel().tween_property(
-		value_marker,
-		"scale",
-		Vector2(1.2, 1.2),
-		0.13
-	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-	_impact_tween.tween_property(
-		target,
-		"position",
-		start_position,
-		0.22
-	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-	_impact_tween.parallel().tween_property(
-		value_marker,
-		"scale",
-		Vector2.ONE,
-		0.22
-	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-	await _impact_tween.finished
-
-	if is_instance_valid(target):
-		target.position = start_position
-
-func bounce_show_value(value: float) -> void:
-	var value_str := str(int(value)) if value == int(value) else str(value)
-	value_label.text = value_str
-
-	if not is_instance_valid(value_marker):
-		return
-
-	if _value_tween and _value_tween.is_running():
-		_value_tween.kill()
-
-	value_marker.show()
-	value_marker.pivot_offset = value_marker.size * 0.5
-	value_marker.scale = Vector2(0.5, 0.5)
-	value_marker.modulate.a = 0.0
-
-	_value_tween = create_tween()
-	_value_tween.set_parallel(true)
-
-	_value_tween.tween_property(
-		value_marker,
-		"scale",
-		Vector2.ONE,
-		0.2
-	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-	_value_tween.tween_property(
-		value_marker,
-		"modulate:a",
-		1.0,
-		0.18
-	)
-
-	await _value_tween.finished
-
-var _hop_tween: Tween
-var _hop_target: Control
-var _hop_home_position := Vector2.ZERO
-var _hop_home_set := false
-
-func hop_up(height: float = 24.0) -> void:
-	var target: Control = bounce_root if is_instance_valid(bounce_root) else self
-
-	if _hop_tween and _hop_tween.is_running():
-		_hop_tween.kill()
-
-		if is_instance_valid(_hop_target):
-			_hop_target.position = _hop_home_position
-
-	if target != _hop_target or not _hop_home_set:
-		_hop_target = target
-		_hop_home_position = target.position
-		_hop_home_set = true
-
-	var up_position := _hop_home_position + Vector2(0, -height)
-
-	_hop_tween = create_tween()
-
-	_hop_tween.tween_property(
-		target,
-		"position",
-		up_position,
-		0.13
-	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-
-	_hop_tween.tween_property(
-		target,
-		"position",
-		_hop_home_position,
-		0.22
-	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-	await _hop_tween.finished
-
-	if is_instance_valid(target):
-		target.position = _hop_home_position
+func play_chip_impact(value: float) -> void:
+	show_value(value)
+	_start_shake(1.5)

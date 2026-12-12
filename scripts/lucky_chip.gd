@@ -14,15 +14,17 @@ extends Resource
 
 var conditions_disabled := false
 
-func modified_score(score: float, card: Card, round_data: RoundScreen) -> float:
+func modified_score(score: float, card: Card, round_data: RoundScreen, card_scores: Array[float] = []) -> float:
 	if apply_per_card == (card == null):
 		return score
 	for chip in PlayerData.player_chips:
 		for callback in chip.callbacks:
 			callback.other_chip_pre_score(self)
-	if not conditions_disabled and conditions.any(func(condition): return not condition.check(card, round_data)):
-		return score
-	var result = modifiers.reduce(func(accum, modifier): return modifier.apply(accum, round_data), score)
+	var result := score
+	if conditions_disabled or conditions.all(func(condition): return condition.check(card, round_data)):
+		for modifier in modifiers:
+			result = modifier.apply(result, round_data, card_scores)
+	# Pre-score callbacks temporarily change the chip even when its conditions fail.
 	for chip in PlayerData.player_chips:
 		for callback in chip.callbacks:
 			callback.other_chip_post_score(self)
