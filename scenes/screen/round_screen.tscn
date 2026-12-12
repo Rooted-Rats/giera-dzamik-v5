@@ -80,6 +80,7 @@ offset_right = 1152.0
 grow_horizontal = 1
 
 [node name="CardsDisp" type="FlowContainer" parent="." unique_id=768892002]
+custom_minimum_size = Vector2(0, 250)
 custom_maximum_size = Vector2(1152, -1)
 layout_mode = 1
 anchors_preset = -1

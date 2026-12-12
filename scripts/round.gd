@@ -110,16 +110,86 @@ func _update_score(is_stand := false) -> void:
 	score_display.text = "SCORE: " + score_str + " / " + str(max_cap())
 
 func _calculate_score() -> float:
-	var total: float = hand_value_bonus
+	var card_scores: Dictionary = {}
+	var changed_cards: Dictionary = {}
+	var blinked_chips: Dictionary = {}
+
 	for card: Card in placed_cards:
-		var card_score := card.get_value()
-		for chip in PlayerData.player_chips:
-			card_score = chip.modified_score(card_score, card, self)
-		await card.bounce_show_value(card_score)
-		total += card_score
-	for chip in PlayerData.player_chips:
+		if not is_instance_valid(card):
+			continue
+
+		var card_score: float = card.get_value()
+
+		for i in range(PlayerData.player_chips.size()):
+			var chip: LuckyChip = PlayerData.player_chips[i]
+
+			if not chip.apply_per_card:
+				continue
+
+			var old_value: float = card_score
+			var new_value: float = chip.modified_score(
+				old_value, card, self
+			)
+
+			card_score = new_value
+
+			if not is_equal_approx(old_value, new_value):
+				if not blinked_chips.has(i):
+					var chip_node := _get_chip_node(i)
+					if is_instance_valid(chip_node):
+						await _blink_chip(chip_node)
+
+					blinked_chips[i] = true
+
+				changed_cards[card] = true
+
+				await card.hop_up()
+				await card.bounce_show_value(card_score)
+
+				await get_tree().create_timer(0.12).timeout
+
+		card_scores[card] = card_score
+
+	for card: Card in placed_cards:
+		if not is_instance_valid(card):
+			continue
+
+		if not changed_cards.has(card):
+			await card.bounce_show_value(card_scores[card])
+
+	var total: float = hand_value_bonus
+
+	for card: Card in placed_cards:
+		if is_instance_valid(card):
+			total += card_scores[card]
+
+	for i in range(PlayerData.player_chips.size()):
+		var chip: LuckyChip = PlayerData.player_chips[i]
+
+		if chip.apply_per_card:
+			continue
+
+		var old_total: float = total
 		total = chip.modified_score(total, null, self)
+
+		if not is_equal_approx(old_total, total):
+			var chip_node := _get_chip_node(i)
+
+			if is_instance_valid(chip_node):
+				await _blink_chip(chip_node)
+
+	await get_tree().create_timer(0.8).timeout
+
 	return total
+
+func _get_chip_node(idx: int) -> Control:
+	if not is_instance_valid(chips_display):
+		return null
+
+	if idx < 0 or idx >= chips_display.get_child_count():
+		return null
+
+	return chips_display.get_child(idx) as Control
 
 func change_hand_card_value(card: Card, delta: float) -> void:
 	if card == null:
@@ -251,3 +321,104 @@ func _on_cards_preview_visibility_changed():
 	darken_overlay.visible = cards_preview.visible
 	if not cards_preview.visible:
 		view_cards_button.visible = true
+
+func _animate_chips_bottom_to_top() -> void:
+	if not is_instance_valid(chips_display):
+		return
+
+	var chip_nodes := chips_display.get_children()
+	for i in range(chip_nodes.size() - 1, -1, -1):
+		var chip_node := chip_nodes[i] as Control
+		if not is_instance_valid(chip_node):
+			continue
+
+		await _blink_chip(chip_node)
+
+		var chip := _get_chip_from_node(chip_node, i)
+		for card: Card in placed_cards:
+			if not is_instance_valid(card):
+				continue
+			if _chip_affects_card(chip, card):
+				card.hop_up()
+
+		await get_tree().create_timer(0.16).timeout
+
+
+
+func _blink_chip(chip_node: Control) -> void:
+	if not is_instance_valid(chip_node):
+		return
+
+	var original_scale := chip_node.scale
+	var original_alpha := chip_node.modulate.a
+
+	var tween := create_tween()
+
+	tween.tween_property(
+		chip_node,
+		"modulate:a",
+		0.25,
+		0.12
+	)
+
+	tween.parallel().tween_property(
+		chip_node,
+		"scale",
+		original_scale * 1.12,
+		0.12
+	)
+
+	tween.tween_property(
+		chip_node,
+		"modulate:a",
+		original_alpha,
+		0.12
+	)
+
+	tween.parallel().tween_property(
+		chip_node,
+		"scale",
+		original_scale,
+		0.12
+	)
+
+	await tween.finished
+
+
+
+func _get_chip_from_node(chip_node: Node, idx: int) -> LuckyChip:
+	if "chip" in chip_node and chip_node.chip is LuckyChip:
+		return chip_node.chip
+	if idx >= 0 and idx < PlayerData.player_chips.size():
+		return PlayerData.player_chips[idx]
+	return null
+
+
+func _chip_affects_card(chip: LuckyChip, card: Card) -> bool:
+	if chip == null or card == null:
+		return false
+
+	if not chip.apply_per_card:
+		return false
+
+	if chip.conditions_disabled:
+		return true
+
+	for condition in chip.conditions:
+		if condition != null and not condition.check(card, self):
+			return false
+
+	return true
+
+func _chip_affects_total(chip: LuckyChip) -> bool:
+	if chip == null or chip.apply_per_card:
+		return false
+
+	if chip.conditions_disabled:
+		return true
+
+	for condition in chip.conditions:
+		if condition != null and not condition.check(null, self):
+			return false
+
+	return true
