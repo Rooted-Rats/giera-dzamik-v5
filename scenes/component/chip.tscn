@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://jn3xjtmgvd1g" path="res://scripts/component/chip.gd" id="1_03367"]
 [ext_resource type="Texture2D" uid="uid://dyp2mm3dog8yp" path="res://assets/chip/chip_placeholder.png" id="2_nxbl5"]
+[ext_resource type="Script" uid="uid://dgudleo6phnqu" path="res://scripts/component/hover_shaker.gd" id="3_j2lxy"]
 
 [node name="Chip" type="BoxContainer" unique_id=979773847 node_paths=PackedStringArray("texture_button", "price_label", "special_effect_timer")]
+offset_right = 100.0
+offset_bottom = 127.0
 vertical = true
 script = ExtResource("1_03367")
 texture_button = NodePath("Texture")
@@ -20,6 +23,12 @@ layout_mode = 2
 text = "BUY FOR €0"
 
 [node name="SpecialEffectTimer" type="Timer" parent="." unique_id=502481303]
+
+[node name="HoverShaker" type="Node" parent="." unique_id=1976609784 node_paths=PackedStringArray("_target")]
+script = ExtResource("3_j2lxy")
+_target = NodePath("../Texture")
+hovered_sound = 1
+metadata/_custom_type_script = "uid://dgudleo6phnqu"
 
 [connection signal="pressed" from="Texture" to="." method="_on_pressed"]
 [connection signal="timeout" from="SpecialEffectTimer" to="." method="_on_timer_timeout"]

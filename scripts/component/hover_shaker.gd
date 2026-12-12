@@ -3,8 +3,10 @@ extends Node
 
 const animation_angle := deg_to_rad(4.0)
 const animation_step := 0.05
+enum HoveredSound { CARD , CHIP }
 
 @export var _target: Control
+@export var hovered_sound: HoveredSound
 
 var _shake_tween: Tween
 
@@ -19,7 +21,11 @@ func _ready() -> void:
 	_target.mouse_entered.connect(_on_mouse_entered)
 	
 func _on_mouse_entered() -> void:
-	AudioPlayer.play_ui_hover()
+	match hovered_sound:
+		HoveredSound.CARD:
+			AudioPlayer.play_ui_hover()
+		HoveredSound.CHIP:
+			AudioPlayer.play_chip_sound()
 	shake()
 
 func shake(amp: float = 1.0) -> void:
