@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ul8k1e7w2drh"]
+
+[ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="1_bx0hy"]
+[ext_resource type="PackedScene" uid="uid://flooiln4wb54" path="res://scenes/screen/main_menu_screen.tscn" id="2_hr4um"]
+
+[node name="WinScreen" type="Control" unique_id=167934390]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -7.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TransferButton2" parent="." unique_id=236914884 instance=ExtResource("1_bx0hy")]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 220.0
+offset_right = 934.0
+offset_bottom = 251.0
+text = "Yay you won, now go tell everyone"
+transfer = ExtResource("2_hr4um")

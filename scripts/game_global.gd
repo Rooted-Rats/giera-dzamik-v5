@@ -1,6 +1,6 @@
 extends Node
 
-const DUEL_GOALS: Array[int] = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+const DUEL_GOALS: Array[int] = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
 
 var rounds_state := [RoundState.NOT_PLAYED, RoundState.NOT_PLAYED, RoundState.NOT_PLAYED]
 var current_round_idx := 0
@@ -14,6 +14,7 @@ enum RoundState {
 }
 
 const SCREENS := {
+	"win": "res://scenes/screen/win_screen.tscn",
 	"shop": "res://scenes/screen/shop_screen.tscn",
 	"loose": "res://scenes/screen/loose_screen.tscn",
 	"round": "res://scenes/screen/round_screen.tscn",
@@ -46,10 +47,13 @@ func round_end(state: RoundState, score_from_round: float):
 	if rounds_state.count(RoundState.WON) >= 2:
 		PlayerData.player_money += 3 + ceil((2 * current_score_sum) / (3 * DUEL_GOALS[current_duel_idx])) if current_round_idx == 2 else 3 + ceil(current_score_sum / (3 * DUEL_GOALS[current_duel_idx]))
 		current_duel_idx += 1
-		for chip in PlayerData.player_chips.duplicate():
-			for callback in chip.callbacks:
-				callback.after_duel(chip)
-		target = SCREENS["shop"]
+		if current_duel_idx == DUEL_GOALS.size():
+			target = SCREENS["win"]
+		else :
+			for chip in PlayerData.player_chips.duplicate():
+				for callback in chip.callbacks:
+					callback.after_duel(chip)
+			target = SCREENS["shop"]
 		transition = ScreenTransition.Type.CURTAIN_X
 	elif rounds_state.count(RoundState.LOST) >= 2:
 		current_duel_idx += 1 # a to jakbyśmy robili że gracz może raz przegrać na wszelki
