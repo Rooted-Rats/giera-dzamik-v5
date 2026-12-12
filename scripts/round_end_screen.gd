@@ -53,35 +53,34 @@ func _on_timer_timeout() -> void:
 func _animate_win() -> void:
 	var animation := create_tween()
 	_set_text_pose(main_label, Vector2(1.65, 1.35), -12.0, WIN_1_COLOR)
-	_queue_text_pose(animation, 0.06, main_label, Vector2(0.94, 1.24), 8.0, WIN_2_COLOR)
-	_queue_text_pose(animation, 0.06, main_label, Vector2(1.30, 1.04), -5.0, WIN_1_COLOR)
-	_queue_text_pose(animation, 0.07, main_label, Vector2(1.15, 1.15), -3.0, WIN_1_COLOR)
-	_queue_text_pose(animation, 0.06, score_label, Vector2(1.16, 1.16), 0.0, Color.WHITE)
-	animation.tween_callback(score_label.show)
-	_queue_text_pose(animation, 0.05, score_label, Vector2.ONE, 0.0, Color.WHITE)
+	_queue_text_pose(animation, 0.1, main_label, Vector2(0.94, 1.24), 8.0, WIN_2_COLOR)
+	_queue_text_pose(animation, 0.1, main_label, -Vector2(0.94, 1.24), -8.0, WIN_1_COLOR)
+	_queue_text_pose(animation, 0.1, main_label, Vector2(1.15, 1.15), -3.0, WIN_1_COLOR)
+	
+	_animate_score_label()
 
 func _animate_loss() -> void:
 	var animation := create_tween()
 	_set_text_pose(main_label, Vector2(1.08, 1.20), -6.0, LOST_COLOR)
-	_queue_text_pose(animation, 0.07, main_label, Vector2(1.32, 0.65), 14.0, LOST_COLOR)
-	_queue_text_pose(animation, 0.07, main_label, Vector2(0.92, 0.98), -8.0, LOST_COLOR)
+	_queue_text_pose(animation, 0.06, main_label, Vector2(1.32, 0.65), 14.0, LOST_COLOR)
 	_queue_text_pose(animation, 0.06, main_label, Vector2.ONE, 6.0, LOST_COLOR)
-	_queue_text_pose(animation, 0.06, score_label, Vector2(1.16, 1.16), 0.0, Color.WHITE)
-	animation.tween_callback(score_label.show)
-	_queue_text_pose(animation, 0.05, score_label, Vector2.ONE, 0.0, Color.WHITE)
-
+	
+	_animate_score_label()
+	
 func _animate_bust() -> void:
 	var animation := create_tween()
 	explosion_scene.play()
 	_set_text_pose(main_label, Vector2(0.78, 0.86), 0.0, BUST_COLOR)
-	var impact_delay := 1.0 / explosion_scene.sprite_frames.get_animation_speed(explosion_scene.animation)
-	_queue_text_pose(animation, impact_delay, main_label, Vector2(1.75, 1.40), 13.0, Color.WHITE)
-	_queue_text_pose(animation, 0.06, main_label, Vector2(1.34, 0.76), -12.0, BUST_COLOR)
-	_queue_text_pose(animation, 0.06, main_label, Vector2(1.05, 1.20), 7.0, BUST_COLOR)
+	_queue_text_pose(animation, 0.1, main_label, Vector2(1.75, 1.40), 13.0, Color.WHITE)
 	_queue_text_pose(animation, 0.06, main_label, Vector2(1.12, 1.12), -4.0, BUST_COLOR)
-	_queue_text_pose(animation, 0.06, score_label, Vector2(1.16, 1.16), 0.0, Color.WHITE)
+	
+	_animate_score_label()
+
+func _animate_score_label() -> void:
+	var animation := create_tween()
+	_queue_text_pose(animation, 0.3, score_label, Vector2(1.16, 1.16), 0.0, Color.WHITE)
 	animation.tween_callback(score_label.show)
-	_queue_text_pose(animation, 0.05, score_label, Vector2.ONE, 0.0, Color.WHITE)
+	_queue_text_pose(animation, 0.1, score_label, Vector2.ONE, 0.0, Color.WHITE)
 
 func _queue_text_pose(animation: Tween, delay: float, label: Label, label_scale: Vector2, angle: float, label_color: Color) -> void:
 	animation.tween_interval(delay)
