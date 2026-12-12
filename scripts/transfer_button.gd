@@ -9,6 +9,7 @@ class_name TransferButton extends BaseButton
 
 enum SpecialButtonAction { NONE, EXIT, INIT_GAME, NEXT_DUEL, MAIN_MENU }
 enum ClickSound { NORMAL, NONE }
+
 @export var special_action: SpecialButtonAction
 @export var click_sound: ClickSound
 
@@ -27,11 +28,11 @@ func _on_pressed():
 		SpecialButtonAction.NEXT_DUEL:
 			GameGlobal.init_duel_state()
 		SpecialButtonAction.MAIN_MENU:
-			GameGlobal.change_screen("res://scenes/screen/main_menu_screen.tscn")
+			GameGlobal.change_screen("res://scenes/screen/main_menu_screen.tscn", 0.35)
 	if transfer == null:
 		return
 
-	GameGlobal.change_screen(
+	GameGlobal.transition.change_screen(
 		transfer.resource_path,
 		transition_type if use_transition else ScreenTransition.Type.NONE,
 		transition_duration,

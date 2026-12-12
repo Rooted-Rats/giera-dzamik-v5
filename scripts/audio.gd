@@ -1,5 +1,7 @@
 extends Node
-
+func play_death_sound():
+	
+	$DeathSound.play()
 func play_ui_click():
 	$Click.play()
 

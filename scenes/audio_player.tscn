@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://dhbrcji53rwtj" path="res://assets/sound/card_click.mp3" id="3_syohv"]
 [ext_resource type="AudioStream" uid="uid://ravxj37x61ou" path="res://assets/sound/hover.mp3" id="4_qbjj0"]
 [ext_resource type="AudioStream" uid="uid://d1p4utca4qn8c" path="res://assets/sound/hit.mp3" id="5_mfaxx"]
+[ext_resource type="AudioStream" uid="uid://d1g1vyopa7qc5" path="res://assets/sound/DeathSound.mp3" id="6_tk4cp"]
 
 [node name="AudioPlayer" type="Node" unique_id=884134414]
 script = ExtResource("1_bwtr5")
@@ -29,3 +30,6 @@ stream = ExtResource("5_mfaxx")
 volume_db = -2.0
 pitch_scale = 1.99
 max_polyphony = 99
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=1358080512]
+stream = ExtResource("6_tk4cp")
