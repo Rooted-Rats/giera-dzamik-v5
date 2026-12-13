@@ -48,4 +48,9 @@ func _exit_tree() -> void:
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
-		GameGlobal.transition.change_screen("res://scenes/screen/main_menu_screen.tscn")
+		GameGlobal.transition.change_screen(
+			"res://scenes/screen/main_menu_screen.tscn",
+			ScreenTransition.Type.CURTAIN_X,
+			0.3,
+			Color.BLACK
+		)
