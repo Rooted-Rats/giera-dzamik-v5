@@ -1,7 +1,7 @@
 class_name Tooltip
 extends PopupPanel
 
-enum Placement { RIGHT, LEFT, TOP }
+enum Placement { RIGHT, LEFT, TOP, BOTTOM }
 
 const SCENE: PackedScene = preload("res://scenes/component/tooltip.tscn")
 const SCREEN_PADDING := 16.0
@@ -25,6 +25,8 @@ static func create(text: String, anchor: Control, placement: Placement) -> Toolt
 			target.x = anchor_rect.position.x - tooltip_size.x - ANCHOR_GAP
 		Placement.TOP:
 			target.y = anchor_rect.position.y - tooltip_size.y - ANCHOR_GAP
+		Placement.BOTTOM:
+			target.y = anchor_rect.end.y + ANCHOR_GAP
 
 	var viewport_rect := anchor.get_viewport_rect()
 	var padding := Vector2.ONE * SCREEN_PADDING

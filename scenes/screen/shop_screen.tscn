@@ -18,9 +18,9 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.19215687, 0.22352941, 0.20784314, 1)
 script = ExtResource("1_g34ai")
-cards_container = NodePath("HBoxContainer/CardsContainer")
-chips_container = NodePath("HBoxContainer/ChipsContainer")
-items_container = NodePath("HBoxContainer/ItemsContainer")
+cards_container = NodePath("HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2/CardsContainer")
+chips_container = NodePath("HBoxContainer/VBoxContainer/ChipsContainer")
+items_container = NodePath("HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ItemsContainer")
 cards_preview = NodePath("CardPreviewControl/CardsPreview")
 darken_overlay = NodePath("CardPreviewControl/DarkenOverlay")
 view_cards_button = NodePath("CardPreviewControl/DarkenOverlay/ViewAllCardsBtn")
@@ -48,45 +48,72 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -959.0
+offset_left = -941.0
 offset_top = -337.0
-offset_right = 960.0
+offset_right = 978.0
 offset_bottom = 528.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1832453432]
+custom_minimum_size = Vector2(1400, 0)
+layout_mode = 2
+alignment = 2
+
+[node name="ChipsContainer" type="FlowContainer" parent="HBoxContainer/VBoxContainer" unique_id=2039075501]
+custom_minimum_size = Vector2(430, 350)
+layout_mode = 2
 alignment = 1
 
-[node name="CardsContainer" type="FlowContainer" parent="HBoxContainer" unique_id=1208260910]
-custom_minimum_size = Vector2(430, 0)
+[node name="Divider" type="ColorRect" parent="HBoxContainer/VBoxContainer" unique_id=412291235]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1196385602]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1353883989]
+layout_mode = 2
+
+[node name="Container" type="Container" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=243212312]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="CardsContainer" type="FlowContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1208260910]
+custom_minimum_size = Vector2(860, 200)
 layout_mode = 2
 theme = ExtResource("6_1g4db")
 theme_override_constants/v_separation = 7
 alignment = 1
 
-[node name="Divider" type="ColorRect" parent="HBoxContainer" unique_id=389962514]
-custom_minimum_size = Vector2(10, 0)
+[node name="Divider" type="ColorRect" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1319417773]
+custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
 color = Color(0, 0, 0, 1)
 
-[node name="ChipsContainer" type="FlowContainer" parent="HBoxContainer" unique_id=2039075501]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=703292149]
+layout_mode = 2
+
+[node name="Container" type="Container" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1583385654]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="ItemsContainer" type="FlowContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=29061522]
 custom_minimum_size = Vector2(430, 0)
 layout_mode = 2
-alignment = 1
-
-[node name="Divider2" type="ColorRect" parent="HBoxContainer" unique_id=1021650025]
-custom_minimum_size = Vector2(10, 0)
-layout_mode = 2
-color = Color(0, 0, 0, 1)
-
-[node name="ItemsContainer" type="FlowContainer" parent="HBoxContainer" unique_id=29061522]
-custom_minimum_size = Vector2(430, 0)
-layout_mode = 2
-alignment = 1
+alignment = 2
 
 [node name="Divider3" type="ColorRect" parent="HBoxContainer" unique_id=753521454]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Container" type="Container" parent="HBoxContainer" unique_id=1610012927]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
 
 [node name="UpgradesContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1863101701]
 custom_minimum_size = Vector2(430, 0)
