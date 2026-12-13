@@ -9,8 +9,10 @@
 [ext_resource type="Script" uid="uid://ll37fin53mqu" path="res://scripts/transfer_button.gd" id="7_1g4db"]
 [ext_resource type="Texture2D" uid="uid://b3qhovlt48s2a" path="res://assets/gui/deck_click.png" id="7_mt30d"]
 [ext_resource type="Texture2D" uid="uid://bbch1dbc7tdb" path="res://assets/gui/deck_hover.png" id="8_hgsck"]
+[ext_resource type="Texture2D" uid="uid://civ4mkj4o2apr" path="res://assets/gui/score_disp.png" id="10_hgsck"]
+[ext_resource type="Script" uid="uid://b2rmkrgmoofly" path="res://scripts/tutorial/shop.gd" id="11_kjtd6"]
 
-[node name="ShopScreen" type="ColorRect" unique_id=233177449 node_paths=PackedStringArray("cards_container", "chips_container", "items_container", "cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control", "upgrade_option_button_1", "upgrade_option_button_2", "continue_button", "info_bar")]
+[node name="ShopScreen" type="ColorRect" unique_id=233177449 node_paths=PackedStringArray("cards_container", "chips_container", "items_container", "cards_preview", "darken_overlay", "view_cards_button", "card_preview_control", "card_select_control", "upgrade_option_button_1", "upgrade_option_button_2", "continue_button", "info_bar", "tutorial")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -30,6 +32,7 @@ upgrade_option_button_1 = NodePath("HBoxContainer/UpgradesContainer/HBoxContaine
 upgrade_option_button_2 = NodePath("HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton2")
 continue_button = NodePath("CardPreviewControl/CardSelectControl/ContinueBtn")
 info_bar = NodePath("InfoBar")
+tutorial = NodePath("Tutorial")
 
 [node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("3_3j83b")]
 layout_mode = 0
@@ -246,6 +249,62 @@ visible = false
 layout_mode = 1
 offset_top = -396.0
 offset_bottom = 435.0
+
+[node name="Tutorial" type="NinePatchRect" parent="." unique_id=1883126969 node_paths=PackedStringArray("text", "shop")]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -397.0
+offset_top = -275.0
+offset_right = 397.0
+offset_bottom = -63.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("10_hgsck")
+patch_margin_left = 50
+patch_margin_top = 20
+patch_margin_right = 50
+patch_margin_bottom = 20
+script = ExtResource("11_kjtd6")
+text = NodePath("Label2")
+shop = NodePath("..")
+
+[node name="Label2" type="Label" parent="Tutorial" unique_id=238474114]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -368.625
+offset_top = -79.78125
+offset_right = 368.625
+offset_bottom = 79.78125
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+
+[node name="ContLabel2" type="Label" parent="Tutorial" unique_id=1967343272]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -183.5
+offset_top = -52.0
+offset_right = -21.5
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+text = "Click to continue..."
+horizontal_alignment = 2
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton1" to="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton1" method="_on_pressed"]

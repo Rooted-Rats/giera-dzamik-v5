@@ -14,6 +14,8 @@ class_name Shop extends Control
 @export var continue_button: Button
 @export var info_bar: InfoBar
 
+@export var tutorial: ShopTutorial
+
 const UNAFFORDABLE_COLOR := Color(0.25, 0.25, 0.25, 0.7)
 const UNAFFORDABLE_PRICE_COLOR := Color(1.0, 0.35, 0.35, 1.0)
 
@@ -85,7 +87,7 @@ func _ready() -> void:
 		if PlayerData.player_money < item.price:
 			button.modulate = Color.GRAY
 		items_container.add_child(button)
-	
+	tutorial.start()
 	info_bar.update()
 
 func _input(event):

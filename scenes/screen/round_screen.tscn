@@ -12,8 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://ygdtsdr2fphg" path="res://assets/gui/set_hover.png" id="8_fs6rp"]
 [ext_resource type="Texture2D" uid="uid://b3qhovlt48s2a" path="res://assets/gui/deck_click.png" id="8_wlrjd"]
 [ext_resource type="Texture2D" uid="uid://bbch1dbc7tdb" path="res://assets/gui/deck_hover.png" id="9_fs6rp"]
+[ext_resource type="Script" uid="uid://dq4ceiq816ykl" path="res://scripts/tutorial/round.gd" id="13_la7mv"]
 
-[node name="RoundScreen" type="ColorRect" unique_id=1477100718 node_paths=PackedStringArray("info_bar", "cards_display", "chips_display", "score_display", "cards_preview", "darken_overlay", "casino_side_display", "view_all_cards_button_darkened", "view_cards_button_darkened", "view_cards_button", "early_reroll_view", "item_shelf", "hit_button", "stand_button", "hand_choice_prompt", "hand_choice_label", "hand_choice_finish", "set_counter")]
+[node name="RoundScreen" type="ColorRect" unique_id=1477100718 node_paths=PackedStringArray("info_bar", "cards_display", "chips_display", "score_display", "cards_preview", "darken_overlay", "casino_side_display", "view_all_cards_button_darkened", "view_cards_button_darkened", "view_cards_button", "early_reroll_view", "item_shelf", "hit_button", "stand_button", "hand_choice_prompt", "hand_choice_label", "hand_choice_finish", "set_counter", "tutorial")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -42,6 +43,7 @@ hand_choice_prompt = NodePath("HandChoicePrompt")
 hand_choice_label = NodePath("HandChoicePrompt/Label")
 hand_choice_finish = NodePath("HandChoicePrompt/FinishBtn")
 set_counter = NodePath("ButtonsBar/Left/ViewCardsBtn/SetCounter")
+tutorial = NodePath("Tutorial")
 metadata/_edit_lock_ = true
 
 [node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("2_ps72f")]
@@ -291,6 +293,61 @@ theme_type_variation = &"MainMenuButton"
 text = "Cancel"
 script = ExtResource("5_anx5q")
 transition_type = 0
+
+[node name="Tutorial" type="NinePatchRect" parent="." unique_id=271425188 node_paths=PackedStringArray("text", "round_screen")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -397.0
+offset_top = -185.0
+offset_right = 397.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_l6d64")
+patch_margin_left = 50
+patch_margin_top = 20
+patch_margin_right = 50
+patch_margin_bottom = 20
+script = ExtResource("13_la7mv")
+text = NodePath("Label2")
+round_screen = NodePath("..")
+
+[node name="Label2" type="Label" parent="Tutorial" unique_id=1111834720]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -368.625
+offset_top = -79.78125
+offset_right = 368.625
+offset_bottom = 79.78125
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+
+[node name="ContLabel2" type="Label" parent="Tutorial" unique_id=1213171789]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -183.5
+offset_top = -52.0
+offset_right = -21.5
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+text = "Click to continue..."
+horizontal_alignment = 2
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="ButtonsBar/Left/ViewCardsBtn" to="." method="_view_cards_pressed"]

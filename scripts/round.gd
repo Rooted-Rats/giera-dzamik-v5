@@ -32,10 +32,11 @@ var chips_activated_this_round := 0.0
 @export var hand_choice_label: Label
 @export var hand_choice_finish: BaseButton
 @export var set_counter: Label
+@export var tutorial: RoundTutorial
 
 func _ready():
 	min_score = GameGlobal.DUEL_GOALS[GameGlobal.current_duel_idx]
-	casino_side_display.text = "TO HIT: " + str(min_score)
+	casino_side_display.text = "Casino SCORE: " + str(min_score)
 	info_bar.update()
 	for card: Card in PlayerData.player_deck:
 		card.temporary_round_bonus = 0.0
@@ -45,6 +46,14 @@ func _ready():
 	cards_preview.show_cards(player_set, CardsPreview.Mode.REROLL)
 	_update_score()
 	_set_actions_enabled(false)
+	if GameGlobal.current_duel_idx == 0:
+		if GameGlobal.current_round_idx == 0:
+			_reroll_cards_pressed()
+			_set_actions_enabled(false)
+			await tutorial.start()
+			_set_actions_enabled(true)
+		elif GameGlobal.current_round_idx == 1:
+			await tutorial.reroll_view_open()
 
 func _reroll_cards_pressed():
 	set_counter.visible = true
@@ -75,9 +84,11 @@ func _reroll_cards_pressed():
 	_set_actions_enabled(true)
 
 func hit() -> void:
+	hit_button.focus_mode = Control.FOCUS_NONE
 	if _standing or _choosing_hand_card or player_set.is_empty():
 		return
 	await _add_card_to_hand(_draw_random_card())
+	tutorial.hit()
 
 func hit_card(card: Card) -> void:
 	if _standing or _choosing_hand_card or card == null:
@@ -103,6 +114,7 @@ func _add_card_to_hand(card: Card) -> void:
 	await drawn_card.hit(self)
 
 func stand():
+	tutorial.stand()
 	if _standing or _choosing_hand_card or early_reroll_view.visible:
 		return
 	for chip_node: LuckyChipNode in chips_display.get_children():
