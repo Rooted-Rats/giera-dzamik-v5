@@ -42,6 +42,17 @@ func reroll_view_open():
 	hide()
 	Tutorial.reroll_view_seen = true
 
+func chips_reorder():
+	if Tutorial.chips_reorder_watched:
+		return
+	show()
+	display_text("Look, you've got more than one chip now! You can drag them up and down to change their order.")
+	await continue_btn
+	display_text("The order matters — when you press STAND, chips activate from top to bottom while calculating your SCORE.")
+	await continue_btn
+	hide()
+	Tutorial.chips_reorder_watched = true
+
 func last_round():
 	if Tutorial.last_round_seen:
 		return

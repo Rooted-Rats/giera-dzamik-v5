@@ -6,3 +6,4 @@ var reroll_view_seen := false
 
 var shop_watched := false
 var last_round_seen := false
+var chips_reorder_watched := false

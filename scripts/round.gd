@@ -86,6 +86,8 @@ func _reroll_cards_pressed():
 	_update_score()
 	_set_actions_enabled(true)
 	stand_button.disabled = true
+	if PlayerData.player_chips.size() > 1:
+		tutorial.chips_reorder()
 
 func hit() -> void:
 	stand_button.disabled = false
