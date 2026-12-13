@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DrawChosenCard" format=3 uid="uid://ctly4rlahg6g6"]
+
+[ext_resource type="Script" uid="uid://cimjai2bsttq3" path="res://scripts/one_time_item/draw_chosen_card.gd" id="1_as17h"]
+[ext_resource type="Texture2D" uid="uid://b1b0itwgq1edn" path="res://assets/item/spreadsheet.png" id="2_jywmc"]
+
+[resource]
+script = ExtResource("1_as17h")
+title = "Sokka's Spreadsheet"
+description = "Draw a chosen card from DRAW PILE"
+texture = ExtResource("2_jywmc")
+price = 3
+metadata/_custom_type_script = "uid://cimjai2bsttq3"

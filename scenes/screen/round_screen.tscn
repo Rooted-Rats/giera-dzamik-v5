@@ -67,37 +67,6 @@ alignment = 1
 last_wrap_alignment = 2
 reverse_fill = true
 
-[node name="HandChoicePrompt" type="VBoxContainer" parent="." unique_id=1392867589]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -173.0
-offset_right = 300.0
-offset_bottom = -73.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="Label" type="Label" parent="HandChoicePrompt" unique_id=1712247540]
-layout_mode = 2
-theme_type_variation = &"HeaderLarge"
-horizontal_alignment = 1
-
-[node name="FinishBtn" type="Button" parent="HandChoicePrompt" unique_id=995120254]
-custom_minimum_size = Vector2(170, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_type_variation = &"MainMenuButton"
-text = "Cancel"
-script = ExtResource("5_anx5q")
-transition_type = 0
-
 [node name="ItemsShelf" parent="." unique_id=35015614 node_paths=PackedStringArray("round_screen") instance=ExtResource("6_l6d64")]
 layout_mode = 1
 anchors_preset = 4
@@ -211,6 +180,7 @@ text = "X/11"
 horizontal_alignment = 1
 
 [node name="DarkenOverlay" type="ColorRect" parent="." unique_id=1483355938]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -292,10 +262,37 @@ transition_type = 0
 
 [node name="CardsPreview" parent="." unique_id=1504670242 instance=ExtResource("3_34yy6")]
 layout_mode = 1
+offset_top = -346.0
+offset_bottom = 382.0
+
+[node name="HandChoicePrompt" type="VBoxContainer" parent="." unique_id=1392867589]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_right = 300.0
+offset_bottom = 183.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Label" type="Label" parent="HandChoicePrompt" unique_id=1712247540]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+horizontal_alignment = 1
+
+[node name="FinishBtn" type="Button" parent="HandChoicePrompt" unique_id=995120254]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"MainMenuButton"
+text = "Cancel"
+script = ExtResource("5_anx5q")
+transition_type = 0
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
-[connection signal="pressed" from="HandChoicePrompt/FinishBtn" to="." method="_cancel_hand_choice"]
-[connection signal="pressed" from="HandChoicePrompt/FinishBtn" to="HandChoicePrompt/FinishBtn" method="_on_pressed"]
 [connection signal="pressed" from="ButtonsBar/Left/ViewCardsBtn" to="." method="_view_cards_pressed"]
 [connection signal="pressed" from="ButtonsBar/Left/ViewCardsBtn" to="ButtonsBar/Left/ViewCardsBtn" method="_on_pressed"]
 [connection signal="pressed" from="ButtonsBar/Left/HitButton" to="." method="hit"]
@@ -310,3 +307,5 @@ layout_mode = 1
 [connection signal="pressed" from="EarlyRerollView/ContinueToGameBtn" to="." method="_reroll_cards_pressed"]
 [connection signal="pressed" from="EarlyRerollView/ContinueToGameBtn" to="EarlyRerollView/ContinueToGameBtn" method="_on_pressed"]
 [connection signal="visibility_changed" from="CardsPreview" to="." method="_on_cards_preview_visibility_changed"]
+[connection signal="pressed" from="HandChoicePrompt/FinishBtn" to="." method="_cancel_hand_choice"]
+[connection signal="pressed" from="HandChoicePrompt/FinishBtn" to="HandChoicePrompt/FinishBtn" method="_on_pressed"]

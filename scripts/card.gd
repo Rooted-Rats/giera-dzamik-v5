@@ -131,19 +131,24 @@ func hit(round_data: RoundScreen) -> void:
 		Type.Air: await _change_hand_card_values(round_data, 1)
 
 func _hit_most_common_suit(round_data: RoundScreen) -> void:
-	var counts := {}
+	if round_data.player_set.is_empty():
+		return
+	var cards_by_suit := {}
 	for card: Card in round_data.player_set:
-		counts[card.suit] = counts.get(card.suit, 0) + 1
-	await round_data.hit(func(c1: Card, c2: Card) -> bool: return counts[c1.suit] > counts[c2.suit])
+		cards_by_suit.get_or_add(card.suit, []).append(card)
+	var most_common: Array = cards_by_suit.values().reduce(
+		func(a: Array, b: Array) -> Array: return b if b.size() > a.size() else a
+	)
+	await round_data.hit_card(most_common.pick_random())
 
 func _change_hand_card_values(round_data: RoundScreen, delta: float) -> void:
 	var action := "INCREASE" if delta > 0 else "DECREASE"
-	var cards: Array[Card] = await round_data.choose_cards_from_hand("to %s by %d" % [action, abs(delta)])
+	var cards: Array[Card] = await round_data.choose_cards("to %s by %d" % [action, abs(delta)])
 	for view: Card in cards:
 		round_data.change_hand_card_value(view, delta)
 
 func _throw_out_hand_cards(round_data: RoundScreen) -> int:
-	var cards: Array[Card] = await round_data.choose_cards_from_hand("to throw out")
+	var cards: Array[Card] = await round_data.choose_cards("to throw out")
 	for view: Card in cards:
 		round_data.throw_out(view)
 	return cards.size()
@@ -177,7 +182,6 @@ func _on_mouse_entered() -> void:
 	tooltip = Tooltip.create(description, self)
 	add_child(tooltip)
 	tooltip.show_tooltip()
-
 
 func show_value(value: float) -> void:
 	value_label.text = str(round(value * 100) / 100).trim_suffix(".0")

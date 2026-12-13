@@ -65,6 +65,8 @@ func _reroll_cards_pressed():
 		node.draggable = true
 		node.connect("drag_end", _chip_drag_ended)
 		chips_display.add_child(node)
+	for card in player_set:
+		card.clicked.connect(_on_hand_card_clicked)
 	var chip_cnt = PlayerData.player_chips.size()
 	if chip_cnt > 4:
 		chips_display.add_theme_constant_override("separation", int((800.0 - 170.0 * chip_cnt) / chip_cnt))
@@ -72,14 +74,20 @@ func _reroll_cards_pressed():
 	_update_score()
 	_set_actions_enabled(true)
 
-func hit(card_comparator: Callable = Callable()):
+func hit() -> void:
 	if _standing or _choosing_hand_card or player_set.is_empty():
 		return
-	var cards = player_set.duplicate()
-	cards.shuffle()
-	if card_comparator.is_valid():
-		cards.sort_custom(card_comparator)
-	var card: Card = cards[0]
+	await _add_card_to_hand(_draw_random_card())
+
+func hit_card(card: Card) -> void:
+	if _standing or _choosing_hand_card or card == null:
+		return
+	await _add_card_to_hand(card)
+
+func _draw_random_card() -> Card:
+	return player_set.pick_random()
+
+func _add_card_to_hand(card: Card) -> void:
 	player_set.erase(card)
 	hit_button.disabled = player_set.is_empty()
 
@@ -179,22 +187,32 @@ func change_hand_card_value(card: Card, delta: float) -> void:
 	card.show_value(card.get_value())
 	_update_score()
 
-func choose_cards_from_hand(action: String, count := 2, cancellable := false) -> Array[Card]:
-	var amount := mini(count, placed_cards.size())
+func choose_cards(action: String, count := 2, cancellable := false, from_set := false, up_to := false) -> Array[Card]:
+	var source = player_set if from_set else placed_cards
+	hand_choice_prompt.position.y = 0 if from_set else 300
+	var amount := mini(count, source.size())
 	var chosen: Array[Card] = []
 	if amount == 0:
 		return chosen
-	var prompt := "Choose %d card%s %s" % [amount, "" if amount == 1 else "s", action]
+	var up_to_text := "up to " if up_to else ""
+	var prompt := "Choose %s%d card%s %s" % [up_to_text, amount, "" if amount == 1 else "s", action]
 	hand_choice_finish.text = "Cancel" if cancellable else "Confirm"
 	hand_choice_finish.disabled = not cancellable
 	_choosing_hand_card = true
 	_set_actions_enabled(false)
 	hand_choice_label.text = prompt
 	hand_choice_prompt.visible = true
+	
+	if from_set:
+		cards_preview.show_cards(player_set, CardsPreview.Mode.VIEW_AVAILABLE)
+		view_all_cards_button_darkened.visible = false
+		view_cards_button_darkened.visible = false
+		set_counter.visible = false
 
-	for card: Card in placed_cards:
+	for card: Card in source:
 		card.selectable = true
 
+	var min_chosen := 1 if up_to else amount
 	while _choosing_hand_card:
 		var card: Card = await hand_card_chosen
 		if card == null:
@@ -204,19 +222,16 @@ func choose_cards_from_hand(action: String, count := 2, cancellable := false) ->
 		else:
 			chosen.erase(card)
 
-		if chosen.size() > 0:
-			hand_choice_finish.text = "Confirm"
-		else:
-			hand_choice_finish.text = "Cancel"
-		
-		if chosen.size() > amount or (chosen.size() < amount and not cancellable):
-			hand_choice_finish.disabled = true
-		else:
-			hand_choice_finish.disabled = false
+		if cancellable:
+			hand_choice_finish.text = "Confirm" if chosen.size() > 0 else "Cancel"
 
-	for card: Card in placed_cards:
+		hand_choice_finish.disabled = chosen.size() > amount or (chosen.size() < min_chosen and not cancellable)
+
+	for card: Card in source:
 		card.selectable = false
 		card.selected = false
+	cards_preview.hide_cards()
+	set_counter.visible = true
 
 	hand_choice_prompt.visible = false
 	_set_actions_enabled(true)
