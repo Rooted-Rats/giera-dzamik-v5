@@ -17,4 +17,5 @@ title = "Gamblers' lucky chip"
 description = "Transforms into a random chip"
 texture = ExtResource("5_dkuds")
 callbacks = Array[ExtResource("1_dkuds")]([SubResource("Resource_dkuds")])
+price = 1
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

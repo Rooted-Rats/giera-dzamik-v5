@@ -31,5 +31,6 @@ description = "If you have at least three cards in one suit, multiply SCORE by 2
 texture = ExtResource("5_6cgmf")
 conditions = Array[ExtResource("2_a0wec")]([SubResource("Resource_mt30d")])
 modifiers = Array[ExtResource("3_fsr3e")]([SubResource("Resource_hgsck")])
+price = 2
 apply_per_card = false
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

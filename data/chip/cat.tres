@@ -32,4 +32,5 @@ description = "If the hand contains two pairs, multiply SCORE by 2."
 texture = ExtResource("8_tgxjo")
 conditions = Array[ExtResource("2_8l6g4")]([SubResource("Resource_mt30d")])
 modifiers = Array[ExtResource("3_m5sbv")]([SubResource("Resource_hgsck")])
+price = 2
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

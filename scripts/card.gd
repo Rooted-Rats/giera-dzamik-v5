@@ -2,7 +2,8 @@ extends Control
 class_name Card
 
 enum Type {
-	Normal, Bird,
+	Normal, 
+	Bird,
 	## When drawn, draw one card from the most common suit in SET (uno)
 	UnoPlus2,
 	## When drawn, remove up to 2 cards from hand and draw the same amount
@@ -103,8 +104,19 @@ func has_suit(card_suit: Suit) -> bool:
 
 func get_price() -> int:
 	match special_type:
-		Type.Normal: return 5 if default_value > 0 and default_value <= 5 else 7
-		_: return 10
+		Type.Normal: if default_value in [1.0, 2.0, 3.0, 4.0, 5.0]: return 1
+		else: return 2
+		Type.Bird: return 1
+		Type.UnoPlus2: return 1
+		Type.Water: return 2
+		Type.Earth: return 2
+		Type.Fire: return 2
+		Type.Air: return 2
+		Type.Moon: return 3
+		Type.Devil: return 3
+		Type.Pi: return 2
+		Type.Pie: return 2
+		_: return 1
 
 func hit(round_data: RoundScreen) -> void:
 	AudioPlayer.play_hit()
