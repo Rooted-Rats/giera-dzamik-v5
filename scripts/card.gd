@@ -46,6 +46,7 @@ const val_to_name := { - 5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "n
 var temporary_round_bonus := 0.0
 
 var tooltip: Tooltip
+var tooltip_placement := Tooltip.Placement.TOP
 
 @export var selectable := false
 var bought := false
@@ -178,8 +179,8 @@ func _on_mouse_exited() -> void:
 func _on_mouse_entered() -> void:
 	if description.length() == 0:
 		return
-	tooltip = Tooltip.create("%s \n %s" % [(Type.find_key(special_type)).to_upper() ,description], self)
-	add_child(tooltip)
+	tooltip = Tooltip.create("%s \n %s" % [Type.find_key(special_type).to_upper(), description], self, tooltip_placement)
+	add_child(tooltip, false, Node.INTERNAL_MODE_BACK)
 	tooltip.show_tooltip()
 
 func show_value(value: float) -> void:

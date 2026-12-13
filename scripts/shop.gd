@@ -65,6 +65,7 @@ func _ready() -> void:
 	
 	available_cards.append_array(CardsRegistry.load_shop().map(func(card): return card.duplicate()))
 	for card in available_cards:
+		card.tooltip_placement = Tooltip.Placement.RIGHT
 		card.price_label.visible = true
 		card.connect("clicked", _card_bought)
 		if PlayerData.player_money >= card.get_price():
@@ -73,6 +74,7 @@ func _ready() -> void:
 
 	for chip: LuckyChip in ChipsRegistry.load_shop():
 		var node = ChipsRegistry.create_node(chip, true)
+		node.tooltip_placement = Tooltip.Placement.RIGHT
 		node.price_label.visible = true
 		node.connect("clicked", _chip_bought)
 		chips_container.add_child(node)
