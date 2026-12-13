@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://b3qhovlt48s2a" path="res://assets/gui/deck_click.png" id="8_wlrjd"]
 [ext_resource type="Texture2D" uid="uid://bbch1dbc7tdb" path="res://assets/gui/deck_hover.png" id="9_fs6rp"]
 
-[node name="RoundScreen" type="ColorRect" unique_id=1477100718 node_paths=PackedStringArray("info_bar", "cards_display", "chips_display", "score_display", "cards_preview", "darken_overlay", "casino_side_display", "view_all_cards_button_darkened", "view_cards_button_darkened", "view_cards_button", "early_reroll_view", "item_shelf", "hit_button", "stand_button", "hand_choice_prompt", "hand_choice_label", "hand_choice_finish")]
+[node name="RoundScreen" type="ColorRect" unique_id=1477100718 node_paths=PackedStringArray("info_bar", "cards_display", "chips_display", "score_display", "cards_preview", "darken_overlay", "casino_side_display", "view_all_cards_button_darkened", "view_cards_button_darkened", "view_cards_button", "early_reroll_view", "item_shelf", "hit_button", "stand_button", "hand_choice_prompt", "hand_choice_label", "hand_choice_finish", "set_counter")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -41,6 +41,7 @@ stand_button = NodePath("ButtonsBar/Right/StandBtn")
 hand_choice_prompt = NodePath("HandChoicePrompt")
 hand_choice_label = NodePath("HandChoicePrompt/Label")
 hand_choice_finish = NodePath("HandChoicePrompt/FinishBtn")
+set_counter = NodePath("SetCounter")
 metadata/_edit_lock_ = true
 
 [node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("2_ps72f")]
@@ -281,6 +282,17 @@ transition_type = 0
 
 [node name="CardsPreview" parent="." unique_id=1504670242 instance=ExtResource("3_34yy6")]
 layout_mode = 1
+
+[node name="SetCounter" type="Label" parent="." unique_id=552643431]
+visible = false
+layout_mode = 0
+offset_left = 176.0
+offset_top = 1025.0
+offset_right = 200.0
+offset_bottom = 1050.0
+theme_override_font_sizes/font_size = 19
+text = "11"
+horizontal_alignment = 1
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HandChoicePrompt/FinishBtn" to="." method="_cancel_hand_choice"]

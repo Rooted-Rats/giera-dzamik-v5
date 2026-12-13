@@ -31,6 +31,7 @@ var chips_activated_this_round := 0.0
 @export var hand_choice_prompt: Control
 @export var hand_choice_label: Label
 @export var hand_choice_finish: BaseButton
+@export var set_counter: Label
 
 func _ready():
 	min_score = GameGlobal.DUEL_GOALS[GameGlobal.current_duel_idx]
@@ -46,6 +47,7 @@ func _ready():
 	_set_actions_enabled(false)
 
 func _reroll_cards_pressed():
+	set_counter.visible = true
 	early_reroll_view.visible = false
 	var selected_cards = cards_preview.get_cards().filter(func(c: Card): return c.selected)
 	cards_preview.hide_cards()
@@ -89,6 +91,7 @@ func hit(card_comparator: Callable = Callable()):
 	drawn_card.show_value(drawn_card.get_value())
 	drawn_card.shaker.shake(-2)
 	_update_score()
+	set_counter.text = str(player_set.size())
 	await drawn_card.hit(self)
 
 func stand():
@@ -264,6 +267,7 @@ func _view_cards_pressed():
 	cards_preview.show_cards(player_set, CardsPreview.Mode.VIEW_AVAILABLE)
 	view_all_cards_button_darkened.visible = false
 	view_cards_button_darkened.visible = true
+	set_counter.visible = true
 
 func _on_view_all_cards_pressed():
 	if cards_preview.visible:
@@ -272,6 +276,7 @@ func _on_view_all_cards_pressed():
 	cards_preview.show_cards(PlayerData.player_deck, CardsPreview.Mode.VIEW_AVAILABLE)
 	view_all_cards_button_darkened.visible = true
 	view_cards_button_darkened.visible = false
+	set_counter.visible = false
 
 func _darken_overlay_click(event):
 	if event is InputEventMouseButton:
@@ -288,6 +293,7 @@ func _on_cards_preview_visibility_changed():
 	darken_overlay.visible = cards_preview.visible
 	if not cards_preview.visible:
 		view_cards_button.visible = true
+		set_counter.visible = true
 
 func _chip_drag_ended(_chip_node: LuckyChipNode):
 	var chips := chips_display.get_children()
