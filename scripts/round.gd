@@ -59,9 +59,12 @@ func _reroll_cards_pressed():
 		to_add_overflow.shuffle()
 		player_set.append_array(to_add_overflow.slice(0, PlayerData.player_set_size - player_set.size()))
 	for chip in PlayerData.player_chips:
-		chips_display.add_child(ChipsRegistry.create_node(chip))
+		var node := ChipsRegistry.create_node(chip);
+		node.draggable = true
+		node.connect("drag_end", _chip_drag_ended)
+		chips_display.add_child(node)
 	var chip_cnt = PlayerData.player_chips.size()
-	if chip_cnt > 0:
+	if chip_cnt > 4:
 		chips_display.add_theme_constant_override("separation", int((800.0 - 170.0 * chip_cnt) / chip_cnt))
 	info_bar.update()
 	_update_score()
@@ -91,6 +94,9 @@ func hit(card_comparator: Callable = Callable()):
 func stand():
 	if _standing or _choosing_hand_card or early_reroll_view.visible:
 		return
+	for chip_node: LuckyChipNode in chips_display.get_children():
+		await chip_node.end_dragging()
+		chip_node.draggable = false
 	_standing = true
 	_set_actions_enabled(false)
 	cards_preview.hide_cards()
@@ -270,9 +276,30 @@ func _on_view_all_cards_pressed():
 func _darken_overlay_click(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			cards_preview.hide_cards()
+			if _choosing_hand_card:
+				if not hand_choice_finish.disabled:
+					_cancel_hand_choice()
+			elif early_reroll_view.visible:
+				_reroll_cards_pressed()
+			else:
+				cards_preview.hide_cards()
 
 func _on_cards_preview_visibility_changed():
 	darken_overlay.visible = cards_preview.visible
 	if not cards_preview.visible:
 		view_cards_button.visible = true
+
+func _chip_drag_ended(_chip_node: LuckyChipNode):
+	var chips := chips_display.get_children()
+
+	chips.sort_custom(
+		func(a: Control, b: Control) -> bool:
+			return a.global_position.y < b.global_position.y)
+
+	for i in chips.size():
+		chips_display.move_child(chips[i], i)
+	chips_display.queue_sort()
+
+	PlayerData.player_chips.clear()
+	for node: LuckyChipNode in chips:
+		PlayerData.player_chips.append(node.chip)
