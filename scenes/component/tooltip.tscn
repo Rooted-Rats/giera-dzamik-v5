@@ -7,6 +7,7 @@
 oversampling_override = 1.0
 size = Vector2i(250, 150)
 visible = true
+mouse_passthrough = true
 script = ExtResource("2_tool")
 control = NodePath("Control")
 label = NodePath("Control/Label")
@@ -16,6 +17,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 250.0
 offset_bottom = 150.0
+mouse_filter = 2
 
 [node name="NinePatchRect" type="NinePatchRect" parent="Control" unique_id=1255892511]
 texture_filter = 1

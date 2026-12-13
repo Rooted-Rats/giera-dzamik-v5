@@ -6,12 +6,12 @@ var drag_tween: Tween
 var draggable := false
 var dragging := false
 var tooltip: Tooltip
+var tooltip_placement := Tooltip.Placement.LEFT
 
 var chip: LuckyChip
 var just_bought: bool = false:
 	set(value):
 		shaker.enabled = not value
-		texture_button.tooltip_text = ""
 		just_bought = value
 
 signal clicked(chip_node: LuckyChipNode)
@@ -25,7 +25,6 @@ signal drag_end(chip_node: LuckyChipNode)
 func _ready():
 	texture_button.texture_normal = chip.texture
 	price_label.text = "BUY FOR €" + str(chip.price)
-	texture_button.tooltip_text = chip.title + "\n" + chip.description
 
 func _process(_delta):
 	if dragging:
@@ -66,7 +65,7 @@ func _tween_x(target_x: float):
 	await drag_tween.finished
 
 func _on_mouse_entered() -> void:
-	tooltip = Tooltip.create("%s\n%s" % [chip.title.to_upper(), chip.description], self)
+	tooltip = Tooltip.create("%s\n%s" % [chip.title.to_upper(), chip.description], self, tooltip_placement)
 	add_child(tooltip)
 	tooltip.show_tooltip()
 
