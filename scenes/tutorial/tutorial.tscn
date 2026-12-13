@@ -9,6 +9,14 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_spt3m"]
 shader = ExtResource("4_shd7q")
+shader_parameter/canvas_size = Vector2(1152, 648)
+shader_parameter/hole = Vector4(0, 0, 0, 0)
+shader_parameter/has_hole = false
+shader_parameter/dim = 0.0
+shader_parameter/dim_color = Color(0, 0, 0, 0.6)
+shader_parameter/outline_color = Color(1, 0.85, 0.2, 1)
+shader_parameter/radius = 8.0
+shader_parameter/outline_width = 3.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box01"]
 content_margin_left = 18.0
@@ -42,6 +50,8 @@ grow_vertical = 2
 script = ExtResource("5_spt3m")
 
 [node name="DialogueBox" type="Control" parent="Overlay" unique_id=977315642 node_paths=PackedStringArray("panel", "text_label", "name_label", "portrait", "continue_hint", "skip_button")]
+layout_mode = 3
+anchors_preset = 0
 offset_right = 900.0
 offset_bottom = 150.0
 script = ExtResource("6_dlg9x")
@@ -93,7 +103,6 @@ theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 fit_content = true
 scroll_active = false
-autowrap_mode = 3
 visible_characters_behavior = 1
 
 [node name="Footer" type="HBoxContainer" parent="Overlay/DialogueBox/Panel/Row/Body" unique_id=1655902114]

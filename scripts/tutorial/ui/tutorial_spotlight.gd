@@ -1,4 +1,3 @@
-## The look lives in the shader uniforms, so restyle it from the scene.
 class_name TutorialSpotlight
 extends ColorRect
 

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="TutorialSequence" format=3 uid="uid://bn7gnn0ykj5qq"]
 
+[ext_resource type="Script" uid="uid://cwhfga8j27qn5" path="res://scripts/tutorial/tutorial_condition.gd" id="1_2wv63"]
 [ext_resource type="Script" uid="uid://dxec350aovhe8" path="res://scripts/tutorial/tutorial_sequence.gd" id="1_bag7i"]
 [ext_resource type="Script" uid="uid://daunfmmrqh5pw" path="res://scripts/tutorial/steps/line_step.gd" id="2_ns6pu"]
 [ext_resource type="Script" uid="uid://xjxat4lwuwx7" path="res://scripts/tutorial/tutorial_step.gd" id="3_du779"]

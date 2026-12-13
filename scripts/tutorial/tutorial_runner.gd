@@ -3,7 +3,6 @@ extends Node
 
 signal gates_changed
 
-## Bit values match the flags of WaitStep.blocked_actions.
 enum GameAction { HIT = 1, STAND = 2, ITEMS = 4 }
 
 const PROGRESS_PATH := "user://tutorial.cfg"
@@ -25,8 +24,6 @@ func _ready() -> void:
 		_load_progress()
 
 
-## Returns once the sequence this event started has finished, so callers can
-## `await` it to let the tutorial speak before the game moves on.
 func notify(event: StringName, screen: Node = null, payload: Dictionary = {}) -> void:
 	if _active != null:
 		_active.received.emit(event, payload)

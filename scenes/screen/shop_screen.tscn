@@ -97,6 +97,10 @@ theme = ExtResource("6_1g4db")
 theme_override_constants/v_separation = 20
 alignment = 1
 
+[node name="TutorialAnchor" type="Node" parent="HBoxContainer/CardsContainer" unique_id=1190580830]
+script = ExtResource("7_tanch")
+id = &"shop_cards"
+
 [node name="Divider" type="ColorRect" parent="HBoxContainer" unique_id=389962514]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
@@ -107,6 +111,10 @@ custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 alignment = 1
 
+[node name="TutorialAnchor" type="Node" parent="HBoxContainer/ChipsContainer" unique_id=1936196520]
+script = ExtResource("7_tanch")
+id = &"shop_chips"
+
 [node name="Divider2" type="ColorRect" parent="HBoxContainer" unique_id=1021650025]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
@@ -116,6 +124,10 @@ color = Color(0, 0, 0, 1)
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 alignment = 1
+
+[node name="TutorialAnchor" type="Node" parent="HBoxContainer/ItemsContainer" unique_id=1361399321]
+script = ExtResource("7_tanch")
+id = &"shop_items"
 
 [node name="Divider3" type="ColorRect" parent="HBoxContainer" unique_id=753521454]
 custom_minimum_size = Vector2(10, 0)
@@ -151,6 +163,10 @@ theme = ExtResource("6_1g4db")
 theme_type_variation = &"UpgradeOption"
 text = "OPTION 2"
 script = ExtResource("7_1g4db")
+
+[node name="TutorialAnchor" type="Node" parent="HBoxContainer/UpgradesContainer" unique_id=507811516]
+script = ExtResource("7_tanch")
+id = &"shop_upgrades"
 
 [node name="TransferButton" parent="." unique_id=236914884 instance=ExtResource("5_ui8q5")]
 layout_mode = 1
@@ -235,44 +251,16 @@ offset_top = 70.0
 offset_right = 982.0
 offset_bottom = 466.0
 
-[node name="TutorialAnchor" type="Node" parent="HBoxContainer/CardsContainer" unique_id=1190580830]
-script = ExtResource("7_tanch")
-id = &"shop_cards"
-
-[node name="TutorialAnchor" type="Node" parent="HBoxContainer/ChipsContainer" unique_id=1936196520]
-script = ExtResource("7_tanch")
-id = &"shop_chips"
-
-[node name="TutorialAnchor" type="Node" parent="HBoxContainer/ItemsContainer" unique_id=1361399321]
-script = ExtResource("7_tanch")
-id = &"shop_items"
-
-[node name="TutorialAnchor" type="Node" parent="HBoxContainer/UpgradesContainer" unique_id=507811516]
-script = ExtResource("7_tanch")
-id = &"shop_upgrades"
-
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
-
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="HBoxContainer/UpgradesContainer/OptionButton1" method="_on_pressed"]
-
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton1" to="." method="_buy_upgrade" binds= [true]]
-
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton2" to="HBoxContainer/UpgradesContainer/OptionButton2" method="_on_pressed"]
-
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/OptionButton2" to="." method="_buy_upgrade" binds= [false]]
-
 [connection signal="gui_input" from="CardPreviewControl/DarkenOverlay" to="." method="_darken_overlay_click"]
-
 [connection signal="pressed" from="CardPreviewControl/DarkenOverlay/ViewAllCardsBtn" to="." method="_on_view_all_cards_pressed"]
-
 [connection signal="pressed" from="CardPreviewControl/DarkenOverlay/ViewAllCardsBtn" to="CardPreviewControl/DarkenOverlay/ViewAllCardsBtn" method="_on_pressed"]
-
 [connection signal="pressed" from="CardPreviewControl/CardSelectControl/ContinueBtn" to="." method="_on_continue_btn_pressed"]
-
 [connection signal="pressed" from="CardPreviewControl/CardSelectControl/ContinueBtn" to="CardPreviewControl/CardSelectControl/ContinueBtn" method="_on_pressed"]
-
 [connection signal="card_select_limit_loosened" from="CardPreviewControl/CardsPreview" to="." method="_on_card_select_limit_loosened"]
-
 [connection signal="card_select_limit_reached" from="CardPreviewControl/CardsPreview" to="." method="_on_card_select_limit_reached"]
-
 [connection signal="visibility_changed" from="CardPreviewControl/CardsPreview" to="." method="_on_cards_preview_visibility_changed"]

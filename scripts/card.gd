@@ -82,8 +82,8 @@ func _get_texture() -> Texture2D:
 	return preload("res://assets/godot.svg")
 
 func hover_info() -> HoverInfo:
-	if description.is_empty() and flavor.is_empty():
-		return null
+	#if description.is_empty() and flavor.is_empty():
+		#return null
 	return HoverInfo.new(display_name(), description, flavor, _format_value(get_value()))
 
 func display_name() -> String:

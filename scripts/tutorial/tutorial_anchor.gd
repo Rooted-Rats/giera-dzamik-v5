@@ -1,4 +1,3 @@
-## Marks its parent Control as something tutorial steps can highlight by id.
 class_name TutorialAnchor
 extends Node
 
