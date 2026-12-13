@@ -29,7 +29,7 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 [resource]
 script = ExtResource("4_ssa35")
 title = "The one chip"
-description = "Multiply SCORE by the amount of cards with value 1"
+description = "One chip to rule them all, multiply SCORE by the amount of cards with value 1"
 texture = ExtResource("5_mckui")
 modifiers = Array[ExtResource("3_b2yls")]([SubResource("Resource_edkru")])
 price = 10

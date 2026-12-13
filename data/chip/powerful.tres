@@ -20,7 +20,7 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 [resource]
 script = ExtResource("4_snea3")
 title = "Powerful lucky chip"
-description = "Gain SCORE equal to twice the value of the card with the highest value from your SET"
+description = "Gain SCORE equal to twice the value of the card with the highest value from your draw pile"
 texture = ExtResource("5_bv6il")
 modifiers = Array[ExtResource("3_8svsw")]([SubResource("Resource_c7s3e")])
 price = 5
