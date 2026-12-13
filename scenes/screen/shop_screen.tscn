@@ -127,7 +127,8 @@ theme_override_constants/separation = 200
 [node name="Label" type="Label" parent="HBoxContainer/UpgradesContainer" unique_id=244146346]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "Choose an upgrade:"
+text = "Choose  one
+FREE upgrade"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="VBoxContainer" parent="HBoxContainer/UpgradesContainer" unique_id=1752272071]
