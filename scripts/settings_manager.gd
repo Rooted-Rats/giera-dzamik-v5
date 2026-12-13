@@ -14,6 +14,10 @@ func _ready() -> void:
 	load_settings()
 	apply_all()
 
+func _unhandled_key_input(event):
+	if event.is_action_pressed("toggle_fullscreen"):
+		set_fullscreen(not fullscreen)
+
 func set_sound_volume(sound_name: String, linear_value: float, preview := false) -> void:
 	var clamped := clampf(linear_value, 0.0, 1.0)
 	match sound_name:
@@ -31,7 +35,10 @@ func set_fullscreen(enabled: bool) -> void:
 	if DisplayServer.get_name() == "headless" or OS.has_feature("web"):
 		return
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_WINDOWED)
-	
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, enabled)
+	if not enabled:
+		get_window().position = Vector2(0, 0)
+
 func apply_all() -> void:
 	AudioPlayer.set_sound_volume("click", click_volume, false)
 	AudioPlayer.set_sound_volume("card_click", card_click_volume, false)

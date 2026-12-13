@@ -41,7 +41,7 @@ stand_button = NodePath("ButtonsBar/Right/StandBtn")
 hand_choice_prompt = NodePath("HandChoicePrompt")
 hand_choice_label = NodePath("HandChoicePrompt/Label")
 hand_choice_finish = NodePath("HandChoicePrompt/FinishBtn")
-set_counter = NodePath("SetCounter")
+set_counter = NodePath("ButtonsBar/Left/ViewCardsBtn/SetCounter")
 metadata/_edit_lock_ = true
 
 [node name="InfoBar" parent="." unique_id=212230576 instance=ExtResource("2_ps72f")]
@@ -158,6 +158,16 @@ stretch_mode = 5
 script = ExtResource("5_anx5q")
 transition_type = 0
 
+[node name="SetCounter" type="Label" parent="ButtonsBar/Left/ViewCardsBtn" unique_id=552643431]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 102.079956
+offset_right = 135.0
+offset_bottom = 127.079956
+theme_override_font_sizes/font_size = 19
+text = "11"
+horizontal_alignment = 1
+
 [node name="HitButton" type="Button" parent="ButtonsBar/Left" unique_id=53505636]
 custom_minimum_size = Vector2(170, 0)
 layout_mode = 2
@@ -216,8 +226,8 @@ offset_left = 65.0
 offset_top = 924.0
 offset_right = 215.0
 offset_bottom = 1074.0
-texture_normal = ExtResource("7_wlrjd")
-texture_hover = ExtResource("8_fs6rp")
+texture_normal = ExtResource("8_wlrjd")
+texture_hover = ExtResource("9_fs6rp")
 stretch_mode = 0
 script = ExtResource("5_anx5q")
 transition_type = 0
@@ -282,17 +292,6 @@ transition_type = 0
 
 [node name="CardsPreview" parent="." unique_id=1504670242 instance=ExtResource("3_34yy6")]
 layout_mode = 1
-
-[node name="SetCounter" type="Label" parent="." unique_id=552643431]
-visible = false
-layout_mode = 0
-offset_left = 176.0
-offset_top = 1025.0
-offset_right = 200.0
-offset_bottom = 1050.0
-theme_override_font_sizes/font_size = 19
-text = "11"
-horizontal_alignment = 1
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
 [connection signal="pressed" from="HandChoicePrompt/FinishBtn" to="." method="_cancel_hand_choice"]

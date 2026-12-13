@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="1_0ad5b"]
 [ext_resource type="PackedScene" uid="uid://dvlkcj8figec4" path="res://scenes/screen/round_screen.tscn" id="2_mvnpn"]
 [ext_resource type="PackedScene" uid="uid://b2jjkgnyqct0r" path="res://scenes/screen/settings_screen.tscn" id="3_3753v"]
+[ext_resource type="Texture2D" uid="uid://dcpfr1pwww485" path="res://assets/icon.png" id="4_deipk"]
 
 [node name="MainMenuScreen" type="ColorRect" unique_id=925335802]
 anchors_preset = 15
@@ -12,17 +13,30 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.19215687, 0.22352941, 0.20784314, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1223507396]
+[node name="Label" type="Label" parent="." unique_id=637814389]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.39000002
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -279.0
-offset_top = -66.5
-offset_right = 279.0
-offset_bottom = 66.5
+anchor_bottom = 0.39000002
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"HeaderLarge"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 20
+text = "Misdeal!"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1223507396]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.64400005
+anchor_right = 0.5
+anchor_bottom = 0.64400005
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
@@ -50,22 +64,62 @@ theme_type_variation = &"MainMenuButton"
 text = "Quit"
 special_action = 1
 
-[node name="Label" type="Label" parent="." unique_id=637814389]
+[node name="Rats" type="Control" parent="." unique_id=1802460559]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -378.25
+offset_right = 378.25
+offset_bottom = 356.0
+grow_horizontal = 2
+
+[node name="r1" type="TextureRect" parent="Rats" unique_id=1547253510]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.224
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.224
-offset_left = -252.0
-offset_top = -24.152008
-offset_right = 253.0
-offset_bottom = 25.847992
+anchor_bottom = 1.0
+offset_left = 136.0
+offset_top = -344.0
+offset_right = 336.0
+offset_bottom = -44.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_type_variation = &"HeaderLarge"
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 20
-text = "Misdeal!"
-horizontal_alignment = 1
+grow_vertical = 0
+rotation = 0.5235988
+texture = ExtResource("4_deipk")
+stretch_mode = 2
+
+[node name="r2" type="TextureRect" parent="Rats" unique_id=1762786476]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -341.0
+offset_right = 100.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_deipk")
+stretch_mode = 2
+
+[node name="r3" type="TextureRect" parent="Rats" unique_id=437607393]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -250.0
+offset_right = -100.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -0.5235988
+texture = ExtResource("4_deipk")
+stretch_mode = 2
