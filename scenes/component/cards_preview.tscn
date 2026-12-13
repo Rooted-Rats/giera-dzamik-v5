@@ -19,6 +19,6 @@ theme = ExtResource("1_rslg1")
 script = ExtResource("2_5xid5")
 
 [node name="Cards" type="FlowContainer" parent="." unique_id=1810788368]
-custom_minimum_size = Vector2(1600, 750)
+custom_minimum_size = Vector2(1600, 0)
 layout_mode = 2
 alignment = 1

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ds8v2dnsvmjc2"]
 
 [ext_resource type="Script" uid="uid://cgoxgua5adhxk" path="res://scripts/component/item_button.gd" id="1_h6t5l"]
-[ext_resource type="Texture2D" uid="uid://dgdfteontx8o4" path="res://assets/one_time_item/golden_yapple.png" id="2_4o8tx"]
+[ext_resource type="Texture2D" uid="uid://dgdfteontx8o4" path="res://assets/item/golden_yapple.png" id="2_4o8tx"]
 [ext_resource type="Script" uid="uid://dgudleo6phnqu" path="res://scripts/component/hover_shaker.gd" id="3_4o8tx"]
 
 [node name="ItemButton" type="VBoxContainer" unique_id=1382833648 node_paths=PackedStringArray("button", "texture", "price_label", "shaker")]

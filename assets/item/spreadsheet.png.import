@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdomyehkj8uok"
-path="res://.godot/imported/queen_of_spades.png-963232ca8ebffd5e3b83835dd7fdfde6.ctex"
+uid="uid://b1b0itwgq1edn"
+path="res://.godot/imported/spreadsheet.png-7e45a96e3ea1b5ec5d123914005b2156.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/one_time_item/queen_of_spades.png"
-dest_files=["res://.godot/imported/queen_of_spades.png-963232ca8ebffd5e3b83835dd7fdfde6.ctex"]
+source_file="res://assets/item/spreadsheet.png"
+dest_files=["res://.godot/imported/spreadsheet.png-7e45a96e3ea1b5ec5d123914005b2156.ctex"]
 
 [params]
 

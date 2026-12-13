@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ReduceCardValues" format=3 uid="uid://c26c8a76o0mb4"]
+
+[ext_resource type="Script" uid="uid://t1x3typeffl2" path="res://scripts/one_time_item/reduce_card_values.gd" id="1_wgkvm"]
+[ext_resource type="Texture2D" uid="uid://b6evxw77lirv1" path="res://assets/item/tax_evasion.png" id="2_nla7e"]
+
+[resource]
+script = ExtResource("1_wgkvm")
+modifier = -0.2
+title = "Taxes"
+description = "Decrease each card's value by -0.2"
+texture = ExtResource("2_nla7e")
+price = 2
+metadata/_custom_type_script = "uid://t1x3typeffl2"
