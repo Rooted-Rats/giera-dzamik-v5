@@ -36,4 +36,6 @@ metadata/_custom_type_script = "uid://dgudleo6phnqu"
 
 [connection signal="button_down" from="Texture" to="." method="_btn_down"]
 [connection signal="button_up" from="Texture" to="." method="end_dragging"]
+[connection signal="mouse_entered" from="Texture" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Texture" to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="Texture" to="." method="_on_pressed"]

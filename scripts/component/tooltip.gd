@@ -13,8 +13,8 @@ static func create(text: String, anchor: Control) -> Tooltip:
 
 	var viewport_size := anchor.get_viewport_rect().size
 	var tooltip_size := Vector2(tooltip.size)
-	var x := anchor.global_position.x - anchor.size.x / 2.0
-	var y := anchor.global_position.y + anchor.size.y - 10.0
+	var x := anchor.global_position.x - anchor.size.x / 2
+	var y := anchor.global_position.y + anchor.size.y
 
 	x = clampf(x, SCREEN_PADDING, viewport_size.x - tooltip_size.x - SCREEN_PADDING)
 	y = clampf(y, SCREEN_PADDING, viewport_size.y - tooltip_size.y - SCREEN_PADDING)

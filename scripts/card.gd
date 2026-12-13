@@ -30,7 +30,7 @@ signal clicked(card: Card)
 
 const val_to_name := { - 5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "negtwo", -1.: "negace", 1.: "ace", 2.: "two", 3.: "three", 4.: "four", 5.: "five", 6.: "six", 7.: "seven", 8.: "eight", 0.25: "fourth", 0.33: "third", 0.5: "half"}
 
-
+@export_storage var description: String
 
 @export var price_label: Label
 @export var cross: TextureRect
@@ -44,7 +44,6 @@ const val_to_name := { - 5.: "negfive", -4.: "negfour", -3.: "negthree", -2.: "n
 @export var suit: Suit
 ## Round-local value modifier used by cards such as Air and Earth.
 var temporary_round_bonus := 0.0
-var description: String
 
 var tooltip: Tooltip
 
@@ -179,7 +178,7 @@ func _on_mouse_exited() -> void:
 func _on_mouse_entered() -> void:
 	if description.length() == 0:
 		return
-	tooltip = Tooltip.create(description, self)
+	tooltip = Tooltip.create("%s \n %s" % [(Type.find_key(special_type)).to_upper() ,description], self)
 	add_child(tooltip)
 	tooltip.show_tooltip()
 
