@@ -251,6 +251,7 @@ offset_top = -396.0
 offset_bottom = 435.0
 
 [node name="Tutorial" type="NinePatchRect" parent="." unique_id=1883126969 node_paths=PackedStringArray("text", "shop")]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
