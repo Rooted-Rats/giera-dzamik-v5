@@ -17,7 +17,7 @@ func init_data() -> void:
 	for value in [1, 2, 3, 4, 5]:
 		for color in [Card.Suit.Heart, Card.Suit.Diamond, Card.Suit.Spade, Card.Suit.Club]:
 			player_deck.append(Card.create(value, color))
-	for path in ["golden_yapple", "queen_of_spades", "king_of_hearts"]:
+	for path in ["golden_yapple", "queen_of_spades", "one_in_a_bottle"]:
 		player_items.append(load("res://data/one_time_item/%s.tres" % path))
 
 func get_deck_size() -> int:

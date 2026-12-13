@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="OneInABottle" format=3 uid="uid://dwmmtaa4m2iks"]
+
+[ext_resource type="Script" uid="uid://do0i42se047mb" path="res://scripts/one_time_item/one_in_a_bottle.gd" id="1_ytydc"]
+[ext_resource type="Texture2D" uid="uid://bmkh0odrkfdos" path="res://assets/one_time_item/one_in_a_bottle.png" id="2_at2k8"]
+
+[resource]
+script = ExtResource("1_ytydc")
+title = "One in a bottle"
+description = "Draw a random card with a value 1"
+texture = ExtResource("2_at2k8")
+metadata/_custom_type_script = "uid://do0i42se047mb"
