@@ -71,9 +71,13 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sl7rj"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xgdp2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h6t5l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ah3f"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2jsj3"]
 
@@ -157,8 +161,10 @@ FlowContainer/constants/v_separation = 12
 HeaderLarge/font_sizes/font_size = 84
 HeaderMedium/font_sizes/font_size = 48
 ItemButton/base_type = &"Button"
+ItemButton/styles/disabled = SubResource("StyleBoxEmpty_sl7rj")
 ItemButton/styles/hover = SubResource("StyleBoxEmpty_xgdp2")
 ItemButton/styles/normal = SubResource("StyleBoxEmpty_h6t5l")
+ItemButton/styles/pressed = SubResource("StyleBoxEmpty_7ah3f")
 Label/colors/font_color = Color(1, 1, 1, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
 Label/colors/font_shadow_color = Color(0, 0, 0, 0)

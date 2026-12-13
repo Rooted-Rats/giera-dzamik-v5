@@ -103,6 +103,7 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
+offset_right = 220.0
 grow_vertical = 2
 round_screen = NodePath("..")
 
@@ -211,6 +212,7 @@ text = "X/11"
 horizontal_alignment = 1
 
 [node name="DarkenOverlay" type="ColorRect" parent="." unique_id=1483355938]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

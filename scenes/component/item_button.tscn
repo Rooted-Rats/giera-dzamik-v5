@@ -5,11 +5,11 @@
 [ext_resource type="Script" uid="uid://dgudleo6phnqu" path="res://scripts/component/hover_shaker.gd" id="3_4o8tx"]
 
 [node name="ItemButton" type="Control" unique_id=1382833648 node_paths=PackedStringArray("button", "texture", "shaker")]
-custom_minimum_size = Vector2(110, 110)
+custom_minimum_size = Vector2(180, 180)
 layout_mode = 3
-anchor_right = 0.095000006
-offset_right = 0.5599823
-offset_bottom = 110.0
+anchor_right = 0.094000004
+offset_right = -0.480011
+offset_bottom = 180.0
 script = ExtResource("1_h6t5l")
 button = NodePath("Button")
 texture = NodePath("Texture")
@@ -20,11 +20,12 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -12.0
-offset_top = -12.0
-offset_right = 12.0
-offset_bottom = 12.0
+offset_left = -22.0
+offset_top = -22.0
+offset_right = 22.0
+offset_bottom = 22.0
 grow_horizontal = 2
+mouse_filter = 2
 texture = ExtResource("2_4o8tx")
 expand_mode = 3
 stretch_mode = 4
@@ -41,6 +42,7 @@ autowrap_mode = 3
 
 [node name="HoverShaker" type="Node" parent="." unique_id=100975949]
 script = ExtResource("3_4o8tx")
+enabled = true
 metadata/_custom_type_script = "uid://dgudleo6phnqu"
 
 [connection signal="mouse_entered" from="Button" to="." method="_on_mouse_entered"]

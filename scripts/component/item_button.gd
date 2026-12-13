@@ -21,7 +21,7 @@ func _ready() -> void:
 	if item.texture != null:
 		texture.texture = item.texture
 	else:
-		button.text = item.title	
+		button.text = item.title
 	
 func _on_mouse_entered() -> void:
 	tooltip = Tooltip.create("%s\n%s" % [item.title, item.description], self)
