@@ -8,5 +8,5 @@ script = ExtResource("1_ps3dq")
 title = "King of Hearts"
 description = "THROW OUT a chosen card from hand"
 texture = ExtResource("2_yrn3t")
-price = 5
+price = 1
 metadata/_custom_type_script = "uid://cwo05gqk48qpt"

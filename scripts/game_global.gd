@@ -1,7 +1,7 @@
 extends Node
 
 const DUEL_START_GOAL: int = 8
-const DUEL_STEPS: Array[int] = [3, 5, 8, 10, 14, 18, 22, 26, 30, 40, 50]
+const DUEL_STEPS: Array[int] = [3, 5, 8, 12, 16, 20, 25, 30, 36, 44, 55]
 
 var DUEL_GOALS: Array[int] = _generate_duel_goals()
 
