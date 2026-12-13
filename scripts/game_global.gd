@@ -25,6 +25,8 @@ enum RoundState {
 	NOT_PLAYED, WON, LOST
 }
 
+var chip_dragging_active := false
+
 const SCREENS := {
 	"win": "res://scenes/screen/win_screen.tscn",
 	"shop": "res://scenes/screen/shop_screen.tscn",

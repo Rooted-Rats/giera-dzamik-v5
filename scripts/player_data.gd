@@ -9,7 +9,7 @@ var player_items: Array[OneTimeItem]
 
 func init_data() -> void:
 	player_money = 0
-	player_items = [load("res://data/item/gambler_brew.tres")]
+	player_items = []
 	player_chips = []
 	max_cap = 11
 	player_set_size = 11

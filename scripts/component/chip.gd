@@ -42,13 +42,15 @@ func play_activation(delay: float):
 
 func _btn_down():
 	if draggable:
+		GameGlobal.chip_dragging_active = true
 		dragging = true
 		_tween_x(global_position.x - DRAG_OFFSET_X)
 
 func end_dragging():
-	if dragging:
+	if GameGlobal.chip_dragging_active:
 		await _tween_x(global_position.x + DRAG_OFFSET_X)
 		drag_end.emit(self)
+	GameGlobal.chip_dragging_active = false
 	dragging = false
 
 func _tween_x(target_x: float):
@@ -65,7 +67,7 @@ func _tween_x(target_x: float):
 	await drag_tween.finished
 
 func _on_mouse_entered() -> void:
-	if just_bought:
+	if just_bought or GameGlobal.chip_dragging_active:
 		return
 	tooltip = Tooltip.create("%s\n%s" % [chip.title.to_upper(), chip.description], self, tooltip_placement)
 	add_child(tooltip)
