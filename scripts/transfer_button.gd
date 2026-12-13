@@ -13,6 +13,10 @@ enum ClickSound { NORMAL, NONE, START_BACKGROUND }
 @export var special_action: SpecialButtonAction
 @export var click_sound: ClickSound
 
+func _ready():
+	if special_action == SpecialButtonAction.EXIT and OS.has_feature("web"):
+		hide()
+
 func _on_pressed():
 	match click_sound:
 		ClickSound.NORMAL:
