@@ -1,5 +1,6 @@
 extends Control
 
+@export var music_slider: HSlider
 @export var click_slider: HSlider
 @export var card_click_slider: HSlider
 @export var hover_slider: HSlider
@@ -9,6 +10,7 @@ extends Control
 @export var fullscreen_toggle: CheckButton
 
 func _ready() -> void:
+	music_slider.set_value_no_signal(SettingsManager.music_volume)
 	click_slider.set_value_no_signal(SettingsManager.click_volume)
 	card_click_slider.set_value_no_signal(SettingsManager.card_click_volume)
 	hover_slider.set_value_no_signal(SettingsManager.hover_volume)
@@ -16,6 +18,9 @@ func _ready() -> void:
 	chip_slider.set_value_no_signal(SettingsManager.chip_volume)
 	buy_slider.set_value_no_signal(SettingsManager.buy_volume)
 	fullscreen_toggle.set_pressed_no_signal(SettingsManager.fullscreen)
+
+func _on_music_changed(val: float) -> void:
+	SettingsManager.set_sound_volume("music", val, true)
 
 func _on_click_changed(val: float) -> void:
 	SettingsManager.set_sound_volume("click", val, true)

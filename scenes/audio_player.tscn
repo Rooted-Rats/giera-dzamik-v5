@@ -53,5 +53,4 @@ stream = ExtResource("9_mrh1j")
 
 [node name="BackGroundMusic" type="AudioStreamPlayer" parent="." unique_id=1974529808]
 stream = ExtResource("10_wiaen")
-volume_db = -14.0
 autoplay = true
