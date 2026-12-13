@@ -65,6 +65,8 @@ func _tween_x(target_x: float):
 	await drag_tween.finished
 
 func _on_mouse_entered() -> void:
+	if just_bought:
+		return
 	tooltip = Tooltip.create("%s\n%s" % [chip.title.to_upper(), chip.description], self, tooltip_placement)
 	add_child(tooltip)
 	tooltip.show_tooltip()
