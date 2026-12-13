@@ -111,6 +111,10 @@ custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 color = Color(0, 0, 0, 1)
 
+[node name="Container" type="Container" parent="HBoxContainer" unique_id=1610012927]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
 [node name="UpgradesContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1863101701]
 custom_minimum_size = Vector2(430, 0)
 layout_mode = 2
