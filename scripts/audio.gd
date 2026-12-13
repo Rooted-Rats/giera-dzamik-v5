@@ -38,6 +38,8 @@ func set_sound_volume(sound_name: String, linear_value: float, preview := false)
 			"card_click": play_card_click()
 			"hover": play_ui_hover()
 			"hit": play_hit()
+			"chip": play_chip_sound()
+			"buy": play_buy()
 
 
 func _get_player(sound_name: String) -> AudioStreamPlayer:
@@ -46,4 +48,6 @@ func _get_player(sound_name: String) -> AudioStreamPlayer:
 		"card_click": return $CardClick
 		"hover": return $Hover
 		"hit": return $Hit
+		"chip": return $ChipSound
+		"buy": return $Buy
 	return null

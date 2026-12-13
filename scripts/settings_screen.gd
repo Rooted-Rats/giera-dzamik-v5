@@ -4,6 +4,8 @@ extends Control
 @export var card_click_slider: HSlider
 @export var hover_slider: HSlider
 @export var hit_slider: HSlider
+@export var chip_slider: HSlider
+@export var buy_slider: HSlider
 @export var fullscreen_toggle: CheckButton
 
 func _ready() -> void:
@@ -11,6 +13,8 @@ func _ready() -> void:
 	card_click_slider.set_value_no_signal(SettingsManager.card_click_volume)
 	hover_slider.set_value_no_signal(SettingsManager.hover_volume)
 	hit_slider.set_value_no_signal(SettingsManager.hit_volume)
+	chip_slider.set_value_no_signal(SettingsManager.chip_volume)
+	buy_slider.set_value_no_signal(SettingsManager.buy_volume)
 	fullscreen_toggle.set_pressed_no_signal(SettingsManager.fullscreen)
 
 func _on_click_changed(val: float) -> void:
@@ -24,6 +28,12 @@ func _on_hover_changed(val: float) -> void:
 
 func _on_hit_changed(val: float) -> void:
 	SettingsManager.set_sound_volume("hit", val, true)
+
+func _on_chip_changed(val: float) -> void:
+	SettingsManager.set_sound_volume("chip", val, true)
+
+func _on_buy_changed(val: float) -> void:
+	SettingsManager.set_sound_volume("buy", val, true)
 
 func _on_fullscreen_toggled(enabled: bool) -> void:
 	SettingsManager.set_fullscreen(enabled)

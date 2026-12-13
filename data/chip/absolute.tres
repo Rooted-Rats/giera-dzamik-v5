@@ -17,4 +17,5 @@ title = "Undifferentiable chip"
 description = "All card values are changed to their absolute values"
 texture = ExtResource("5_2yb7x")
 modifiers = Array[ExtResource("3_joaco")]([SubResource("Resource_mt30d")])
+price = 2
 metadata/_custom_type_script = "uid://c41s8aaitchoa"
