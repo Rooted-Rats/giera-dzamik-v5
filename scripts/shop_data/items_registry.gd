@@ -19,4 +19,4 @@ func _ready():
 func load_shop() -> Array[OneTimeItem]:
 	var copied := all_items.duplicate()
 	copied.shuffle()
-	return copied.slice(0, 8)
+	return copied.slice(0, 2)

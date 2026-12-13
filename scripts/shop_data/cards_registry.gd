@@ -20,4 +20,4 @@ func _ready():
 func load_shop() -> Array[Card]:
 	var copied = all_cards.duplicate()
 	copied.shuffle()
-	return copied.slice(0, 6)
+	return copied.slice(0, 3)
