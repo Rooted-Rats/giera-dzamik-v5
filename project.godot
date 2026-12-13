@@ -14,6 +14,8 @@ config/name="Misdeal"
 config/description="Drużyna Pierścienia z Lumpeksu poszła na gamejama o robieniu hazardu"
 run/main_scene="uid://flooiln4wb54"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.19215687, 0.22352941, 0.20784314, 1)
+boot_splash/show_image=false
 config/icon="uid://dcpfr1pwww485"
 
 [autoload]
