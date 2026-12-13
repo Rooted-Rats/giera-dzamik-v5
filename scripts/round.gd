@@ -56,6 +56,7 @@ func _ready():
 			await tutorial.reroll_view_open()
 	if GameGlobal.current_duel_idx == GameGlobal.DUEL_STEPS.size():
 		tutorial.last_round()
+	stand_button.disabled = true
 
 func _reroll_cards_pressed():
 	set_counter.visible = true
@@ -84,8 +85,10 @@ func _reroll_cards_pressed():
 	info_bar.update()
 	_update_score()
 	_set_actions_enabled(true)
+	stand_button.disabled = true
 
 func hit() -> void:
+	stand_button.disabled = false
 	hit_button.focus_mode = Control.FOCUS_NONE
 	if _standing or _choosing_hand_card or player_set.is_empty():
 		return
