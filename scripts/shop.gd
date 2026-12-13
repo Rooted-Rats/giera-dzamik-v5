@@ -13,6 +13,29 @@ class_name Shop extends Control
 @export var continue_button: Button
 @export var info_bar: InfoBar
 
+const UNAFFORDABLE_COLOR := Color(0.25, 0.25, 0.25, 0.7)
+const UNAFFORDABLE_PRICE_COLOR := Color(1.0, 0.35, 0.35, 1.0)
+
+func _update_affordability() -> void:
+	for card in available_cards:
+		if card.bought or card.selected:
+			continue
+		var can_afford := PlayerData.player_money >= card.get_price()
+		if not can_afford:
+			card.modulate = UNAFFORDABLE_COLOR
+			card.selectable = false
+		if card.price_label:
+			card.price_label.modulate = Color.WHITE if can_afford else UNAFFORDABLE_PRICE_COLOR
+
+	for node: LuckyChipNode in chips_container.get_children():
+		if node.just_bought:
+			continue
+		var can_afford := PlayerData.player_money >= node.chip.price
+		if not can_afford:
+			node.modulate = UNAFFORDABLE_COLOR
+		if node.price_label:
+			node.price_label.modulate = Color.WHITE if can_afford else UNAFFORDABLE_PRICE_COLOR
+
 var bought_upgrade: PermamentUpgrade = null:
 	set(value):
 		bought_upgrade = value
@@ -43,9 +66,7 @@ func _ready() -> void:
 	for card in available_cards:
 		card.price_label.visible = true
 		card.connect("clicked", _card_bought)
-		if PlayerData.player_money < card.get_price():
-			card.modulate = Color.GRAY
-		else:
+		if PlayerData.player_money >= card.get_price():
 			card.selectable = true
 		cards_container.add_child(card)
 
@@ -53,10 +74,9 @@ func _ready() -> void:
 		var node = ChipsRegistry.create_node(chip, true)
 		node.price_label.visible = true
 		node.connect("clicked", _chip_bought)
-		if PlayerData.player_money < chip.price:
-			node.modulate = Color.GRAY
 		chips_container.add_child(node)
 	
+	_update_affordability()
 	info_bar.update()
 
 func _input(event):
@@ -125,18 +145,20 @@ func _on_card_select_limit_loosened():
 
 func _card_bought(card: Card):
 	var price = card.get_price()
-	if PlayerData.player_money < price:
+	if PlayerData.player_money < price or card.bought:
 		card.selected = false
 		return
 	PlayerData.player_money -= price
+	card.price_label.text = " "
 	card.price_label.hide()
 	PlayerData.player_deck.append(card.duplicate())
-	card.selected = true
+	card.bought = true
+	card.selected = false
 	card.selectable = false
-	for c in available_cards:
-		if not c.selected and PlayerData.player_money < c.get_price():
-			c.modulate = Color.GRAY
-			c.selectable = false
+	card.main_texture.texture = null
+	if card.cross:
+		card.cross.hide()
+	_update_affordability()
 	info_bar.update()
 	AudioPlayer.play_buy()
 
@@ -152,8 +174,6 @@ func _chip_bought(node: LuckyChipNode):
 	node.just_bought = true
 	PlayerData.player_chips.append(node.chip)
 	chip.on_buy()
-	for c: LuckyChipNode in chips_container.get_children():
-		if PlayerData.player_money < c.chip.price:
-			c.texture_button.modulate = Color.GRAY
+	_update_affordability()
 	info_bar.update()
 	AudioPlayer.play_buy()

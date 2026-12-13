@@ -48,11 +48,13 @@ var description: String
 var tooltip: Tooltip
 
 @export var selectable := false
+var bought := false
 
 @export var selected := false:
 	set(val):
 		selected = val
-		cross.visible = selected
+		if cross:
+			cross.visible = selected and not bought
 
 func _ready():
 	cross.hide()
@@ -145,7 +147,7 @@ static func create(card_value: float, card_suit: Suit, card_type: Type = Type.No
 	return card
 
 func _on_gui_input(event: InputEvent):
-	if selectable and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+	if selectable and not bought and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		selected = not selected
 		shaker.shake()
 		AudioPlayer.play_card_click()
