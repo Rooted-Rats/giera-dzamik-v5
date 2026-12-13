@@ -19,6 +19,10 @@ func start():
 	await continue_btn
 	display_text("And lastly here are some standard plain upgrades. You can only choose one and are often worth the hassle.")
 	await continue_btn
+	display_text("And lastly here are some standard plain upgrades. You can only choose one and are often worth the hassle.")
+	await continue_btn
+	display_text("The game ends on duel 11! We have a special treat for those who reach it that far ;D Good luck!")
+	await continue_btn
 	hide()
 	Tutorial.shop_watched = true
 
