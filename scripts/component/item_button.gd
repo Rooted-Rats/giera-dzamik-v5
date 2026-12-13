@@ -29,7 +29,8 @@ func _ready() -> void:
 	price_label.visible = shop_mode
 	
 func _on_mouse_entered() -> void:
-	tooltip = Tooltip.create("%s\n%s" % [item.title, item.description], self, Tooltip.Placement.RIGHT)
+	var placement := Tooltip.Placement.TOP if shop_mode else Tooltip.Placement.RIGHT
+	tooltip = Tooltip.create("%s\n%s" % [item.title, item.description], self, placement)
 	add_child(tooltip)
 	tooltip.show_tooltip()
 

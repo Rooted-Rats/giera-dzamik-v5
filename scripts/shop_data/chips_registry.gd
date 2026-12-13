@@ -19,7 +19,7 @@ func _ready():
 func load_shop() -> Array[LuckyChip]:
 	var copied = all_chips.duplicate()
 	copied.shuffle()
-	return copied.slice(0, 8)
+	return copied.slice(0, 6)
 
 func create_node(chip: LuckyChip, shop := false) -> LuckyChipNode:
 	var chip_node: LuckyChipNode = load("res://scenes/component/chip.tscn").instantiate()
