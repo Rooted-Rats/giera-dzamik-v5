@@ -9,5 +9,5 @@ count = 3
 title = "Gambler's brew"
 description = "Choose up to three cards. THROW OUT them and draw the same amount"
 texture = ExtResource("2_w2lhs")
-price = 1
+price = 2
 metadata/_custom_type_script = "uid://pbmngx21g6oc"
