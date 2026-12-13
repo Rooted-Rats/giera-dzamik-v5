@@ -31,4 +31,5 @@ description = "For each special card in the hand, gain √2 SCORE"
 texture = ExtResource("7_meppr")
 conditions = Array[ExtResource("2_erg7h")]([SubResource("Resource_42t6i")])
 modifiers = Array[ExtResource("4_mnbdr")]([SubResource("Resource_5rmp6")])
+price = 3
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

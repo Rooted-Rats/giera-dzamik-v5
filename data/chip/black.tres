@@ -31,5 +31,5 @@ description = "For each card with a suit of spades or clubs, gain 2 SCORE"
 texture = ExtResource("6_krt5y")
 conditions = Array[ExtResource("1_kicw4")]([SubResource("Resource_mvnpn")])
 modifiers = Array[ExtResource("3_p3yff")]([SubResource("Resource_qg71y")])
-price = 2
+price = 3
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

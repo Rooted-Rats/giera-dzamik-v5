@@ -31,4 +31,5 @@ description = "For each elemental card, gain +2 SCORE"
 texture = ExtResource("8_lfkws")
 conditions = Array[ExtResource("2_xc3v0")]([SubResource("Resource_mt30d")])
 modifiers = Array[ExtResource("3_wl0a3")]([SubResource("Resource_hgsck")])
+price = 2
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

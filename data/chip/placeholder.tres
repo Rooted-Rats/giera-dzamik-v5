@@ -22,12 +22,11 @@ metadata/_custom_type_script = "uid://df05tkgccuwcl"
 
 [sub_resource type="Resource" id="Resource_72yy4"]
 script = ExtResource("7_8lg2m")
-value = 6.0
+value = 5.0
 metadata/_custom_type_script = "uid://cpbf00uvl64yv"
 
 [sub_resource type="Resource" id="Resource_xp4va"]
 script = ExtResource("6_rni10")
-operation = 1
 value_provider = SubResource("Resource_72yy4")
 metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 
@@ -38,4 +37,5 @@ description = "Aces now have a value of 6"
 texture = ExtResource("5_kxi50")
 conditions = Array[ExtResource("2_whcgp")]([SubResource("Resource_kxi50"), SubResource("Resource_whcgp")])
 modifiers = Array[ExtResource("3_xp4va")]([SubResource("Resource_xp4va")])
+price = 3
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

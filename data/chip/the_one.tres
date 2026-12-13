@@ -32,5 +32,6 @@ title = "The one chip"
 description = "Multiply SCORE by the amount of cards with value 1"
 texture = ExtResource("5_mckui")
 modifiers = Array[ExtResource("3_b2yls")]([SubResource("Resource_edkru")])
+price = 10
 apply_per_card = false
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

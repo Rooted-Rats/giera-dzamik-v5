@@ -24,5 +24,6 @@ title = "Greedy lucky chip"
 description = "For every three cards in your hand, gain 1 Gold"
 texture = ExtResource("7_thkmk")
 callbacks = Array[ExtResource("1_3fo26")]([SubResource("Resource_r1lgw")])
+price = 3
 apply_per_card = false
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

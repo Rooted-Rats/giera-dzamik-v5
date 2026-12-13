@@ -31,5 +31,5 @@ description = "For each card with a suit of hearts or diamonds, gain 3 SCORE"
 texture = ExtResource("6_ewmxd")
 conditions = Array[ExtResource("1_ptyhj")]([SubResource("Resource_u7p3f")])
 modifiers = Array[ExtResource("3_7eugy")]([SubResource("Resource_qg71y")])
-price = 2
+price = 3
 metadata/_custom_type_script = "uid://c41s8aaitchoa"
