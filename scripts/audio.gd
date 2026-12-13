@@ -40,10 +40,14 @@ func set_sound_volume(sound_name: String, linear_value: float, preview := false)
 		return
 
 	var clamped := clampf(linear_value, 0.0, 1.0)
-	player.volume_db = linear_to_db(maxf(clamped, 0.0001))
+	var effective_value := clamped
+	if sound_name == "music":
+		effective_value = clamped * 0.05
+	player.volume_db = linear_to_db(maxf(effective_value, 0.0001))
 
 	if preview and not player.playing:
 		match sound_name:
+			"music": play_background_music()
 			"click": play_ui_click()
 			"card_click": play_card_click()
 			"hover": play_ui_hover()
@@ -54,6 +58,7 @@ func set_sound_volume(sound_name: String, linear_value: float, preview := false)
 
 func _get_player(sound_name: String) -> AudioStreamPlayer:
 	match sound_name:
+		"music": return $BackGroundMusic
 		"click": return $Click
 		"card_click": return $CardClick
 		"hover": return $Hover

@@ -2,6 +2,7 @@ extends Node
 
 const SAVE_PATH := "user://settings.cfg"
 
+var music_volume := 0.7
 var click_volume := 0.55
 var card_click_volume := 1.0
 var hover_volume := 0.4
@@ -21,6 +22,7 @@ func _unhandled_key_input(event):
 func set_sound_volume(sound_name: String, linear_value: float, preview := false) -> void:
 	var clamped := clampf(linear_value, 0.0, 1.0)
 	match sound_name:
+		"music": music_volume = clamped
 		"click": click_volume = clamped
 		"card_click": card_click_volume = clamped
 		"hover": hover_volume = clamped
@@ -40,6 +42,7 @@ func set_fullscreen(enabled: bool) -> void:
 		get_window().position = Vector2(0, 0)
 
 func apply_all() -> void:
+	AudioPlayer.set_sound_volume("music", music_volume, false)
 	AudioPlayer.set_sound_volume("click", click_volume, false)
 	AudioPlayer.set_sound_volume("card_click", card_click_volume, false)
 	AudioPlayer.set_sound_volume("hover", hover_volume, false)
@@ -50,6 +53,7 @@ func apply_all() -> void:
 
 func save_settings() -> void:
 	var cfg := ConfigFile.new()
+	cfg.set_value("audio", "music", music_volume)
 	cfg.set_value("audio", "click", click_volume)
 	cfg.set_value("audio", "card_click", card_click_volume)
 	cfg.set_value("audio", "hover", hover_volume)
@@ -63,6 +67,7 @@ func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) != OK:
 		return
+	music_volume = cfg.get_value("audio", "music", 0.7)
 	click_volume = cfg.get_value("audio", "click", 0.4)
 	card_click_volume = cfg.get_value("audio", "card_click", 0.4)
 	hover_volume = cfg.get_value("audio", "hover", 0.4)
