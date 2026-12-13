@@ -39,6 +39,15 @@ func _update_affordability() -> void:
 		if node.price_label:
 			node.price_label.modulate = Color.WHITE if can_afford else UNAFFORDABLE_PRICE_COLOR
 
+	for child in items_container.get_children():
+		var item_btn := child as ItemButton
+		if item_btn == null or item_btn.button.disabled or item_btn.item == null:
+			continue
+		var can_afford := PlayerData.player_money >= item_btn.item.price
+		item_btn.modulate = Color.WHITE if can_afford else UNAFFORDABLE_COLOR
+		if item_btn.price_label:
+			item_btn.price_label.modulate = Color.WHITE if can_afford else UNAFFORDABLE_PRICE_COLOR
+
 var bought_upgrade: PermamentUpgrade = null:
 	set(value):
 		bought_upgrade = value
@@ -80,15 +89,14 @@ func _ready() -> void:
 		node.connect("clicked", _chip_bought)
 		chips_container.add_child(node)
 	
-	_update_affordability()
 	for item in ItemsRegistry.load_shop():
 		var button := ItemButton.create(item, true)
 		button.clicked.connect(_item_bought.bind(button))
-		if PlayerData.player_money < item.price:
-			button.modulate = Color.GRAY
 		items_container.add_child(button)
-	tutorial.start()
+
+	_update_affordability()
 	info_bar.update()
+	tutorial.start()
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel") and cards_preview.view_mode != cards_preview.Mode.SELECT_TWO:
@@ -190,16 +198,15 @@ func _chip_bought(node: LuckyChipNode):
 	AudioPlayer.play_buy()
 
 func _item_bought(item: OneTimeItem, button: ItemButton):
-	if PlayerData.player_money < item.price or button.modulate == Color.GRAY:
+	if button.button.disabled or PlayerData.player_money < item.price:
 		return
 	PlayerData.player_money -= item.price
 	PlayerData.player_items.append(item)
 	button.price_label.hide()
 	button.texture.texture = null
 	button.button.disabled = true
+	button.modulate = Color.WHITE
 	button.shaker.enabled = false
-	for c: ItemButton in items_container.get_children():
-		if PlayerData.player_money < c.item.price:
-			c.modulate = Color.GRAY
+	_update_affordability()
 	info_bar.update()
 	AudioPlayer.play_buy()
