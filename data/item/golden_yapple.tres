@@ -8,4 +8,5 @@ script = ExtResource("1_5hspl")
 title = "Golden YAP-ple"
 description = "Increase MAX CAP by 2 this round"
 texture = ExtResource("2_440vk")
+price = 6
 metadata/_custom_type_script = "uid://j4sclgeym1hy"

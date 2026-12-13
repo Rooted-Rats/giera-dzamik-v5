@@ -4,18 +4,30 @@
 [ext_resource type="Texture2D" uid="uid://dgdfteontx8o4" path="res://assets/one_time_item/golden_yapple.png" id="2_4o8tx"]
 [ext_resource type="Script" uid="uid://dgudleo6phnqu" path="res://scripts/component/hover_shaker.gd" id="3_4o8tx"]
 
-[node name="ItemButton" type="Control" unique_id=1382833648 node_paths=PackedStringArray("button", "texture", "shaker")]
+[node name="ItemButton" type="VBoxContainer" unique_id=1382833648 node_paths=PackedStringArray("button", "texture", "price_label", "shaker")]
 custom_minimum_size = Vector2(180, 180)
-layout_mode = 3
+anchors_preset = -1
 anchor_right = 0.094000004
 offset_right = -0.480011
 offset_bottom = 180.0
 script = ExtResource("1_h6t5l")
-button = NodePath("Button")
-texture = NodePath("Texture")
+button = NodePath("Artwork/Button")
+texture = NodePath("Artwork/Texture")
+price_label = NodePath("PriceLabel")
 shaker = NodePath("HoverShaker")
 
-[node name="Texture" type="TextureRect" parent="." unique_id=1215323937]
+[node name="HoverShaker" type="Node" parent="." unique_id=100975949 node_paths=PackedStringArray("_target")]
+script = ExtResource("3_4o8tx")
+_target = NodePath("../Artwork")
+enabled = true
+metadata/_custom_type_script = "uid://dgudleo6phnqu"
+
+[node name="Artwork" type="Control" parent="." unique_id=1166631231]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Texture" type="TextureRect" parent="Artwork" unique_id=1215323937]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -25,26 +37,30 @@ offset_top = -22.0
 offset_right = 22.0
 offset_bottom = 22.0
 grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_4o8tx")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="Button" type="Button" parent="." unique_id=1897977471]
+[node name="Button" type="Button" parent="Artwork" unique_id=1897977471]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 1
 theme_type_variation = &"ItemButton"
 autowrap_mode = 3
 
-[node name="HoverShaker" type="Node" parent="." unique_id=100975949]
-script = ExtResource("3_4o8tx")
-enabled = true
-metadata/_custom_type_script = "uid://dgudleo6phnqu"
+[node name="PriceLabel" type="Label" parent="." unique_id=1232709341]
+visible = false
+layout_mode = 2
+text = "BUY FOR €0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[connection signal="mouse_entered" from="Button" to="." method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Button" to="." method="_on_mouse_exited"]
-[connection signal="pressed" from="Button" to="." method="_on_pressed"]
+[connection signal="mouse_entered" from="Artwork/Button" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Artwork/Button" to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="Artwork/Button" to="." method="_on_pressed"]

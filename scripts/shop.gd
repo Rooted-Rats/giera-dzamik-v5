@@ -2,6 +2,7 @@ class_name Shop extends Control
 
 @export var cards_container: FlowContainer
 @export var chips_container: FlowContainer
+@export var items_container: FlowContainer
 
 @export var cards_preview: CardsPreview
 @export var darken_overlay: ColorRect
@@ -77,6 +78,13 @@ func _ready() -> void:
 		chips_container.add_child(node)
 	
 	_update_affordability()
+	for item in ItemsRegistry.load_shop():
+		var button := ItemButton.create(item, true)
+		button.clicked.connect(_item_bought.bind(button))
+		if PlayerData.player_money < item.price:
+			button.modulate = Color.GRAY
+		items_container.add_child(button)
+	
 	info_bar.update()
 
 func _input(event):
@@ -175,5 +183,20 @@ func _chip_bought(node: LuckyChipNode):
 	PlayerData.player_chips.append(node.chip)
 	chip.on_buy()
 	_update_affordability()
+	info_bar.update()
+	AudioPlayer.play_buy()
+
+func _item_bought(item: OneTimeItem, button: ItemButton):
+	if PlayerData.player_money < item.price or button.modulate == Color.GRAY:
+		return
+	PlayerData.player_money -= item.price
+	PlayerData.player_items.append(item)
+	button.price_label.hide()
+	button.texture.texture = null
+	button.button.disabled = true
+	button.shaker.enabled = false
+	for c: ItemButton in items_container.get_children():
+		if PlayerData.player_money < c.item.price:
+			c.modulate = Color.GRAY
 	info_bar.update()
 	AudioPlayer.play_buy()

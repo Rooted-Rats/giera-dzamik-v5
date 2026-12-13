@@ -8,4 +8,5 @@ script = ExtResource("1_viymr")
 title = "Queen of Spades"
 description = "Decrease HAND VALUE by 2 this round"
 texture = ExtResource("2_rva73")
+price = 5
 metadata/_custom_type_script = "uid://cx1gglm3pbxmv"

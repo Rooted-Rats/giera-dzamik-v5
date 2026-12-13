@@ -8,4 +8,5 @@ script = ExtResource("1_ytydc")
 title = "One in a bottle"
 description = "Draw a random card with a value 1"
 texture = ExtResource("2_at2k8")
+price = 4
 metadata/_custom_type_script = "uid://do0i42se047mb"
