@@ -42,9 +42,9 @@ ROUND SUMMARY:
 
 DUEL SUMMARY:
 
-- For winning a DUEL a player receives -> 3 + ⎣ summed 𝑆𝐶𝑂𝑅𝐸 for all rounds / 3𝑋 ⎦  Gold
+- For winning a DUEL a player receives -> 4 + ⎣ summed 𝑆𝐶𝑂𝑅𝐸 for all rounds / 3𝑋 ⎦  Gold
 
-- For winning a DUEL without losing a ROUND -> 3 + ⎣2 * summed 𝑆𝐶𝑂𝑅𝐸 for all rounds / 3𝑋 ⎦  Gold
+- For winning a DUEL without losing a ROUND -> 4 + ⎣2 * summed 𝑆𝐶𝑂𝑅𝐸 for all rounds / 3𝑋 ⎦  Gold
 
 - If a player loses a DUEL, the run is ended in a loss.
 
