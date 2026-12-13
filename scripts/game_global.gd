@@ -61,6 +61,7 @@ func round_end(state: RoundState, score_from_round: float):
 			for callback in chip.callbacks:
 				callback.after_duel(chip)
 		target = SCREENS["loose"]
+		AudioPlayer.stop_background_music()
 		AudioPlayer.play_death_sound()
 		transition_type = ScreenTransition.Type.FADE
 		transition_duration = 4.0

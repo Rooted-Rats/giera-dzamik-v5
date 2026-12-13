@@ -56,3 +56,4 @@ expand_icon = true
 transfer = ExtResource("2_cqx3s")
 transition_type = 2
 transition_duration = 2.0
+click_sound = 2

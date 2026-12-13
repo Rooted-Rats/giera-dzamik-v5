@@ -8,7 +8,7 @@ class_name TransferButton extends BaseButton
 @export var transition_color := Color(0.0, 0.0, 0.0)
 
 enum SpecialButtonAction { NONE, EXIT, INIT_GAME, NEXT_DUEL, MAIN_MENU }
-enum ClickSound { NORMAL, NONE }
+enum ClickSound { NORMAL, NONE, START_BACKGROUND }
 
 @export var special_action: SpecialButtonAction
 @export var click_sound: ClickSound
@@ -17,6 +17,8 @@ func _on_pressed():
 	match click_sound:
 		ClickSound.NORMAL:
 			AudioPlayer.play_ui_click()
+		ClickSound.START_BACKGROUND:
+			AudioPlayer.play_background_music()
 		ClickSound.NONE:
 			pass
 

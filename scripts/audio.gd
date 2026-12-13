@@ -28,6 +28,12 @@ func play_item_hover():
 	$ItemHover.pitch_scale = randf_range(0.9, 1.1)
 	$ItemHover.play()
 
+func play_background_music():
+	$BackGroundMusic.play()
+
+func stop_background_music():
+	$BackGroundMusic.stop()
+
 func set_sound_volume(sound_name: String, linear_value: float, preview := false) -> void:
 	var player := _get_player(sound_name)
 	if player == null:
