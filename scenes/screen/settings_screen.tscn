@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dt87fq2dnesj5" path="res://scripts/settings_screen.gd" id="1_sp281"]
 [ext_resource type="PackedScene" uid="uid://p7455ijdih03" path="res://scenes/component/transfer_button.tscn" id="2_01dps"]
 
-[node name="SettingsScreen" type="ColorRect" unique_id=1751529705 node_paths=PackedStringArray("click_slider", "card_click_slider", "hover_slider", "hit_slider", "fullscreen_toggle")]
+[node name="SettingsScreen" type="ColorRect" unique_id=1751529705 node_paths=PackedStringArray("click_slider", "card_click_slider", "hover_slider", "hit_slider", "chip_slider", "buy_slider", "fullscreen_toggle")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,16 +15,26 @@ click_slider = NodePath("VBoxContainer/ClickSlider")
 card_click_slider = NodePath("VBoxContainer/CardClickSlider")
 hover_slider = NodePath("VBoxContainer/HoverSlider")
 hit_slider = NodePath("VBoxContainer/HitSlider")
+chip_slider = NodePath("VBoxContainer/ChipSlider")
+buy_slider = NodePath("VBoxContainer/BuySlider")
 fullscreen_toggle = NodePath("VBoxContainer/FullscreenLabel/CheckButton")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1448612927]
-layout_mode = 0
-offset_left = 560.0
-offset_top = 116.75
-offset_right = 1360.0
-offset_bottom = 719.75
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -472.125
+offset_top = -513.625
+offset_right = 472.125
+offset_bottom = 513.625
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 40
+theme_override_constants/separation = 30
+alignment = 1
 
 [node name="SettingsLabel" type="Label" parent="VBoxContainer" unique_id=1105360504]
 layout_mode = 2
@@ -68,6 +78,24 @@ layout_mode = 2
 max_value = 1.0
 step = 0.05
 
+[node name="ChipLabel" type="Label" parent="VBoxContainer" unique_id=1187625912]
+layout_mode = 2
+text = "Chip Volume"
+
+[node name="ChipSlider" type="HSlider" parent="VBoxContainer" unique_id=694868905]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="BuyLabel" type="Label" parent="VBoxContainer" unique_id=102828666]
+layout_mode = 2
+text = "Buy Volume"
+
+[node name="BuySlider" type="HSlider" parent="VBoxContainer" unique_id=751834303]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
 [node name="FullscreenLabel" type="Label" parent="VBoxContainer" unique_id=1806547684]
 layout_mode = 2
 text = "Fullscreen"
@@ -97,4 +125,7 @@ special_action = 4
 [connection signal="value_changed" from="VBoxContainer/HoverSlider" to="." method="_on_hover_changed"]
 [connection signal="drag_ended" from="VBoxContainer/HitSlider" to="." method="_save_settings"]
 [connection signal="value_changed" from="VBoxContainer/HitSlider" to="." method="_on_hit_changed"]
+[connection signal="drag_ended" from="VBoxContainer/ChipSlider" to="." method="_on_chip_slider_drag_ended"]
+[connection signal="value_changed" from="VBoxContainer/ChipSlider" to="." method="_on_chip_changed"]
+[connection signal="value_changed" from="VBoxContainer/BuySlider" to="." method="_on_buy_changed"]
 [connection signal="toggled" from="VBoxContainer/FullscreenLabel/CheckButton" to="." method="_on_fullscreen_toggled"]
