@@ -5,6 +5,7 @@ const DRAG_OFFSET_X: int = 150
 var drag_tween: Tween
 var draggable := false
 var dragging := false
+var tooltip: Tooltip
 
 var chip: LuckyChip
 var just_bought: bool = false:
@@ -63,3 +64,14 @@ func _tween_x(target_x: float):
 		0.1
 	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await drag_tween.finished
+
+func _on_mouse_entered() -> void:
+	tooltip = Tooltip.create("%s\n%s" % [chip.title.to_upper(), chip.description], self)
+	add_child(tooltip)
+	tooltip.show_tooltip()
+
+func _on_mouse_exited() -> void:
+	if tooltip == null:
+		return
+	tooltip.hide_tooltip()
+	tooltip = null
