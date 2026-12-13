@@ -149,7 +149,6 @@ layout_mode = 2
 theme_override_constants/separation = 50
 
 [node name="ViewCardsBtn" type="TextureButton" parent="ButtonsBar/Left" unique_id=102946662]
-custom_maximum_size = Vector2(120, 110)
 layout_mode = 2
 texture_normal = ExtResource("6_fs6rp")
 texture_pressed = ExtResource("7_wlrjd")
@@ -211,12 +210,11 @@ color = Color(0.14901961, 0.1764706, 0.20784314, 0.94509804)
 
 [node name="ViewCardsBtn" type="TextureButton" parent="DarkenOverlay" unique_id=1045467539]
 visible = false
-custom_maximum_size = Vector2(120, 110)
 layout_mode = 0
-offset_left = 90.0
-offset_top = 935.0
-offset_right = 210.0
-offset_bottom = 1055.0
+offset_left = 65.0
+offset_top = 924.0
+offset_right = 215.0
+offset_bottom = 1074.0
 texture_normal = ExtResource("7_wlrjd")
 texture_hover = ExtResource("8_fs6rp")
 stretch_mode = 0
@@ -226,10 +224,10 @@ transition_type = 0
 [node name="ViewAllCardsBtn" type="TextureButton" parent="DarkenOverlay" unique_id=53268936]
 visible = false
 layout_mode = 0
-offset_left = 27.0
-offset_top = 20.0
-offset_right = 168.0
-offset_bottom = 148.0
+offset_left = 19.0
+offset_top = 22.0
+offset_right = 169.0
+offset_bottom = 172.0
 texture_normal = ExtResource("8_wlrjd")
 texture_hover = ExtResource("9_fs6rp")
 script = ExtResource("5_anx5q")

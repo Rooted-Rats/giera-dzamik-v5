@@ -115,9 +115,9 @@ func _update_score() -> void:
 func _set_score(value: float) -> void:
 	score = value
 	if _standing:
-		score_display.text = str(score).trim_suffix(".0")
+		score_display.text = String.num(score, 2).trim_suffix(".0")
 	else:
-		score_display.text = "%s/%d" % [str(score).trim_suffix(".0"), max_cap()]
+		score_display.text = "%s/%d" % [String.num(score, 2).trim_suffix(".0"), max_cap()]
 
 func _calculate_score() -> void:
 	var card_scores: Array[float] = []
