@@ -295,6 +295,7 @@ script = ExtResource("5_anx5q")
 transition_type = 0
 
 [node name="Tutorial" type="NinePatchRect" parent="." unique_id=271425188 node_paths=PackedStringArray("text", "round_screen")]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

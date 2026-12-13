@@ -42,6 +42,17 @@ func reroll_view_open():
 	hide()
 	Tutorial.reroll_view_seen = true
 
+func last_round():
+	if Tutorial.last_round_seen:
+		return
+	show()
+	display_text("I guess you made it till the end. Was it hard? Was it fun? I want to hear all about it.")
+	await continue_btn
+	display_text("But first win this last DUEL. And than you can write smth in the comment section on the itch page. Do you think we have a different means of communication?")
+	await continue_btn
+	hide()
+	Tutorial.last_round_seen = true
+
 func display_text(message: String):
 	text.text = message
 

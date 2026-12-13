@@ -54,6 +54,8 @@ func _ready():
 			_set_actions_enabled(true)
 		elif GameGlobal.current_round_idx == 1:
 			await tutorial.reroll_view_open()
+	if GameGlobal.current_duel_idx == GameGlobal.DUEL_STEPS.size():
+		tutorial.last_round()
 
 func _reroll_cards_pressed():
 	set_counter.visible = true
