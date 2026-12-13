@@ -131,10 +131,15 @@ func hit(round_data: RoundScreen) -> void:
 		Type.Air: await _change_hand_card_values(round_data, 1)
 
 func _hit_most_common_suit(round_data: RoundScreen) -> void:
-	var counts := {}
+	if round_data.player_set.is_empty():
+		return
+	var cards_by_suit := {}
 	for card: Card in round_data.player_set:
-		counts[card.suit] = counts.get(card.suit, 0) + 1
-	await round_data.hit(func(c1: Card, c2: Card) -> bool: return counts[c1.suit] > counts[c2.suit])
+		cards_by_suit.get_or_add(card.suit, []).append(card)
+	var most_common: Array = cards_by_suit.values().reduce(
+		func(a: Array, b: Array) -> Array: return b if b.size() > a.size() else a
+	)
+	await round_data.hit_card(most_common.pick_random())
 
 func _change_hand_card_values(round_data: RoundScreen, delta: float) -> void:
 	var action := "INCREASE" if delta > 0 else "DECREASE"

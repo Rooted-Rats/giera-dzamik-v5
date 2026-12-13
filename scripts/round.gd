@@ -72,14 +72,20 @@ func _reroll_cards_pressed():
 	_update_score()
 	_set_actions_enabled(true)
 
-func hit(card_comparator: Callable = Callable()):
+func hit() -> void:
 	if _standing or _choosing_hand_card or player_set.is_empty():
 		return
-	var cards = player_set.duplicate()
-	cards.shuffle()
-	if card_comparator.is_valid():
-		cards.sort_custom(card_comparator)
-	var card: Card = cards[0]
+	await _add_card_to_hand(_draw_random_card())
+
+func hit_card(card: Card) -> void:
+	if _standing or _choosing_hand_card or card == null:
+		return
+	await _add_card_to_hand(card)
+
+func _draw_random_card() -> Card:
+	return player_set.pick_random()
+
+func _add_card_to_hand(card: Card) -> void:
 	player_set.erase(card)
 	hit_button.disabled = player_set.is_empty()
 
