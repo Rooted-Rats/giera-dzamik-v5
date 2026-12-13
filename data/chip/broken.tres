@@ -30,5 +30,5 @@ description = "All non-integer cards have their value multiplied by 3"
 texture = ExtResource("5_nei51")
 conditions = Array[ExtResource("2_orjsn")]([SubResource("Resource_mt30d")])
 modifiers = Array[ExtResource("3_ragh7")]([SubResource("Resource_ragh7")])
-price = 3
+price = 4
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

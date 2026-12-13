@@ -30,6 +30,6 @@ description = "If you match the HAND VALUE with MAX CAP, gain +5 SCORE"
 texture = ExtResource("6_qrka5")
 conditions = Array[ExtResource("2_4e51d")]([SubResource("Resource_1g4db")])
 modifiers = Array[ExtResource("3_qrka5")]([SubResource("Resource_qe5xa")])
-price = 1
+price = 2
 apply_per_card = false
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

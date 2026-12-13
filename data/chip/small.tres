@@ -31,5 +31,5 @@ description = "For each card with a value of 1 or 2, gain 3 SCORE"
 texture = ExtResource("6_vmtl5")
 conditions = Array[ExtResource("1_vmtl5")]([SubResource("Resource_u7p3f")])
 modifiers = Array[ExtResource("3_su8gm")]([SubResource("Resource_qg71y")])
-price = 3
+price = 4
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

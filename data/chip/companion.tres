@@ -30,5 +30,5 @@ description = "Multiply SCORE by 5. It is removed after one DUEL"
 texture = ExtResource("4_qi4pf")
 modifiers = Array[ExtResource("1_qi4pf")]([SubResource("Resource_50deo")])
 callbacks = Array[ExtResource("1_vr64p")]([SubResource("Resource_re1yc")])
-price = 2
+price = 5
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

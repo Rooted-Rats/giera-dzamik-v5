@@ -38,5 +38,5 @@ description = "Aces now have a value of 6"
 texture = ExtResource("5_kxi50")
 conditions = Array[ExtResource("2_whcgp")]([SubResource("Resource_kxi50"), SubResource("Resource_whcgp")])
 modifiers = Array[ExtResource("3_xp4va")]([SubResource("Resource_xp4va")])
-price = 2
+price = 3
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

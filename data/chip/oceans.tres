@@ -32,6 +32,6 @@ description = "If there exactly are 11 cards in hand, multiply SCORE by 11"
 texture = ExtResource("5_njvsd")
 conditions = Array[ExtResource("2_e1uh6")]([SubResource("Resource_mt30d")])
 modifiers = Array[ExtResource("3_43hni")]([SubResource("Resource_hgsck")])
-price = 3
+price = 4
 apply_per_card = false
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

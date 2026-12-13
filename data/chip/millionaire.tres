@@ -23,5 +23,5 @@ title = "Millionaire lucky chip"
 description = "Gain Gold equal to the maximum card value - 1"
 texture = ExtResource("7_cu0xo")
 callbacks = Array[ExtResource("1_8ebnb")]([SubResource("Resource_cu0xo")])
-price = 4
+price = 6
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

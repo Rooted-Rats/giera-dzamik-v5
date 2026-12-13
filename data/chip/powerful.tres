@@ -23,6 +23,6 @@ title = "Powerful lucky chip"
 description = "Gain SCORE equal to twice the value of the card with the highest value from your SET"
 texture = ExtResource("5_bv6il")
 modifiers = Array[ExtResource("3_8svsw")]([SubResource("Resource_c7s3e")])
-price = 3
+price = 5
 apply_per_card = false
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

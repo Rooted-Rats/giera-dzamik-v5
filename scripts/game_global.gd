@@ -1,6 +1,19 @@
 extends Node
 
-const DUEL_GOALS: Array[int] = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+const DUEL_START_GOAL: int = 8
+const DUEL_STEPS: Array[int] = [3, 5, 8, 12, 16, 20, 25, 30, 35, 45, 60]
+
+var DUEL_GOALS: Array[int] = _generate_duel_goals()
+
+func _generate_duel_goals() -> Array[int]:
+	var result: Array[int] = [DUEL_START_GOAL]
+	var current: int = DUEL_START_GOAL
+	
+	for step in DUEL_STEPS:
+		current += step
+		result.append(current)
+		
+	return result
 
 var rounds_state := [RoundState.NOT_PLAYED, RoundState.NOT_PLAYED, RoundState.NOT_PLAYED]
 var current_round_idx := 0
