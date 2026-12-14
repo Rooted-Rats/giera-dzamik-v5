@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://bk4qfm78t27o2"]
+
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_oqt5o"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_5hkm8"]
+[ext_resource type="Script" uid="uid://df05tkgccuwcl" path="res://scripts/lucky_chip/condition/card_suit_match.gd" id="3_5w6yu"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_q0csg"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_5w6yu"]
+[ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip/modifier/math_operation.gd" id="5_ha7iw"]
+[ext_resource type="Script" uid="uid://cpbf00uvl64yv" path="res://scripts/lucky_chip/value_provider/constant.gd" id="6_qy37r"]
+[ext_resource type="Texture2D" uid="uid://v1dgi88yt5am" path="res://assets/chip/flurry.png" id="8_0uq21"]
+
+[sub_resource type="Resource" id="Resource_0uq21"]
+script = ExtResource("3_5w6yu")
+suits = Array[int]([0])
+metadata/_custom_type_script = "uid://df05tkgccuwcl"
+
+[sub_resource type="Resource" id="Resource_4q4ed"]
+script = ExtResource("6_qy37r")
+value = 4.0
+metadata/_custom_type_script = "uid://cpbf00uvl64yv"
+
+[sub_resource type="Resource" id="Resource_705my"]
+script = ExtResource("5_ha7iw")
+value_provider = SubResource("Resource_4q4ed")
+metadata/_custom_type_script = "uid://b0yk1is1arxbh"
+
+[resource]
+script = ExtResource("4_5w6yu")
+title = "Flurry lucky chip"
+description = "For each card with a heart suit in hand gain 4 SCORE."
+texture = ExtResource("8_0uq21")
+conditions = Array[ExtResource("2_5hkm8")]([SubResource("Resource_0uq21")])
+modifiers = Array[ExtResource("3_q0csg")]([SubResource("Resource_705my")])
+price = 3
+metadata/_custom_type_script = "uid://c41s8aaitchoa"

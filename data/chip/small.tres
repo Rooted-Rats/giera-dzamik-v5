@@ -16,7 +16,7 @@ metadata/_custom_type_script = "uid://ctawbfm22he56"
 
 [sub_resource type="Resource" id="Resource_ch3ah"]
 script = ExtResource("6_e2bpj")
-value = 3.0
+value = 2.0
 metadata/_custom_type_script = "uid://cpbf00uvl64yv"
 
 [sub_resource type="Resource" id="Resource_qg71y"]
@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 [resource]
 script = ExtResource("5_awclx")
 title = "Small Lucky Chip"
-description = "For each card with a value of 1 or 2, gain 3 SCORE"
+description = "For each card with a value of 1 or 2, gain 2 SCORE"
 texture = ExtResource("6_vmtl5")
 conditions = Array[ExtResource("1_vmtl5")]([SubResource("Resource_u7p3f")])
 modifiers = Array[ExtResource("3_su8gm")]([SubResource("Resource_qg71y")])

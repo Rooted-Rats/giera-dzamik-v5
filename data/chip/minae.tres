@@ -17,5 +17,5 @@ title = "Minä lucky chip"
 description = "The gods are afraid, Swaps additive and multiplicative modifiers of other chips"
 texture = ExtResource("6_6mkrh")
 callbacks = Array[ExtResource("1_d4m2w")]([SubResource("Resource_h31h5")])
-price = 8
+price = 12
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

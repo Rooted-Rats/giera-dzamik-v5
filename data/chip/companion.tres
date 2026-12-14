@@ -15,7 +15,7 @@ metadata/_custom_type_script = "uid://pwjyknnm1l6s"
 
 [sub_resource type="Resource" id="Resource_ll6xk"]
 script = ExtResource("6_bl76w")
-value = 5.0
+value = 3.0
 metadata/_custom_type_script = "uid://cpbf00uvl64yv"
 
 [sub_resource type="Resource" id="Resource_50deo"]
@@ -26,7 +26,7 @@ value_provider = SubResource("Resource_ll6xk")
 [resource]
 script = ExtResource("3_e3ifu")
 title = "Companion Lucky Chip"
-description = "Multiply SCORE by 5. It is removed after one DUEL (The cake is a lie)"
+description = "Multiply SCORE by 3. It is removed after one DUEL (The cake is a lie)"
 texture = ExtResource("4_qi4pf")
 modifiers = Array[ExtResource("1_qi4pf")]([SubResource("Resource_50deo")])
 callbacks = Array[ExtResource("1_vr64p")]([SubResource("Resource_re1yc")])

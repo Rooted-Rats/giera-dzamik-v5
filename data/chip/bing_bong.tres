@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="LuckyChip" format=3 uid="uid://co6nx1fd0kcnv"]
+
+[ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_jlnx5"]
+[ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_1yj24"]
+[ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_hmb4o"]
+[ext_resource type="Script" uid="uid://bwuskr8yswn8l" path="res://scripts/lucky_chip/condition/card_count.gd" id="3_uevcq"]
+[ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_uevcq"]
+[ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip/modifier/math_operation.gd" id="5_65b03"]
+[ext_resource type="Script" uid="uid://cpbf00uvl64yv" path="res://scripts/lucky_chip/value_provider/constant.gd" id="6_vdqro"]
+[ext_resource type="Texture2D" uid="uid://duklyh4oidjn4" path="res://assets/chip/bingbong.png" id="8_wsi0p"]
+
+[sub_resource type="Resource" id="Resource_vdqro"]
+script = ExtResource("3_uevcq")
+count = 4
+metadata/_custom_type_script = "uid://bwuskr8yswn8l"
+
+[sub_resource type="Resource" id="Resource_40a5g"]
+script = ExtResource("6_vdqro")
+value = 40.0
+metadata/_custom_type_script = "uid://cpbf00uvl64yv"
+
+[sub_resource type="Resource" id="Resource_wsi0p"]
+script = ExtResource("5_65b03")
+value_provider = SubResource("Resource_40a5g")
+metadata/_custom_type_script = "uid://b0yk1is1arxbh"
+
+[resource]
+script = ExtResource("4_uevcq")
+title = "Bing Bong Lucky Chip"
+description = "If you have exactly 4 cards in hand gain 40 score"
+texture = ExtResource("8_wsi0p")
+conditions = Array[ExtResource("2_1yj24")]([SubResource("Resource_vdqro")])
+modifiers = Array[ExtResource("3_hmb4o")]([SubResource("Resource_wsi0p")])
+price = 4
+apply_per_card = false
+metadata/_custom_type_script = "uid://c41s8aaitchoa"

@@ -17,5 +17,5 @@ title = "Keke lucky chip"
 description = "Siut is keke, each chip affecting suits now affects all cards"
 texture = ExtResource("5_kroyh")
 callbacks = Array[ExtResource("1_kroyh")]([SubResource("Resource_ld5pk")])
-price = 10
+price = 12
 metadata/_custom_type_script = "uid://c41s8aaitchoa"

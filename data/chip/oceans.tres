@@ -11,7 +11,8 @@
 
 [sub_resource type="Resource" id="Resource_mt30d"]
 script = ExtResource("3_nwfxp")
-count = 11
+count = 8
+compare_minimum = true
 metadata/_custom_type_script = "uid://bwuskr8yswn8l"
 
 [sub_resource type="Resource" id="Resource_kjtd6"]
@@ -28,7 +29,7 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 [resource]
 script = ExtResource("4_nwfxp")
 title = "Oceans lucky chip"
-description = "If there exactly are 11 cards in hand, multiply SCORE by 11"
+description = "If there exactly are at least 8 cards in hand, multiply SCORE by 11"
 texture = ExtResource("5_njvsd")
 conditions = Array[ExtResource("2_e1uh6")]([SubResource("Resource_mt30d")])
 modifiers = Array[ExtResource("3_43hni")]([SubResource("Resource_hgsck")])

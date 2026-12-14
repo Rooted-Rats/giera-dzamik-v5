@@ -3,20 +3,20 @@
 [ext_resource type="Script" uid="uid://b32ewtly62mix" path="res://scripts/lucky_chip/lucky_chip_callback.gd" id="1_fy4b6"]
 [ext_resource type="Script" uid="uid://cybdh0it4fmlk" path="res://scripts/lucky_chip/lucky_chip_condition.gd" id="2_iwjeo"]
 [ext_resource type="Script" uid="uid://x3tfjghwja3m" path="res://scripts/lucky_chip/lucky_chip_modifier.gd" id="3_6dc6g"]
-[ext_resource type="Script" uid="uid://ctawbfm22he56" path="res://scripts/lucky_chip/condition/card_value_match.gd" id="3_668ke"]
+[ext_resource type="Script" uid="uid://c118f77s7ih3q" path="res://scripts/lucky_chip/condition/card_value_lower.gd" id="3_668ke"]
 [ext_resource type="Script" uid="uid://c41s8aaitchoa" path="res://scripts/lucky_chip.gd" id="4_668ke"]
 [ext_resource type="Script" uid="uid://b0yk1is1arxbh" path="res://scripts/lucky_chip/modifier/math_operation.gd" id="5_vacj3"]
 [ext_resource type="Script" uid="uid://cpbf00uvl64yv" path="res://scripts/lucky_chip/value_provider/constant.gd" id="6_668ke"]
 [ext_resource type="Texture2D" uid="uid://bpa31v2qpcv7a" path="res://assets/chip/growing.png" id="8_gd5uj"]
 
-[sub_resource type="Resource" id="Resource_erg7h"]
+[sub_resource type="Resource" id="Resource_kjtd6"]
 script = ExtResource("3_668ke")
-card_values = Array[float]([1.0, 2.0])
-metadata/_custom_type_script = "uid://ctawbfm22he56"
+value = 1.0
+metadata/_custom_type_script = "uid://c118f77s7ih3q"
 
 [sub_resource type="Resource" id="Resource_mnbdr"]
 script = ExtResource("6_668ke")
-value = 3.0
+value = 5.0
 metadata/_custom_type_script = "uid://cpbf00uvl64yv"
 
 [sub_resource type="Resource" id="Resource_prqq7"]
@@ -27,9 +27,9 @@ metadata/_custom_type_script = "uid://b0yk1is1arxbh"
 [resource]
 script = ExtResource("4_668ke")
 title = "Growing lucky chip"
-description = "For each card with a value of 1 or 2, gain 3 SCORE"
+description = "For each card with a value of 1 or lower, gain 5 SCORE"
 texture = ExtResource("8_gd5uj")
-conditions = Array[ExtResource("2_iwjeo")]([SubResource("Resource_erg7h")])
+conditions = Array[ExtResource("2_iwjeo")]([SubResource("Resource_kjtd6")])
 modifiers = Array[ExtResource("3_6dc6g")]([SubResource("Resource_prqq7")])
 price = 4
 metadata/_custom_type_script = "uid://c41s8aaitchoa"
