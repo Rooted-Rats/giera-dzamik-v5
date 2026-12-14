@@ -308,8 +308,12 @@ text = "Click to continue..."
 horizontal_alignment = 2
 
 [connection signal="view_all_cards_pressed" from="InfoBar" to="." method="_on_view_all_cards_pressed"]
+[connection signal="mouse_entered" from="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton1" to="." method="_on_option_button_1_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton1" to="." method="_on_option_button_1_mouse_exited"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton1" to="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton1" method="_on_pressed"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton1" to="." method="_buy_upgrade" binds= [true]]
+[connection signal="mouse_entered" from="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton2" to="." method="_on_option_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton2" to="." method="_on_option_button_2_mouse_exited"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton2" to="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton2" method="_on_pressed"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/HBoxContainer/OptionButton2" to="." method="_buy_upgrade" binds= [false]]
 [connection signal="gui_input" from="CardPreviewControl/DarkenOverlay" to="." method="_darken_overlay_click"]

@@ -16,6 +16,9 @@ class_name Shop extends Control
 
 @export var tutorial: ShopTutorial
 
+var tooltip_1: Tooltip
+var tooltip_2: Tooltip
+
 const UNAFFORDABLE_COLOR := Color(0.25, 0.25, 0.25, 0.7)
 const UNAFFORDABLE_PRICE_COLOR := Color(1.0, 0.35, 0.35, 1.0)
 
@@ -210,3 +213,25 @@ func _item_bought(item: OneTimeItem, button: ItemButton):
 	_update_affordability()
 	info_bar.update()
 	AudioPlayer.play_buy()
+
+func _on_option_button_1_mouse_entered() -> void:
+	tooltip_1 = Tooltip.create(upgrade_option_1.description, upgrade_option_button_1, Tooltip.Placement.LEFT)
+	add_child(tooltip_1)
+	tooltip_1.show_tooltip()
+
+func _on_option_button_1_mouse_exited() -> void:
+	if tooltip_1 == null:
+		return
+	tooltip_1.hide_tooltip()
+	tooltip_1 = null
+
+func _on_option_button_2_mouse_entered() -> void:
+	tooltip_2 = Tooltip.create(upgrade_option_2.description, upgrade_option_button_2, Tooltip.Placement.LEFT)
+	add_child(tooltip_2)
+	tooltip_2.show_tooltip()
+
+func _on_option_button_2_mouse_exited() -> void:
+	if tooltip_2 == null:
+		return
+	tooltip_2.hide_tooltip()
+	tooltip_2 = null

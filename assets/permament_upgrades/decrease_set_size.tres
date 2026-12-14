@@ -11,7 +11,7 @@ metadata/_custom_type_script = "uid://ceexjmr0gibdq"
 
 [resource]
 script = ExtResource("3_tl5fg")
-title = "Decrease SET SIZE "
-description = "Decreases your SET SIZE by 2"
+title = "Decrease DRAW PILE"
+description = "Makes your DRAW PILE smaller by 2 cards"
 actions = Array[ExtResource("1_3ptiu")]([SubResource("Resource_gakb3")])
 metadata/_custom_type_script = "uid://cv2wfxb0q7kos"
