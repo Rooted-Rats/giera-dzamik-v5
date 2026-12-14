@@ -60,7 +60,7 @@ func round_end(state: RoundState, score_from_round: float):
 	var transition_type := ScreenTransition.Type.SLIDE_LEFT
 	var transition_duration := 0.35
 	if rounds_state.count(RoundState.WON) >= 2:
-		PlayerData.player_money += 4 + ceil((2 * current_score_sum) / (3 * DUEL_GOALS[current_duel_idx])) if current_round_idx == 2 else 4 + ceil(current_score_sum / (3 * DUEL_GOALS[current_duel_idx]))
+		PlayerData.player_money += 5 if current_round_idx == 2 else 4
 		current_duel_idx += 1
 		if current_duel_idx == DUEL_GOALS.size():
 			target = SCREENS["win"]
