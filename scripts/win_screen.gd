@@ -3,6 +3,7 @@ extends Control
 @export var label: Label
 
 func _ready() -> void:
+	AudioPlayer.stop_background_music()
 	get_tree().set_auto_accept_quit(false)
 	label.modulate.a = 0
 
