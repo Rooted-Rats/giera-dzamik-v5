@@ -59,7 +59,6 @@ func _ready():
 	stand_button.disabled = true
 
 func _reroll_cards_pressed():
-	set_counter.visible = true
 	early_reroll_view.visible = false
 	var selected_cards = cards_preview.get_cards().filter(func(c: Card): return c.selected)
 	cards_preview.hide_cards()
@@ -88,6 +87,8 @@ func _reroll_cards_pressed():
 	stand_button.disabled = true
 	if PlayerData.player_chips.size() > 1:
 		tutorial.chips_reorder()
+	set_counter.visible = true
+	set_counter.text = str(player_set.size())
 
 func hit() -> void:
 	stand_button.disabled = false

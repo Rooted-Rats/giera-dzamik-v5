@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b3qhovlt48s2a" path="res://assets/gui/deck_click.png" id="4_02y36"]
 [ext_resource type="Texture2D" uid="uid://bbch1dbc7tdb" path="res://assets/gui/deck_hover.png" id="5_umx8r"]
 
-[node name="InfoBar" type="TextureRect" unique_id=1364468712 node_paths=PackedStringArray("round_score_markers", "money_display_label")]
+[node name="InfoBar" type="TextureRect" unique_id=1364468712 node_paths=PackedStringArray("round_score_markers", "money_display_label", "round_label")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -18,6 +18,7 @@ texture = ExtResource("1_l6hft")
 script = ExtResource("1_yb4rc")
 round_score_markers = NodePath("RoundScoreMarkers")
 money_display_label = NodePath("MoneyDisplay")
+round_label = NodePath("RoundLabel")
 
 [node name="ViewAllCardsBtn" type="TextureButton" parent="." unique_id=439610652]
 layout_mode = 1
@@ -75,6 +76,15 @@ grow_horizontal = 0
 theme_override_font_sizes/font_size = 64
 text = "WALLET: €0"
 horizontal_alignment = 2
+
+[node name="RoundLabel" type="Label" parent="." unique_id=1981856101]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 17.0
+offset_right = 653.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 64
+text = "DUEL 0/11"
 
 [connection signal="pressed" from="ViewAllCardsBtn" to="." method="_on_view_all_cards_btn_pressed"]
 [connection signal="pressed" from="ViewAllCardsBtn" to="ViewAllCardsBtn" method="_on_pressed"]

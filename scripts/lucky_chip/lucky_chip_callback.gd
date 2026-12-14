@@ -1,7 +1,7 @@
 class_name LuckyChipCallback
 extends Resource
 
-func after_duel(_chip: LuckyChip) -> void:
+func after_duel(_chip: LuckyChip, _won_all: bool) -> void:
 	pass
 
 func on_buy() -> void:

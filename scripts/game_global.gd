@@ -1,7 +1,7 @@
 extends Node
 
 const DUEL_START_GOAL: int = 8
-const DUEL_STEPS: Array[int] = [3, 5, 8, 12, 16, 20, 25, 30, 36, 44, 55]
+const DUEL_STEPS: Array[int] = [3, 5, 8, 12, 16, 20, 25, 30, 36, 44]
 
 var DUEL_GOALS: Array[int] = _generate_duel_goals()
 
@@ -67,14 +67,11 @@ func round_end(state: RoundState, score_from_round: float):
 		else:
 			for chip in PlayerData.player_chips.duplicate():
 				for callback in chip.callbacks:
-					callback.after_duel(chip)
+					callback.after_duel(chip, current_round_idx == 2)
 			target = SCREENS["shop"]
 		transition_type = ScreenTransition.Type.CURTAIN_X
 	elif rounds_state.count(RoundState.LOST) >= 2:
 		current_duel_idx += 1 # a to jakbyśmy robili że gracz może raz przegrać na wszelki
-		for chip in PlayerData.player_chips.duplicate():
-			for callback in chip.callbacks:
-				callback.after_duel(chip)
 		target = SCREENS["loose"]
 		AudioPlayer.stop_background_music()
 		AudioPlayer.play_death_sound()
