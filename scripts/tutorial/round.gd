@@ -57,9 +57,9 @@ func last_round():
 	if Tutorial.last_round_seen:
 		return
 	show()
-	display_text("I guess you made it till the end. Was it hard? Was it fun? I want to hear all about it.")
+	display_text("I guess you made it till the end.")
 	await continue_btn
-	display_text("But first win this last DUEL. And than you can write smth in the comment section on the itch page. Do you think we have a different means of communication?")
+	display_text("I hope you liked the game! (You probably did since you are here) Please consider rating us on the jam page, we worked so hard on this game, we would really appreciate it! \n -Rooted Rats Studio")
 	await continue_btn
 	hide()
 	Tutorial.last_round_seen = true
