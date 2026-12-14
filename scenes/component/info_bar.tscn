@@ -72,7 +72,6 @@ offset_top = 19.0
 offset_right = -42.0
 offset_bottom = 102.73984
 grow_horizontal = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 64
 text = "WALLET: €0"
 horizontal_alignment = 2
